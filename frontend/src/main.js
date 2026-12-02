@@ -1,3 +1,20 @@
+import {
+  loadVoicePack,
+  planSegments,
+  createVoicePackPlayer,
+} from './voicepack.js?v=1';
+
+const VOICE_PACK_ENABLED = (() => {
+  try {
+    const query = new URLSearchParams(window.location.search).get('voicepack');
+    if (query === '1') return true;
+    if (query === '0') return false;
+    return localStorage.getItem('voicepack') === '1';
+  } catch (_) {
+    return false;
+  }
+})();
+
 const CLIMATE_BASELINE_OPTIONS = [
   { key: 'last30', label: '近30年' },
   { key: 'last10', label: '近10年' },
@@ -114,6 +131,13 @@ const state = {
   previewSeq: 0,
   previewPollTimer: null,
   activeTab: 'home',
+  voicePack: null,
+  voicePackPlayer: VOICE_PACK_ENABLED ? createVoicePackPlayer() : null,
+  voicePackActive: false,
+  voicePackPaused: false,
+  voicePackPlan: null,
+  voicePackError: '',
+  voicePackLoading: VOICE_PACK_ENABLED,
 };
 
 const LOCAL_PREFS_KEY = 'broadcast_preferences';
@@ -1001,14 +1025,17 @@ function renderActionBar() {
   const label = document.querySelector('#play-label');
   const replayButton = document.querySelector('#replay-button');
   if (!summary || !playButton || !label) return;
-  if (replayButton) replayButton.hidden = !state.broadcast?.audio_url;
+  const packReady = Boolean(VOICE_PACK_ENABLED && state.voicePackPlan?.ok);
+  if (replayButton) replayButton.hidden = !(state.broadcast?.audio_url || packReady);
   const ttsRunning = isTtsRunning();
   const audio = state.audio;
   const music = state.music;
-  const voicePlaying = Boolean(audio && !audio.paused && !audio.ended);
+  const packPlaying = state.voicePackActive && !state.voicePackPaused;
+  const packPaused = state.voicePackActive && state.voicePackPaused;
+  const voicePlaying = packPlaying || Boolean(audio && !audio.paused && !audio.ended);
   const musicPlaying = Boolean(music && !music.paused && !state.musicPausedForVoice);
   const playing = voicePlaying || musicPlaying;
-  const paused = !playing && Boolean((audio && audio.paused && !audio.ended) || (music && music.paused));
+  const paused = packPaused || (!playing && Boolean((audio && audio.paused && !audio.ended) || (music && music.paused)));
   summary.innerHTML = `已選 <strong>${state.selectedCrops.size}</strong> 種作物、<strong>${state.selectedMarkets.size}</strong> 個市場`;
   playButton.classList.toggle('is-speaking', playing);
   playButton.classList.toggle('is-paused', paused);
@@ -1231,6 +1258,7 @@ function resetTts() {
   stopTtsPolling();
   stopTtsClock();
   stopWaitingMusic();
+  resetVoicePackPlayback();
   if (state.audio) {
     state.audio.pause();
     state.audio = null;
@@ -1251,7 +1279,12 @@ function renderTtsStatus() {
   const attribution = '<p class="attribution">語音引擎：VoxHakka 大埔腔（宋涵葳，東勢）・CC BY-NC 4.0・僅供非商業使用<br>等待音樂：〈月光光、吊四方〉・臺中市政府客家事務委員會製作・政府網站資料開放宣告（須註明出處）</p>';
   const job = state.ttsJob;
   let body = '';
-  if (job && (job.status === 'queued' || job.status === 'running')) {
+  if (VOICE_PACK_ENABLED && state.voicePackLoading) {
+    body = '<p class="hint">正在載入預先錄好的語音素材包…</p>';
+  } else if (VOICE_PACK_ENABLED && state.voicePackPlan?.ok) {
+    const clips = state.voicePackPlan.items.filter((item) => item.type === 'clip').length;
+    body = `<div class="tts-ready"><span>大埔腔語音素材包已就緒（${clips} 段音檔）${state.voicePackActive ? '・播放中' : ''}</span><span class="badge">免合成</span></div>`;
+  } else if (job && (job.status === 'queued' || job.status === 'running')) {
     const elapsed = job.startedAt ? formatElapsed(Date.now() - job.startedAt) : '00:00';
     body = `
       <div class="tts-progress">
@@ -1275,6 +1308,8 @@ function renderTtsStatus() {
   } else if (state.broadcast.audio_url) {
     const elapsed = job?.elapsed_seconds ? `（${job.elapsed_seconds} 秒）` : '';
     body = `<div class="tts-ready"><span>大埔腔語音已就緒${elapsed}${state.transitioning ? '（音樂漸弱後播放）' : ''}</span>${job?.cached ? '<span class="badge">快取</span>' : ''}</div>`;
+  } else if (VOICE_PACK_ENABLED && state.voicePackError) {
+    body = `<p class="hint">語音素材包不可用（${escapeHtml(state.voicePackError)}），按播放後會使用即時合成。</p>`;
   } else {
     body = '<p class="hint">按「播放廣播」後會開始合成大埔腔語音。</p>';
   }
@@ -1389,13 +1424,112 @@ async function pollTtsJob(jobId) {
   tick();
 }
 
+async function loadVoicePackManifest() {
+  if (!VOICE_PACK_ENABLED || !state.voicePackPlayer) return;
+  try {
+    state.voicePack = await loadVoicePack(staticAsset('voice/manifest.json'));
+    state.voicePackError = '';
+  } catch (error) {
+    state.voicePack = null;
+    state.voicePackError = error.message;
+    console.warn('語音素材包無法載入，將使用即時合成。', error);
+  } finally {
+    state.voicePackLoading = false;
+    renderTtsStatus();
+    renderActionBar();
+  }
+}
+
+function resetVoicePackPlayback() {
+  state.voicePackPlayer?.stop();
+  state.voicePackActive = false;
+  state.voicePackPaused = false;
+  state.voicePackPlan = null;
+  state.voicePackError = '';
+}
+
+function finishVoicePackPlayback() {
+  state.voicePackActive = false;
+  state.voicePackPaused = false;
+  state.speaking = false;
+  resumeWaitingMusic();
+  renderTtsStatus();
+  renderActionBar();
+}
+
+async function startVoicePackPlan(plan) {
+  if (!state.voicePackPlayer || !plan?.ok) return false;
+  stopTtsPolling();
+  stopTtsClock();
+  state.ttsJob = null;
+  if (state.audio) {
+    state.audio.pause();
+    state.audio = null;
+  }
+  state.voicePackPlan = plan;
+  state.voicePackActive = true;
+  state.voicePackPaused = false;
+  state.speaking = true;
+  state.transitioning = true;
+  renderTtsStatus();
+  renderActionBar();
+  await fadeOutWaitingMusic();
+  state.transitioning = false;
+  if (!state.voicePackActive) return true;
+  renderActionBar();
+  try {
+    await state.voicePackPlayer.play(plan, {
+      resolveUrl: (file) => staticAsset(file),
+      onEnded: finishVoicePackPlayback,
+    });
+  } catch (error) {
+    state.voicePackActive = false;
+    state.voicePackPaused = false;
+    state.speaking = false;
+    state.voicePackPlan = null;
+    state.voicePackError = error.message;
+    resumeWaitingMusic();
+    renderTtsStatus();
+    renderActionBar();
+    setNotice('語音素材包播放失敗，改用即時合成。', 'warn');
+    return false;
+  }
+  return true;
+}
+
+function fallbackFromVoicePack() {
+  if (DEMO_SITE) {
+    if (state.broadcast?.audio_url) playAudio(state.broadcast.audio_url);
+    return;
+  }
+  if (state.broadcast?.tts_text || state.broadcast?.full_text) {
+    startTtsJob(state.broadcast.tts_text || state.broadcast.full_text, true);
+  }
+}
+
+async function tryStartVoicePackPlayback() {
+  if (!VOICE_PACK_ENABLED || !state.voicePack || !state.broadcast) return false;
+  const plan = planSegments(state.broadcast.segments, state.voicePack, {
+    gapMs: 1000,
+    threshold: 0.9,
+  });
+  state.voicePackPlan = plan;
+  if (!plan.ok) {
+    state.voicePackError = `覆蓋率 ${Math.round(plan.coverage * 100)}%`;
+    renderTtsStatus();
+    return false;
+  }
+  state.voicePackError = '';
+  return startVoicePackPlan(plan);
+}
+
 async function playBroadcast() {
   if (DEMO_SITE) {
     if (!state.selectedCrops.size || !state.selectedMarkets.size) {
       setNotice('請先選擇作物與市場。', 'warn');
       return;
     }
-    if (state.broadcast?.audio_url) {
+    if (state.broadcast?.audio_url && (!VOICE_PACK_ENABLED || !state.voicePackPlan?.ok)) {
       playAudio(state.broadcast.audio_url);
       return;
     }
@@ -1406,6 +1540,7 @@ async function playBroadcast() {
       const response = await fetch(staticAsset('data/broadcast.json'));
       if (!response.ok) throw new Error('無法載入展示廣播稿');
       state.broadcast = await response.json();
+      state.voicePackPlan = null;
       if (state.broadcast.audio_url && !/^https?:\/\//.test(state.broadcast.audio_url)) {
         state.broadcast.audio_url = staticAsset(state.broadcast.audio_url);
       }
@@ -1413,7 +1548,8 @@ async function playBroadcast() {
       renderScript();
       renderActionBar();
       setNotice('展示版：廣播稿與語音為預先產生的範例檔。', 'info');
-      if (state.broadcast.audio_url) playAudio(state.broadcast.audio_url);
+      const packStarted = await tryStartVoicePackPlayback();
+      if (!packStarted && state.broadcast.audio_url) playAudio(state.broadcast.audio_url);
     } catch (error) {
       state.loading = false;
       renderActionBar();
@@ -1429,7 +1565,7 @@ async function playBroadcast() {
     setNotice('請先至少選一個市場。', 'warn');
     return;
   }
-  if (state.broadcast?.audio_url) {
+  if (state.broadcast?.audio_url && (!VOICE_PACK_ENABLED || !state.voicePackPlan?.ok)) {
     playAudio(state.broadcast.audio_url);
     return;
   }
@@ -1452,10 +1588,14 @@ async function playBroadcast() {
     });
     if (!response.ok) throw new Error('廣播稿產生失敗');
     state.broadcast = await response.json();
+    state.voicePackPlan = null;
     state.loading = false;
     renderScript();
     renderActionBar();
-    startTtsJob(state.broadcast.tts_text || state.broadcast.full_text, true);
+    const packStarted = await tryStartVoicePackPlayback();
+    if (!packStarted) {
+      startTtsJob(state.broadcast.tts_text || state.broadcast.full_text, true);
+    }
   } catch (error) {
     state.loading = false;
     stopWaitingMusic();
@@ -1466,6 +1606,16 @@ async function playBroadcast() {
 
 function replayBroadcastOnly() {
   if (state.loading || state.transitioning || state.voiceStarting || isTtsRunning()) return;
+  if (VOICE_PACK_ENABLED && state.voicePackPlan?.ok && state.broadcast) {
+    stopTtsPolling();
+    stopTtsClock();
+    stopWaitingMusic();
+    state.ttsJob = null;
+    startVoicePackPlan(state.voicePackPlan).then((started) => {
+      if (!started) fallbackFromVoicePack();
+    });
+    return;
+  }
   const url = state.broadcast?.audio_url;
   if (!url) {
     setNotice('尚無可重播的廣播語音。', 'info');
@@ -1478,12 +1628,29 @@ function replayBroadcastOnly() {
 
 function togglePlayback() {
   if (state.loading || state.transitioning || state.voiceStarting) return;
+  state.voicePackPlayer?.unlock();
   const audio = state.audio;
   const music = state.music;
-  const voicePlaying = Boolean(audio && !audio.paused && !audio.ended);
+  const packPlaying = Boolean(state.voicePackActive && !state.voicePackPaused);
+  const packPaused = Boolean(state.voicePackActive && state.voicePackPaused);
+  const voicePlaying = packPlaying || Boolean(audio && !audio.paused && !audio.ended);
   const musicPlaying = Boolean(music && !music.paused && !state.musicPausedForVoice);
 
   if (!voicePlaying && !musicPlaying) {
+    if (packPaused) {
+      state.userPaused = false;
+      state.voicePackPaused = false;
+      state.voicePackPlayer?.resume();
+      renderActionBar();
+      return;
+    }
+    if (VOICE_PACK_ENABLED && state.voicePackPlan?.ok) {
+      state.userPaused = false;
+      startVoicePackPlan(state.voicePackPlan).then((started) => {
+        if (!started) fallbackFromVoicePack();
+      });
+      return;
+    }
     if (audio && audio.paused && !audio.ended) {
       // 語音暫停中：續播語音；musicPausedForVoice 保持不變，語音結束再續歌曲。
       state.userPaused = false;
@@ -1510,7 +1677,11 @@ function togglePlayback() {
 
   // 暫停：語音與歌曲都壓住，且標記為使用者暫停，語音結束後不自動續歌曲。
   state.userPaused = true;
-  if (voicePlaying) audio.pause();
+  if (packPlaying) {
+    state.voicePackPaused = true;
+    state.voicePackPlayer?.pause();
+  }
+  if (!packPlaying && voicePlaying) audio.pause();
   if (musicPlaying) {
     cancelVolumeFade(music);
     music.pause();
@@ -1722,6 +1893,7 @@ async function boot() {
   renderNotice();
   try {
     await loadRuntimeConfig();
+    await loadVoicePackManifest();
     await loadBootstrap();
     loadClimateBaselines();
     prewarmPreviewSounds();

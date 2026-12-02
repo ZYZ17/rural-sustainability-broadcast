@@ -38,6 +38,9 @@ app.mount(
     StaticFiles(directory=str(FRONTEND_DIR / "public" / "music")),
     name="waiting-music",
 )
+VOICE_DIR = FRONTEND_DIR / "public" / "voice"
+if VOICE_DIR.exists():
+    app.mount("/voice", StaticFiles(directory=str(VOICE_DIR)), name="voice-pack")
 
 _cache: dict[str, tuple[float, dict[str, Any] | None]] = {
     "prices": (0.0, None),

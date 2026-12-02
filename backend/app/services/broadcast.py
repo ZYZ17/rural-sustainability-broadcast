@@ -145,6 +145,10 @@ def build_broadcast(
             )
 
     segments.append({"type": "outro", "text": templates["outro"]})
+    # 每個段落同時提供正規化後的文字，讓前端語音素材包可以直接拼接，
+    # 不必再自行處理阿拉伯數字與百分比。
+    for segment in segments:
+        segment["tts_text"] = normalize_tts_text(segment["text"])
     # VoxHakka 的 G2P 會把全形逗號轉成獨立的停頓 token；
     # 在每段之間放三個逗號，讓「氣象→行情」「行情→行情」約停一秒，
     # 避免整段廣播聽起來太急促。停頓只進 tts_text，不進頁面顯示的 segments。

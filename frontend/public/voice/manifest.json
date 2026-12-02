@@ -1,0 +1,2335 @@
+{
+  "version": 1,
+  "items": {
+    "各位鄉親大家好": {
+      "file": "voice/clips/9e45be2450134bb1f9f23124.wav",
+      "bytes": 60852,
+      "duration": 1.9,
+      "cached": false,
+      "category": "core"
+    },
+    "今晡日係": {
+      "file": "voice/clips/1889c3b57b4dfdf9738bd590.wav",
+      "bytes": 32998,
+      "duration": 1.03,
+      "cached": false,
+      "category": "core"
+    },
+    "行情日期": {
+      "file": "voice/clips/d09507bd7ffd740f943e306e.wav",
+      "bytes": 41760,
+      "duration": 1.304,
+      "cached": false,
+      "category": "core"
+    },
+    "今晡日無行情": {
+      "file": "voice/clips/891f6a25e5185617cb81cc03.wav",
+      "bytes": 53536,
+      "duration": 1.672,
+      "cached": false,
+      "category": "core"
+    },
+    "以上係今晡日个行情": {
+      "file": "voice/clips/17791113e36ffd5e7374534d.wav",
+      "bytes": 76570,
+      "duration": 2.391,
+      "cached": false,
+      "category": "core"
+    },
+    "祝大家順心": {
+      "file": "voice/clips/3b612e982deace45e86a2f94.wav",
+      "bytes": 52328,
+      "duration": 1.634,
+      "cached": false,
+      "category": "core"
+    },
+    "農曆": {
+      "file": "voice/clips/dce46f6ac5f900863ed4d99c.wav",
+      "bytes": 21688,
+      "duration": 0.676,
+      "cached": false,
+      "category": "core"
+    },
+    "這日係節氣": {
+      "file": "voice/clips/0f563640f42be5e590b337be.wav",
+      "bytes": 49128,
+      "duration": 1.534,
+      "cached": false,
+      "category": "core"
+    },
+    "上價": {
+      "file": "voice/clips/1aa6e31db4bc4215b6c9659e.wav",
+      "bytes": 25724,
+      "duration": 0.802,
+      "cached": true,
+      "category": "core"
+    },
+    "中價": {
+      "file": "voice/clips/3879110d1cac411e403a8400.wav",
+      "bytes": 20590,
+      "duration": 0.642,
+      "cached": false,
+      "category": "core"
+    },
+    "下價": {
+      "file": "voice/clips/a6308aea0927ebcf125f1d13.wav",
+      "bytes": 20944,
+      "duration": 0.653,
+      "cached": false,
+      "category": "core"
+    },
+    "平均價": {
+      "file": "voice/clips/dda226f385615c717af7db94.wav",
+      "bytes": 29272,
+      "duration": 0.913,
+      "cached": false,
+      "category": "core"
+    },
+    "交易量": {
+      "file": "voice/clips/f83f1cf391019a2dd17030a9.wav",
+      "bytes": 31244,
+      "duration": 0.975,
+      "cached": false,
+      "category": "core"
+    },
+    "元": {
+      "file": "voice/clips/45f730621c514b451437f862.wav",
+      "bytes": 22122,
+      "duration": 0.69,
+      "cached": false,
+      "category": "core"
+    },
+    "公斤": {
+      "file": "voice/clips/2f48a956c8c07cc05fad34b7.wav",
+      "bytes": 26146,
+      "duration": 0.816,
+      "cached": false,
+      "category": "core"
+    },
+    "度": {
+      "file": "voice/clips/20528613c56c3d9c26a4da96.wav",
+      "bytes": 15320,
+      "duration": 0.477,
+      "cached": false,
+      "category": "core"
+    },
+    "毫米": {
+      "file": "voice/clips/e286357cb76180b72be331f9.wav",
+      "bytes": 22700,
+      "duration": 0.708,
+      "cached": false,
+      "category": "core"
+    },
+    "比昨晡日": {
+      "file": "voice/clips/5bf9bf6b82e4c7d1787cfca2.wav",
+      "bytes": 37560,
+      "duration": 1.172,
+      "cached": false,
+      "category": "core"
+    },
+    "起": {
+      "file": "voice/clips/99363ac8e94b70972d187f45.wav",
+      "bytes": 19268,
+      "duration": 0.601,
+      "cached": false,
+      "category": "core"
+    },
+    "落": {
+      "file": "voice/clips/f96744ab52f34ab58183b17d.wav",
+      "bytes": 9004,
+      "duration": 0.28,
+      "cached": false,
+      "category": "core"
+    },
+    "持平": {
+      "file": "voice/clips/3eda40832aed7adbee0e9a3f.wav",
+      "bytes": 25146,
+      "duration": 0.784,
+      "cached": false,
+      "category": "core"
+    },
+    "無資料": {
+      "file": "voice/clips/bf2d8ac99dd53d391134bbdc.wav",
+      "bytes": 29438,
+      "duration": 0.919,
+      "cached": false,
+      "category": "core"
+    },
+    "無昨日資料": {
+      "file": "voice/clips/ee9a18ecc295c224a72ad9b2.wav",
+      "bytes": 47178,
+      "duration": 1.473,
+      "cached": false,
+      "category": "core"
+    },
+    "漲": {
+      "file": "voice/clips/e42129e7b7882a6a9c090276.wav",
+      "bytes": 13680,
+      "duration": 0.426,
+      "cached": false,
+      "category": "core"
+    },
+    "跌": {
+      "file": "voice/clips/64e62ead91693545349563c2.wav",
+      "bytes": 7508,
+      "duration": 0.233,
+      "cached": false,
+      "category": "core"
+    },
+    "點": {
+      "file": "voice/clips/ab626f6e09a7906800ba518e.wav",
+      "bytes": 14092,
+      "duration": 0.439,
+      "cached": false,
+      "category": "core"
+    },
+    "負": {
+      "file": "voice/clips/803627a3dc349c682bfc76ba.wav",
+      "bytes": 13514,
+      "duration": 0.421,
+      "cached": false,
+      "category": "core"
+    },
+    "百分之": {
+      "file": "voice/clips/86f8cc82c8a60f25e6196f58.wav",
+      "bytes": 31730,
+      "duration": 0.99,
+      "cached": false,
+      "category": "core"
+    },
+    "到": {
+      "file": "voice/clips/138802de0bed86b9b262a049.wav",
+      "bytes": 10646,
+      "duration": 0.331,
+      "cached": false,
+      "category": "core"
+    },
+    "至": {
+      "file": "voice/clips/d15e97dd56fa0a7ae5a9024c.wav",
+      "bytes": 17658,
+      "duration": 0.55,
+      "cached": false,
+      "category": "core"
+    },
+    "月": {
+      "file": "voice/clips/433cf5cf8214142254334e56.wav",
+      "bytes": 11560,
+      "duration": 0.36,
+      "cached": false,
+      "category": "core"
+    },
+    "號": {
+      "file": "voice/clips/bcc2ebb28471095a176cdcc7.wav",
+      "bytes": 16116,
+      "duration": 0.502,
+      "cached": false,
+      "category": "core"
+    },
+    "拜": {
+      "file": "voice/clips/e7622834e55eb19a5fcb3964.wav",
+      "bytes": 12782,
+      "duration": 0.398,
+      "cached": false,
+      "category": "core"
+    },
+    "年": {
+      "file": "voice/clips/f33742ccbccd6daba903582e.wav",
+      "bytes": 17612,
+      "duration": 0.549,
+      "cached": false,
+      "category": "core"
+    },
+    "歲": {
+      "file": "voice/clips/19f215cda46cb8c01038bc8a.wav",
+      "bytes": 16600,
+      "duration": 0.517,
+      "cached": false,
+      "category": "core"
+    },
+    "今天": {
+      "file": "voice/clips/ec97fac2c8c9dac8471606c7.wav",
+      "bytes": 26890,
+      "duration": 0.839,
+      "cached": false,
+      "category": "core"
+    },
+    "明天": {
+      "file": "voice/clips/2716e61f8e978ef97bb8494e.wav",
+      "bytes": 21150,
+      "duration": 0.66,
+      "cached": false,
+      "category": "core"
+    },
+    "後天": {
+      "file": "voice/clips/4a0104dd5b5257917b4619a1.wav",
+      "bytes": 24030,
+      "duration": 0.75,
+      "cached": false,
+      "category": "core"
+    },
+    "今日": {
+      "file": "voice/clips/dc60bd4106025834adc55df0.wav",
+      "bytes": 19458,
+      "duration": 0.607,
+      "cached": false,
+      "category": "core"
+    },
+    "明日": {
+      "file": "voice/clips/c0a6b5aed0ecefc34da18403.wav",
+      "bytes": 22658,
+      "duration": 0.707,
+      "cached": false,
+      "category": "core"
+    },
+    "昨晡日": {
+      "file": "voice/clips/948ab0081a55c4145d8189f0.wav",
+      "bytes": 25330,
+      "duration": 0.79,
+      "cached": false,
+      "category": "core"
+    },
+    "天氣": {
+      "file": "voice/clips/48526312d609241dba617249.wav",
+      "bytes": 23710,
+      "duration": 0.74,
+      "cached": false,
+      "category": "core"
+    },
+    "氣溫": {
+      "file": "voice/clips/40e076614aa220d7f93a4762.wav",
+      "bytes": 23070,
+      "duration": 0.72,
+      "cached": false,
+      "category": "core"
+    },
+    "降雨機率": {
+      "file": "voice/clips/7cc5937a81f663dd164bd501.wav",
+      "bytes": 32244,
+      "duration": 1.006,
+      "cached": false,
+      "category": "core"
+    },
+    "風": {
+      "file": "voice/clips/8c76ddb387956432ade90260.wav",
+      "bytes": 17086,
+      "duration": 0.533,
+      "cached": false,
+      "category": "core"
+    },
+    "風向": {
+      "file": "voice/clips/d12e17467a18590e0c319814.wav",
+      "bytes": 24608,
+      "duration": 0.768,
+      "cached": false,
+      "category": "core"
+    },
+    "請注意": {
+      "file": "voice/clips/4ab87a676c331e00e0b12c82.wav",
+      "bytes": 30182,
+      "duration": 0.942,
+      "cached": false,
+      "category": "core"
+    },
+    "注意": {
+      "file": "voice/clips/3e990aa7c5d7d8df748a91fe.wav",
+      "bytes": 23122,
+      "duration": 0.721,
+      "cached": false,
+      "category": "core"
+    },
+    "影響到": {
+      "file": "voice/clips/e21ae5bf63c142a21e3e8bc7.wav",
+      "bytes": 31028,
+      "duration": 0.968,
+      "cached": false,
+      "category": "core"
+    },
+    "列入警戒區": {
+      "file": "voice/clips/282125f2ecc1ece0abad5320.wav",
+      "bytes": 44516,
+      "duration": 1.39,
+      "cached": false,
+      "category": "core"
+    },
+    "特報": {
+      "file": "voice/clips/e175bf61465f85f2908b4022.wav",
+      "bytes": 20202,
+      "duration": 0.63,
+      "cached": false,
+      "category": "core"
+    },
+    "警報": {
+      "file": "voice/clips/fa1eb69908ad07112db63fbe.wav",
+      "bytes": 19614,
+      "duration": 0.612,
+      "cached": false,
+      "category": "core"
+    },
+    "解除": {
+      "file": "voice/clips/b565becb345f8d2a97b4bf3d.wav",
+      "bytes": 21408,
+      "duration": 0.668,
+      "cached": false,
+      "category": "core"
+    },
+    "陸上強風特報": {
+      "file": "voice/clips/28f98134edf5589a624a0de3.wav",
+      "bytes": 58902,
+      "duration": 1.839,
+      "cached": false,
+      "category": "core"
+    },
+    "海上颱風警報": {
+      "file": "voice/clips/0d49797735f6a09d500f5cc4.wav",
+      "bytes": 61006,
+      "duration": 1.905,
+      "cached": false,
+      "category": "core"
+    },
+    "陸上颱風警報": {
+      "file": "voice/clips/e63073b7659d03985e5b7f52.wav",
+      "bytes": 61378,
+      "duration": 1.917,
+      "cached": false,
+      "category": "core"
+    },
+    "颱風": {
+      "file": "voice/clips/12d7e19889d5b6a68c2279ec.wav",
+      "bytes": 29454,
+      "duration": 0.919,
+      "cached": false,
+      "category": "core"
+    },
+    "豪雨": {
+      "file": "voice/clips/95468836160422b84f6e6341.wav",
+      "bytes": 25724,
+      "duration": 0.802,
+      "cached": false,
+      "category": "core"
+    },
+    "大雨": {
+      "file": "voice/clips/6003a2427cbba0a5c4128552.wav",
+      "bytes": 26312,
+      "duration": 0.821,
+      "cached": false,
+      "category": "core"
+    },
+    "低溫": {
+      "file": "voice/clips/9945f14c515468f3f8515108.wav",
+      "bytes": 24888,
+      "duration": 0.776,
+      "cached": false,
+      "category": "core"
+    },
+    "寒流": {
+      "file": "voice/clips/038aa1568a0de73be0ce651f.wav",
+      "bytes": 22700,
+      "duration": 0.708,
+      "cached": false,
+      "category": "core"
+    },
+    "強風": {
+      "file": "voice/clips/5aa47690cf6d860d8af7b616.wav",
+      "bytes": 24670,
+      "duration": 0.77,
+      "cached": false,
+      "category": "core"
+    },
+    "鄉親": {
+      "file": "voice/clips/e1fc5da41dc919db635f40c5.wav",
+      "bytes": 25466,
+      "duration": 0.794,
+      "cached": false,
+      "category": "core"
+    },
+    "大家好": {
+      "file": "voice/clips/fcb1375c5056919db20e8277.wav",
+      "bytes": 24444,
+      "duration": 0.762,
+      "cached": false,
+      "category": "core"
+    },
+    "以下": {
+      "file": "voice/clips/80a5c4ca4b6d958fce58dabc.wav",
+      "bytes": 20470,
+      "duration": 0.638,
+      "cached": false,
+      "category": "core"
+    },
+    "以上": {
+      "file": "voice/clips/94e64da800f69c285290975e.wav",
+      "bytes": 20150,
+      "duration": 0.628,
+      "cached": false,
+      "category": "core"
+    },
+    "報告": {
+      "file": "voice/clips/63f369c363f14c49a0cbc2e6.wav",
+      "bytes": 21904,
+      "duration": 0.683,
+      "cached": false,
+      "category": "core"
+    },
+    "先來報告天氣": {
+      "file": "voice/clips/efc48f2605a628628fdda089.wav",
+      "bytes": 52194,
+      "duration": 1.63,
+      "cached": false,
+      "category": "core"
+    },
+    "祝大家": {
+      "file": "voice/clips/43a85345d54e6f42177e559a.wav",
+      "bytes": 27386,
+      "duration": 0.854,
+      "cached": false,
+      "category": "core"
+    },
+    "平安": {
+      "file": "voice/clips/07fa4b9450c9b0dded7b01c9.wav",
+      "bytes": 23122,
+      "duration": 0.721,
+      "cached": false,
+      "category": "core"
+    },
+    "健康": {
+      "file": "voice/clips/f3846a0b8df85a2cbda6c6bc.wav",
+      "bytes": 28170,
+      "duration": 0.879,
+      "cached": false,
+      "category": "core"
+    },
+    "快樂": {
+      "file": "voice/clips/3ca0f4ff0674adad1a24f18a.wav",
+      "bytes": 19076,
+      "duration": 0.595,
+      "cached": false,
+      "category": "core"
+    },
+    "行情": {
+      "file": "voice/clips/525d2e8665533d8b8ac9c5dc.wav",
+      "bytes": 26900,
+      "duration": 0.839,
+      "cached": false,
+      "category": "core"
+    },
+    "價格": {
+      "file": "voice/clips/b2308df46f967c3e264a15f9.wav",
+      "bytes": 16104,
+      "duration": 0.502,
+      "cached": false,
+      "category": "core"
+    },
+    "中央氣象署": {
+      "file": "voice/clips/9f97de3eb566398c6d1e5107.wav",
+      "bytes": 48694,
+      "duration": 1.52,
+      "cached": false,
+      "category": "core"
+    },
+    "白天": {
+      "file": "voice/clips/2d1184741b6843b265ae9597.wav",
+      "bytes": 28746,
+      "duration": 0.897,
+      "cached": false,
+      "category": "core"
+    },
+    "晚上": {
+      "file": "voice/clips/8491cbfa9213dc07c3dcb246.wav",
+      "bytes": 21522,
+      "duration": 0.671,
+      "cached": false,
+      "category": "core"
+    },
+    "清晨": {
+      "file": "voice/clips/de79ca862e52975cc4dc370d.wav",
+      "bytes": 27684,
+      "duration": 0.864,
+      "cached": false,
+      "category": "core"
+    },
+    "夜晚": {
+      "file": "voice/clips/8c714bdf49ea36dd177edbe5.wav",
+      "bytes": 16630,
+      "duration": 0.518,
+      "cached": false,
+      "category": "core"
+    },
+    "機率": {
+      "file": "voice/clips/6790e8b853638fae6f054721.wav",
+      "bytes": 15578,
+      "duration": 0.485,
+      "cached": false,
+      "category": "core"
+    },
+    "降雨": {
+      "file": "voice/clips/58894fa885cb70486989671f.wav",
+      "bytes": 19934,
+      "duration": 0.622,
+      "cached": false,
+      "category": "core"
+    },
+    "局部": {
+      "file": "voice/clips/f19a375f811cc7e2f0c2be03.wav",
+      "bytes": 19408,
+      "duration": 0.605,
+      "cached": false,
+      "category": "core"
+    },
+    "短暫": {
+      "file": "voice/clips/7ec3ba52639fbf475ac52eb6.wav",
+      "bytes": 22110,
+      "duration": 0.69,
+      "cached": false,
+      "category": "core"
+    },
+    "雷": {
+      "file": "voice/clips/911a7e0d61517126b398a79f.wav",
+      "bytes": 16436,
+      "duration": 0.512,
+      "cached": false,
+      "category": "core"
+    },
+    "陣": {
+      "file": "voice/clips/ad28889d7804d10ed1e0cddc.wav",
+      "bytes": 14474,
+      "duration": 0.451,
+      "cached": false,
+      "category": "core"
+    },
+    "雨": {
+      "file": "voice/clips/323d25e95932e074c4c711ed.wav",
+      "bytes": 18572,
+      "duration": 0.579,
+      "cached": false,
+      "category": "core"
+    },
+    "霧": {
+      "file": "voice/clips/a8e95efcc02994619addb109.wav",
+      "bytes": 12886,
+      "duration": 0.401,
+      "cached": false,
+      "category": "core"
+    },
+    "東北風": {
+      "file": "voice/clips/9f3aa21cc63cb2d05a49e6f1.wav",
+      "bytes": 36560,
+      "duration": 1.141,
+      "cached": false,
+      "category": "core"
+    },
+    "偏東風": {
+      "file": "voice/clips/cb3ce0c9c17c13d3f1b50ac8.wav",
+      "bytes": 38994,
+      "duration": 1.217,
+      "cached": false,
+      "category": "core"
+    },
+    "東南風": {
+      "file": "voice/clips/697db3dc8ba7173f513a25df.wav",
+      "bytes": 32244,
+      "duration": 1.006,
+      "cached": false,
+      "category": "core"
+    },
+    "南風": {
+      "file": "voice/clips/7a00379a5a4cf920256cbb6c.wav",
+      "bytes": 29500,
+      "duration": 0.92,
+      "cached": false,
+      "category": "core"
+    },
+    "西南風": {
+      "file": "voice/clips/11782876d640ee02c015e1be.wav",
+      "bytes": 35176,
+      "duration": 1.098,
+      "cached": false,
+      "category": "core"
+    },
+    "偏西風": {
+      "file": "voice/clips/8f324745ec9698d7cd44a7f2.wav",
+      "bytes": 37778,
+      "duration": 1.179,
+      "cached": false,
+      "category": "core"
+    },
+    "西北風": {
+      "file": "voice/clips/244594e48dd1fb792f2df17f.wav",
+      "bytes": 34640,
+      "duration": 1.081,
+      "cached": false,
+      "category": "core"
+    },
+    "北風": {
+      "file": "voice/clips/db1b7f8f67cca4afa0b2545d.wav",
+      "bytes": 22224,
+      "duration": 0.693,
+      "cached": false,
+      "category": "core"
+    },
+    "立春": {
+      "file": "voice/clips/e55d8438fceb4abbd8cbe259.wav",
+      "bytes": 22612,
+      "duration": 0.705,
+      "cached": false,
+      "category": "core"
+    },
+    "雨水": {
+      "file": "voice/clips/b435fec4bd6c37ce9c08f532.wav",
+      "bytes": 23390,
+      "duration": 0.73,
+      "cached": false,
+      "category": "core"
+    },
+    "驚蟄": {
+      "file": "voice/clips/53bbbfd198119d47870b7503.wav",
+      "bytes": 16322,
+      "duration": 0.509,
+      "cached": false,
+      "category": "core"
+    },
+    "春分": {
+      "file": "voice/clips/af064e9c9b6ea8ecc5954212.wav",
+      "bytes": 26374,
+      "duration": 0.823,
+      "cached": false,
+      "category": "core"
+    },
+    "清明": {
+      "file": "voice/clips/9ceb1102d3347200ba393d90.wav",
+      "bytes": 26838,
+      "duration": 0.837,
+      "cached": false,
+      "category": "core"
+    },
+    "穀雨": {
+      "file": "voice/clips/4613429e8d6f43afbc60f3a1.wav",
+      "bytes": 20802,
+      "duration": 0.649,
+      "cached": false,
+      "category": "core"
+    },
+    "立夏": {
+      "file": "voice/clips/a29ec4dc3387b8487ba4b3db.wav",
+      "bytes": 19984,
+      "duration": 0.623,
+      "cached": false,
+      "category": "core"
+    },
+    "小滿": {
+      "file": "voice/clips/f6a87b729017120bc9d51954.wav",
+      "bytes": 24980,
+      "duration": 0.779,
+      "cached": false,
+      "category": "core"
+    },
+    "芒種": {
+      "file": "voice/clips/c8a37cfa8f93d9641a9242e7.wav",
+      "bytes": 23070,
+      "duration": 0.72,
+      "cached": false,
+      "category": "core"
+    },
+    "夏至": {
+      "file": "voice/clips/53f9f6bac2791260aebc51a2.wav",
+      "bytes": 22544,
+      "duration": 0.703,
+      "cached": false,
+      "category": "core"
+    },
+    "小暑": {
+      "file": "voice/clips/ea95083d5fb37396f50afe9b.wav",
+      "bytes": 29130,
+      "duration": 0.909,
+      "cached": false,
+      "category": "core"
+    },
+    "大暑": {
+      "file": "voice/clips/70bbadec103cf15d6719158b.wav",
+      "bytes": 23804,
+      "duration": 0.743,
+      "cached": false,
+      "category": "core"
+    },
+    "立秋": {
+      "file": "voice/clips/24c630d96bc22e6b8c83528a.wav",
+      "bytes": 21968,
+      "duration": 0.685,
+      "cached": false,
+      "category": "core"
+    },
+    "處暑": {
+      "file": "voice/clips/181724abdcc98a0211fbf398.wav",
+      "bytes": 21698,
+      "duration": 0.677,
+      "cached": false,
+      "category": "core"
+    },
+    "白露": {
+      "file": "voice/clips/76092fb05164dd48a5604bf2.wav",
+      "bytes": 25260,
+      "duration": 0.788,
+      "cached": false,
+      "category": "core"
+    },
+    "秋分": {
+      "file": "voice/clips/2bf357167f6966fe8069d23b.wav",
+      "bytes": 26952,
+      "duration": 0.841,
+      "cached": false,
+      "category": "core"
+    },
+    "寒露": {
+      "file": "voice/clips/a14628908f161e5e79d92dad.wav",
+      "bytes": 19996,
+      "duration": 0.624,
+      "cached": false,
+      "category": "core"
+    },
+    "霜降": {
+      "file": "voice/clips/5a1920b0f4f880b30b1b0bcb.wav",
+      "bytes": 22956,
+      "duration": 0.716,
+      "cached": false,
+      "category": "core"
+    },
+    "立冬": {
+      "file": "voice/clips/18120bb14ac48396c7179a25.wav",
+      "bytes": 27700,
+      "duration": 0.864,
+      "cached": false,
+      "category": "core"
+    },
+    "小雪": {
+      "file": "voice/clips/6068c451cf6e0a736cd21020.wav",
+      "bytes": 20894,
+      "duration": 0.652,
+      "cached": false,
+      "category": "core"
+    },
+    "大雪": {
+      "file": "voice/clips/d0bd0088d777f963e1b2a6ab.wav",
+      "bytes": 19614,
+      "duration": 0.612,
+      "cached": false,
+      "category": "core"
+    },
+    "冬至": {
+      "file": "voice/clips/37ad0a404e16e41292ac3485.wav",
+      "bytes": 23276,
+      "duration": 0.726,
+      "cached": false,
+      "category": "core"
+    },
+    "小寒": {
+      "file": "voice/clips/cd700315c437c27747d47e2b.wav",
+      "bytes": 24556,
+      "duration": 0.766,
+      "cached": false,
+      "category": "core"
+    },
+    "大寒": {
+      "file": "voice/clips/17ddc5ee1f97c0bf01a70315.wav",
+      "bytes": 27814,
+      "duration": 0.868,
+      "cached": false,
+      "category": "core"
+    },
+    "拜一": {
+      "file": "voice/clips/fbe99dafd6536fcc9b9afaf5.wav",
+      "bytes": 19344,
+      "duration": 0.603,
+      "cached": false,
+      "category": "core"
+    },
+    "拜二": {
+      "file": "voice/clips/46b336796d66dea72e5d0872.wav",
+      "bytes": 20728,
+      "duration": 0.646,
+      "cached": false,
+      "category": "core"
+    },
+    "拜三": {
+      "file": "voice/clips/eaf682208178d303be340b87.wav",
+      "bytes": 27374,
+      "duration": 0.854,
+      "cached": false,
+      "category": "core"
+    },
+    "拜四": {
+      "file": "voice/clips/8ae3eb3933670c6abb094824.wav",
+      "bytes": 21100,
+      "duration": 0.658,
+      "cached": false,
+      "category": "core"
+    },
+    "拜五": {
+      "file": "voice/clips/8a01e8dfcd32610a87eaa19f.wav",
+      "bytes": 22700,
+      "duration": 0.708,
+      "cached": false,
+      "category": "core"
+    },
+    "拜六": {
+      "file": "voice/clips/9a4c84b8a0e9196fd22fedae.wav",
+      "bytes": 18818,
+      "duration": 0.587,
+      "cached": false,
+      "category": "core"
+    },
+    "拜日": {
+      "file": "voice/clips/30619b8ca590fbd2ebceddb5.wav",
+      "bytes": 15908,
+      "duration": 0.496,
+      "cached": false,
+      "category": "core"
+    },
+    "陰時多雲": {
+      "file": "voice/clips/495332694e198952ed343fc9.wav",
+      "bytes": 40326,
+      "duration": 1.259,
+      "cached": false,
+      "category": "weather"
+    },
+    "晴時多雲": {
+      "file": "voice/clips/6491441d4e4b6374f0a5c9ca.wav",
+      "bytes": 43196,
+      "duration": 1.349,
+      "cached": false,
+      "category": "weather"
+    },
+    "多雲時晴": {
+      "file": "voice/clips/413a57ec3dddfbc8b15fcab5.wav",
+      "bytes": 43082,
+      "duration": 1.345,
+      "cached": false,
+      "category": "weather"
+    },
+    "多雲時陰": {
+      "file": "voice/clips/5e6a4e6d1d278681caec66c4.wav",
+      "bytes": 46362,
+      "duration": 1.447,
+      "cached": false,
+      "category": "weather"
+    },
+    "陰時多雲短暫雨": {
+      "file": "voice/clips/766570e144abacace385e545.wav",
+      "bytes": 80388,
+      "duration": 2.511,
+      "cached": false,
+      "category": "weather"
+    },
+    "多雲短暫雨": {
+      "file": "voice/clips/124cd284daf9cfb9ff27f48c.wav",
+      "bytes": 51666,
+      "duration": 1.613,
+      "cached": false,
+      "category": "weather"
+    },
+    "陰短暫雨": {
+      "file": "voice/clips/961805b8191795fc90c315cd.wav",
+      "bytes": 36972,
+      "duration": 1.154,
+      "cached": false,
+      "category": "weather"
+    },
+    "多雲陣雨": {
+      "file": "voice/clips/d4ab8dca43afe9aa69b38aec.wav",
+      "bytes": 37714,
+      "duration": 1.177,
+      "cached": false,
+      "category": "weather"
+    },
+    "陰陣雨": {
+      "file": "voice/clips/f6f41b689a10468f58ac83f6.wav",
+      "bytes": 31810,
+      "duration": 0.993,
+      "cached": false,
+      "category": "weather"
+    },
+    "晴午後短暫雷陣雨": {
+      "file": "voice/clips/96d301409528a8495e38628c.wav",
+      "bytes": 86136,
+      "duration": 2.69,
+      "cached": false,
+      "category": "weather"
+    },
+    "多雲午後短暫雷陣雨": {
+      "file": "voice/clips/757070c9a6799c49236a9752.wav",
+      "bytes": 81812,
+      "duration": 2.555,
+      "cached": false,
+      "category": "weather"
+    },
+    "局部短暫雨": {
+      "file": "voice/clips/d00f295df3de4c091fb0d49a.wav",
+      "bytes": 53524,
+      "duration": 1.671,
+      "cached": false,
+      "category": "weather"
+    },
+    "局部陣雨": {
+      "file": "voice/clips/75480694cba5a27f4b1a1a13.wav",
+      "bytes": 39252,
+      "duration": 1.225,
+      "cached": false,
+      "category": "weather"
+    },
+    "局部雷雨": {
+      "file": "voice/clips/06de3ea550a8d8122f8f8509.wav",
+      "bytes": 34526,
+      "duration": 1.078,
+      "cached": false,
+      "category": "weather"
+    },
+    "有雨": {
+      "file": "voice/clips/1e68514d95c0dbbb5b1f2d3e.wav",
+      "bytes": 23288,
+      "duration": 0.726,
+      "cached": false,
+      "category": "weather"
+    },
+    "無雨": {
+      "file": "voice/clips/4e549da7d89028e1ab7ab256.wav",
+      "bytes": 23076,
+      "duration": 0.72,
+      "cached": false,
+      "category": "weather"
+    },
+    "多雲": {
+      "file": "voice/clips/7cfc10d29a4d0d4f6cc99407.wav",
+      "bytes": 22442,
+      "duration": 0.7,
+      "cached": false,
+      "category": "weather"
+    },
+    "晴": {
+      "file": "voice/clips/89944bc80fdaa9b31b8b06d7.wav",
+      "bytes": 23298,
+      "duration": 0.727,
+      "cached": false,
+      "category": "weather"
+    },
+    "陰": {
+      "file": "voice/clips/6a94b35f8a796fb812d6913e.wav",
+      "bytes": 14742,
+      "duration": 0.459,
+      "cached": false,
+      "category": "weather"
+    },
+    "短暫雨": {
+      "file": "voice/clips/e5a99b83e37486ec4cf06941.wav",
+      "bytes": 31874,
+      "duration": 0.995,
+      "cached": false,
+      "category": "weather"
+    },
+    "陣雨": {
+      "file": "voice/clips/89e210004b2632567b577d83.wav",
+      "bytes": 25392,
+      "duration": 0.792,
+      "cached": false,
+      "category": "weather"
+    },
+    "雷雨": {
+      "file": "voice/clips/639a6fb280935d412189489f.wav",
+      "bytes": 24098,
+      "duration": 0.752,
+      "cached": false,
+      "category": "weather"
+    },
+    "舒適": {
+      "file": "voice/clips/ffed9af60d3576cc2851323c.wav",
+      "bytes": 18922,
+      "duration": 0.59,
+      "cached": false,
+      "category": "weather"
+    },
+    "寒冷": {
+      "file": "voice/clips/707bd1286d61616b13e4a26b.wav",
+      "bytes": 25682,
+      "duration": 0.801,
+      "cached": false,
+      "category": "weather"
+    },
+    "炎熱": {
+      "file": "voice/clips/d7e3ca8e8d18c54aef205f46.wav",
+      "bytes": 24288,
+      "duration": 0.758,
+      "cached": false,
+      "category": "weather"
+    },
+    "涼爽": {
+      "file": "voice/clips/c79308724e5f3fe28fccff92.wav",
+      "bytes": 22968,
+      "duration": 0.716,
+      "cached": false,
+      "category": "weather"
+    },
+    "潮濕": {
+      "file": "voice/clips/f86a0985f7a58463d1c10ad9.wav",
+      "bytes": 19150,
+      "duration": 0.597,
+      "cached": false,
+      "category": "weather"
+    },
+    "乾燥": {
+      "file": "voice/clips/f22fa1d69f0c42f9badcaafe.wav",
+      "bytes": 25310,
+      "duration": 0.79,
+      "cached": false,
+      "category": "weather"
+    },
+    "甘露梨": {
+      "file": "voice/clips/c07020945c07aade18c1e985.wav",
+      "bytes": 28394,
+      "duration": 0.886,
+      "cached": true,
+      "category": "names"
+    },
+    "寶島甘露梨": {
+      "file": "voice/clips/bc7a21e5688b41647643418c.wav",
+      "bytes": 42698,
+      "duration": 1.333,
+      "cached": false,
+      "category": "names"
+    },
+    "新興梨": {
+      "file": "voice/clips/ae9c03dcb955fb5398eb31d3.wav",
+      "bytes": 33164,
+      "duration": 1.035,
+      "cached": true,
+      "category": "names"
+    },
+    "四千零二十九梨": {
+      "file": "voice/clips/f005a6c1757ea06ac52bee5e.wav",
+      "bytes": 79392,
+      "duration": 2.48,
+      "cached": true,
+      "category": "names"
+    },
+    "甜柿": {
+      "file": "voice/clips/00502b26100f128746fcb966.wav",
+      "bytes": 26786,
+      "duration": 0.836,
+      "cached": true,
+      "category": "names"
+    },
+    "紅柿": {
+      "file": "voice/clips/3e7e46eeadccf1d8fb30205b.wav",
+      "bytes": 25584,
+      "duration": 0.798,
+      "cached": true,
+      "category": "names"
+    },
+    "椪柑": {
+      "file": "voice/clips/64ad177b642fc97e6a9360f8.wav",
+      "bytes": 27592,
+      "duration": 0.861,
+      "cached": true,
+      "category": "names"
+    },
+    "桶柑": {
+      "file": "voice/clips/fa0364ff5b808eb6326e3d06.wav",
+      "bytes": 26156,
+      "duration": 0.816,
+      "cached": true,
+      "category": "names"
+    },
+    "茂谷柑": {
+      "file": "voice/clips/c6bdac18a2ae1d82f9f3363c.wav",
+      "bytes": 38366,
+      "duration": 1.198,
+      "cached": true,
+      "category": "names"
+    },
+    "水蜜桃": {
+      "file": "voice/clips/15957e7b44c3260351503f96.wav",
+      "bytes": 33628,
+      "duration": 1.05,
+      "cached": true,
+      "category": "names"
+    },
+    "李仔": {
+      "file": "voice/clips/f52741678a810be3d5fdd2b9.wav",
+      "bytes": 24568,
+      "duration": 0.766,
+      "cached": true,
+      "category": "names"
+    },
+    "桃接李": {
+      "file": "voice/clips/62dd6f98d125481ffdb495d0.wav",
+      "bytes": 38200,
+      "duration": 1.192,
+      "cached": false,
+      "category": "names"
+    },
+    "梅仔": {
+      "file": "voice/clips/69d87e8c7f7e4a5d36e5acf3.wav",
+      "bytes": 23854,
+      "duration": 0.744,
+      "cached": true,
+      "category": "names"
+    },
+    "梅": {
+      "file": "voice/clips/9d12b5f200058e3c23cf7398.wav",
+      "bytes": 13618,
+      "duration": 0.424,
+      "cached": false,
+      "category": "names"
+    },
+    "龍眼": {
+      "file": "voice/clips/09ea0f3989e1d419431224e8.wav",
+      "bytes": 19778,
+      "duration": 0.617,
+      "cached": true,
+      "category": "names"
+    },
+    "荔枝": {
+      "file": "voice/clips/4d6227107c970e7be9401be0.wav",
+      "bytes": 20150,
+      "duration": 0.628,
+      "cached": true,
+      "category": "names"
+    },
+    "酪梨": {
+      "file": "voice/clips/0dd2aff9096fd486f023d6b6.wav",
+      "bytes": 21648,
+      "duration": 0.675,
+      "cached": true,
+      "category": "names"
+    },
+    "桂竹筍": {
+      "file": "voice/clips/c523d5e3538bc30868d943ac.wav",
+      "bytes": 30222,
+      "duration": 0.943,
+      "cached": true,
+      "category": "names"
+    },
+    "綠竹筍": {
+      "file": "voice/clips/e7123306ab4df95ead210782.wav",
+      "bytes": 32850,
+      "duration": 1.025,
+      "cached": true,
+      "category": "names"
+    },
+    "咖啡": {
+      "file": "voice/clips/d94069c302aa9676a82d28dc.wav",
+      "bytes": 25084,
+      "duration": 0.782,
+      "cached": true,
+      "category": "names"
+    },
+    "香菇": {
+      "file": "voice/clips/35f496c0c9c3b19fee470b0f.wav",
+      "bytes": 26136,
+      "duration": 0.815,
+      "cached": true,
+      "category": "names"
+    },
+    "臺北二": {
+      "file": "voice/clips/09a048be7c61c6182249c226.wav",
+      "bytes": 26466,
+      "duration": 0.826,
+      "cached": true,
+      "category": "names"
+    },
+    "臺北市場": {
+      "file": "voice/clips/cba16191a25bdb7adcad600b.wav",
+      "bytes": 33318,
+      "duration": 1.04,
+      "cached": true,
+      "category": "names"
+    },
+    "臺北一": {
+      "file": "voice/clips/d722640e95935627e7190991.wav",
+      "bytes": 28798,
+      "duration": 0.899,
+      "cached": true,
+      "category": "names"
+    },
+    "板橋區": {
+      "file": "voice/clips/e8b6d2a36abac3fa00de58a5.wav",
+      "bytes": 33474,
+      "duration": 1.045,
+      "cached": true,
+      "category": "names"
+    },
+    "三重區": {
+      "file": "voice/clips/1d8b673b3a1da897d5ec3aa3.wav",
+      "bytes": 37880,
+      "duration": 1.182,
+      "cached": true,
+      "category": "names"
+    },
+    "宜蘭市": {
+      "file": "voice/clips/1814d146cce5dcd9978744cb.wav",
+      "bytes": 33360,
+      "duration": 1.041,
+      "cached": true,
+      "category": "names"
+    },
+    "桃農": {
+      "file": "voice/clips/2dc27150ee02dad69001f233.wav",
+      "bytes": 25084,
+      "duration": 0.782,
+      "cached": true,
+      "category": "names"
+    },
+    "臺中市": {
+      "file": "voice/clips/820758ac3b936c5946e27d77.wav",
+      "bytes": 27890,
+      "duration": 0.87,
+      "cached": true,
+      "category": "names"
+    },
+    "臺中市場": {
+      "file": "voice/clips/1d0a933a03cfbe9ecdbddab3.wav",
+      "bytes": 44784,
+      "duration": 1.398,
+      "cached": false,
+      "category": "names"
+    },
+    "豐原區": {
+      "file": "voice/clips/be9af8dd3090c0992056f862.wav",
+      "bytes": 36446,
+      "duration": 1.138,
+      "cached": true,
+      "category": "names"
+    },
+    "東勢區": {
+      "file": "voice/clips/abc6f727552089158c5c58eb.wav",
+      "bytes": 29016,
+      "duration": 0.905,
+      "cached": true,
+      "category": "names"
+    },
+    "東勢鎮": {
+      "file": "voice/clips/44f4c7efd91f6123af6a026d.wav",
+      "bytes": 29964,
+      "duration": 0.935,
+      "cached": false,
+      "category": "names"
+    },
+    "永靖鄉": {
+      "file": "voice/clips/53e9d0e65390360a9bf4fdc9.wav",
+      "bytes": 28158,
+      "duration": 0.879,
+      "cached": true,
+      "category": "names"
+    },
+    "彰化市場": {
+      "file": "voice/clips/7e1a5b1d661d6ae873ed8eb0.wav",
+      "bytes": 42338,
+      "duration": 1.322,
+      "cached": true,
+      "category": "names"
+    },
+    "溪湖鎮": {
+      "file": "voice/clips/869a9abe35e6d7d90b11bba8.wav",
+      "bytes": 31192,
+      "duration": 0.973,
+      "cached": false,
+      "category": "names"
+    },
+    "南投市": {
+      "file": "voice/clips/e45deca190e9d281d800b5a7.wav",
+      "bytes": 42132,
+      "duration": 1.315,
+      "cached": true,
+      "category": "names"
+    },
+    "嘉義市": {
+      "file": "voice/clips/46c31115037529414f7f698b.wav",
+      "bytes": 32152,
+      "duration": 1.003,
+      "cached": true,
+      "category": "names"
+    },
+    "西螺鎮": {
+      "file": "voice/clips/f79d4057d511f1b19d5354af.wav",
+      "bytes": 28592,
+      "duration": 0.892,
+      "cached": true,
+      "category": "names"
+    },
+    "臺南市場": {
+      "file": "voice/clips/0b77c4c38d839d9b06dbc44f.wav",
+      "bytes": 41326,
+      "duration": 1.29,
+      "cached": true,
+      "category": "names"
+    },
+    "高雄市": {
+      "file": "voice/clips/0f068fc541408871c81ac7dc.wav",
+      "bytes": 31708,
+      "duration": 0.99,
+      "cached": true,
+      "category": "names"
+    },
+    "高雄市場": {
+      "file": "voice/clips/a2b93b3361d16461fcdf1c0b.wav",
+      "bytes": 38510,
+      "duration": 1.202,
+      "cached": false,
+      "category": "names"
+    },
+    "鳳山區": {
+      "file": "voice/clips/6fc2139d4b746776414e28f5.wav",
+      "bytes": 40046,
+      "duration": 1.25,
+      "cached": true,
+      "category": "names"
+    },
+    "屏東市": {
+      "file": "voice/clips/1cd35b949e2c378a72407bf0.wav",
+      "bytes": 27530,
+      "duration": 0.859,
+      "cached": true,
+      "category": "names"
+    },
+    "臺東市": {
+      "file": "voice/clips/a7e0b1b9cd5c4c6104d47858.wav",
+      "bytes": 25980,
+      "duration": 0.81,
+      "cached": true,
+      "category": "names"
+    },
+    "花蓮市": {
+      "file": "voice/clips/c67861be252b07a21cb9b47e.wav",
+      "bytes": 27776,
+      "duration": 0.867,
+      "cached": true,
+      "category": "names"
+    },
+    "零": {
+      "file": "voice/clips/aaec396c28972411d47f8f84.wav",
+      "bytes": 27226,
+      "duration": 0.849,
+      "cached": false,
+      "category": "numbers"
+    },
+    "一": {
+      "file": "voice/clips/475377b4613de710d20510a8.wav",
+      "bytes": 11930,
+      "duration": 0.371,
+      "cached": false,
+      "category": "numbers"
+    },
+    "二": {
+      "file": "voice/clips/603a92c7b80d8e1be7855329.wav",
+      "bytes": 18036,
+      "duration": 0.562,
+      "cached": false,
+      "category": "numbers"
+    },
+    "三": {
+      "file": "voice/clips/ba969d1f894836c5cdd3ac29.wav",
+      "bytes": 24196,
+      "duration": 0.755,
+      "cached": false,
+      "category": "numbers"
+    },
+    "四": {
+      "file": "voice/clips/1ad546b275d61b8d593b9e1e.wav",
+      "bytes": 17984,
+      "duration": 0.561,
+      "cached": false,
+      "category": "numbers"
+    },
+    "五": {
+      "file": "voice/clips/f82d88fc2ce6e7379c2d53e0.wav",
+      "bytes": 16240,
+      "duration": 0.506,
+      "cached": false,
+      "category": "numbers"
+    },
+    "六": {
+      "file": "voice/clips/8b11a81bd71d67900f7afc27.wav",
+      "bytes": 11416,
+      "duration": 0.355,
+      "cached": false,
+      "category": "numbers"
+    },
+    "七": {
+      "file": "voice/clips/4a42341652e84e25ee19930b.wav",
+      "bytes": 13628,
+      "duration": 0.424,
+      "cached": false,
+      "category": "numbers"
+    },
+    "八": {
+      "file": "voice/clips/b8e556a55f228fbfbfe83a76.wav",
+      "bytes": 7724,
+      "duration": 0.24,
+      "cached": false,
+      "category": "numbers"
+    },
+    "九": {
+      "file": "voice/clips/ea703e6b3c62c32f08f39f33.wav",
+      "bytes": 15538,
+      "duration": 0.484,
+      "cached": false,
+      "category": "numbers"
+    },
+    "一十": {
+      "file": "voice/clips/9fd3619ad9619394cee29a97.wav",
+      "bytes": 13886,
+      "duration": 0.433,
+      "cached": false,
+      "category": "numbers"
+    },
+    "二十": {
+      "file": "voice/clips/6b4b39f57b4a4b0eaeef30b3.wav",
+      "bytes": 16498,
+      "duration": 0.514,
+      "cached": false,
+      "category": "numbers"
+    },
+    "三十": {
+      "file": "voice/clips/173ae293033fac5c43fc7b80.wav",
+      "bytes": 17818,
+      "duration": 0.555,
+      "cached": false,
+      "category": "numbers"
+    },
+    "四十": {
+      "file": "voice/clips/e5d78324af0e91da03ffc493.wav",
+      "bytes": 17962,
+      "duration": 0.56,
+      "cached": false,
+      "category": "numbers"
+    },
+    "五十": {
+      "file": "voice/clips/39eb4aec05e93b35dce7c809.wav",
+      "bytes": 17932,
+      "duration": 0.559,
+      "cached": false,
+      "category": "numbers"
+    },
+    "六十": {
+      "file": "voice/clips/3cc9ebb943791242ed6e470d.wav",
+      "bytes": 16446,
+      "duration": 0.513,
+      "cached": false,
+      "category": "numbers"
+    },
+    "七十": {
+      "file": "voice/clips/2698f1b85f7da8b9bdb769a7.wav",
+      "bytes": 21264,
+      "duration": 0.663,
+      "cached": false,
+      "category": "numbers"
+    },
+    "八十": {
+      "file": "voice/clips/3574b106b0dc3347c9344e7a.wav",
+      "bytes": 15476,
+      "duration": 0.482,
+      "cached": false,
+      "category": "numbers"
+    },
+    "九十": {
+      "file": "voice/clips/48150f6b63891d9182400387.wav",
+      "bytes": 19510,
+      "duration": 0.608,
+      "cached": false,
+      "category": "numbers"
+    },
+    "一百": {
+      "file": "voice/clips/b08bf5f5e3d927a6d4b6bf50.wav",
+      "bytes": 20346,
+      "duration": 0.634,
+      "cached": false,
+      "category": "numbers"
+    },
+    "二百": {
+      "file": "voice/clips/962e28ccd5501707d1684639.wav",
+      "bytes": 17972,
+      "duration": 0.56,
+      "cached": false,
+      "category": "numbers"
+    },
+    "三百": {
+      "file": "voice/clips/5ef51cc03171ad13098d8ef5.wav",
+      "bytes": 19242,
+      "duration": 0.6,
+      "cached": false,
+      "category": "numbers"
+    },
+    "四百": {
+      "file": "voice/clips/98940c17acc58ca0f9857451.wav",
+      "bytes": 21522,
+      "duration": 0.671,
+      "cached": false,
+      "category": "numbers"
+    },
+    "五百": {
+      "file": "voice/clips/8953548a273b49a9e22e09a6.wav",
+      "bytes": 18612,
+      "duration": 0.58,
+      "cached": false,
+      "category": "numbers"
+    },
+    "六百": {
+      "file": "voice/clips/c02d24aea10b13c0922f375b.wav",
+      "bytes": 19522,
+      "duration": 0.609,
+      "cached": false,
+      "category": "numbers"
+    },
+    "七百": {
+      "file": "voice/clips/dbf561be40000ec435aaa7c3.wav",
+      "bytes": 16538,
+      "duration": 0.515,
+      "cached": false,
+      "category": "numbers"
+    },
+    "八百": {
+      "file": "voice/clips/06165e5ebb12cbb681dce1d3.wav",
+      "bytes": 17642,
+      "duration": 0.55,
+      "cached": false,
+      "category": "numbers"
+    },
+    "九百": {
+      "file": "voice/clips/798fc8b12b9fa57f7878083f.wav",
+      "bytes": 17282,
+      "duration": 0.539,
+      "cached": false,
+      "category": "numbers"
+    },
+    "一千": {
+      "file": "voice/clips/33e7950d3210c7143cd7d39b.wav",
+      "bytes": 23226,
+      "duration": 0.724,
+      "cached": false,
+      "category": "numbers"
+    },
+    "二千": {
+      "file": "voice/clips/b41fa8bd11865fef6cdcb8f6.wav",
+      "bytes": 26414,
+      "duration": 0.824,
+      "cached": false,
+      "category": "numbers"
+    },
+    "三千": {
+      "file": "voice/clips/12adc48b0ef5a77c9f551a74.wav",
+      "bytes": 25516,
+      "duration": 0.796,
+      "cached": false,
+      "category": "numbers"
+    },
+    "四千": {
+      "file": "voice/clips/e93d35591b06fb497c733391.wav",
+      "bytes": 29500,
+      "duration": 0.92,
+      "cached": false,
+      "category": "numbers"
+    },
+    "五千": {
+      "file": "voice/clips/b95dd3b9fb8f9ee2788b1d8f.wav",
+      "bytes": 27478,
+      "duration": 0.857,
+      "cached": false,
+      "category": "numbers"
+    },
+    "六千": {
+      "file": "voice/clips/826f9f34d9390d138d7e1585.wav",
+      "bytes": 28334,
+      "duration": 0.884,
+      "cached": false,
+      "category": "numbers"
+    },
+    "七千": {
+      "file": "voice/clips/f5b3b397737d269bd0ce6cfb.wav",
+      "bytes": 26156,
+      "duration": 0.816,
+      "cached": false,
+      "category": "numbers"
+    },
+    "八千": {
+      "file": "voice/clips/4d8bc402892c59d3a4f78957.wav",
+      "bytes": 23020,
+      "duration": 0.718,
+      "cached": false,
+      "category": "numbers"
+    },
+    "九千": {
+      "file": "voice/clips/37b1e70e03e48a7c2fb7dd65.wav",
+      "bytes": 25404,
+      "duration": 0.792,
+      "cached": false,
+      "category": "numbers"
+    },
+    "一萬": {
+      "file": "voice/clips/0645950671e3b18a41cfa9be.wav",
+      "bytes": 21408,
+      "duration": 0.668,
+      "cached": false,
+      "category": "numbers"
+    },
+    "春節": {
+      "file": "voice/clips/6113c50ee71e1bcb808224a3.wav",
+      "bytes": 20676,
+      "duration": 0.645,
+      "cached": false,
+      "category": "festivals"
+    },
+    "新年快樂": {
+      "file": "voice/clips/dbaef28087f6387e1eab6eec.wav",
+      "bytes": 35486,
+      "duration": 1.108,
+      "cached": false,
+      "category": "festivals"
+    },
+    "鼠年行大運": {
+      "file": "voice/clips/9777a3935234cbafa1d3a63b.wav",
+      "bytes": 48500,
+      "duration": 1.514,
+      "cached": false,
+      "category": "festivals"
+    },
+    "牛年行大運": {
+      "file": "voice/clips/93d9cec09176e0b36e2fdd7d.wav",
+      "bytes": 56466,
+      "duration": 1.763,
+      "cached": false,
+      "category": "festivals"
+    },
+    "虎年行大運": {
+      "file": "voice/clips/d8add405426e30a2e5e261ea.wav",
+      "bytes": 46012,
+      "duration": 1.437,
+      "cached": false,
+      "category": "festivals"
+    },
+    "兔年行大運": {
+      "file": "voice/clips/84c281b8643c1e16e9e943ce.wav",
+      "bytes": 51112,
+      "duration": 1.596,
+      "cached": false,
+      "category": "festivals"
+    },
+    "龍年行大運": {
+      "file": "voice/clips/cf661de37ce9f1b50e2fd136.wav",
+      "bytes": 54226,
+      "duration": 1.693,
+      "cached": false,
+      "category": "festivals"
+    },
+    "蛇年行大運": {
+      "file": "voice/clips/fda957795acfb984759b598b.wav",
+      "bytes": 52906,
+      "duration": 1.652,
+      "cached": false,
+      "category": "festivals"
+    },
+    "馬年行大運": {
+      "file": "voice/clips/1aa266f2252a30258cbf51f0.wav",
+      "bytes": 55198,
+      "duration": 1.724,
+      "cached": false,
+      "category": "festivals"
+    },
+    "羊年行大運": {
+      "file": "voice/clips/fdf012c8f78cfb252474307e.wav",
+      "bytes": 47706,
+      "duration": 1.489,
+      "cached": false,
+      "category": "festivals"
+    },
+    "猴年行大運": {
+      "file": "voice/clips/bf6304a2d81180412c18139f.wav",
+      "bytes": 43196,
+      "duration": 1.349,
+      "cached": false,
+      "category": "festivals"
+    },
+    "雞年行大運": {
+      "file": "voice/clips/a3a238be53376ed43af25a62.wav",
+      "bytes": 46442,
+      "duration": 1.45,
+      "cached": false,
+      "category": "festivals"
+    },
+    "狗年行大運": {
+      "file": "voice/clips/2e5df53412d6067410d2a763.wav",
+      "bytes": 45414,
+      "duration": 1.418,
+      "cached": false,
+      "category": "festivals"
+    },
+    "豬年行大運": {
+      "file": "voice/clips/d2f628f31bd96d0777663b48.wav",
+      "bytes": 54558,
+      "duration": 1.704,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家新年平安": {
+      "file": "voice/clips/c9751334662e54b4c0e38694.wav",
+      "bytes": 68024,
+      "duration": 2.124,
+      "cached": false,
+      "category": "festivals"
+    },
+    "食好穿好": {
+      "file": "voice/clips/aac891992746399752a53778.wav",
+      "bytes": 41390,
+      "duration": 1.292,
+      "cached": false,
+      "category": "festivals"
+    },
+    "天公生": {
+      "file": "voice/clips/a4862e6710db8d31b5e3bc13.wav",
+      "bytes": 36920,
+      "duration": 1.152,
+      "cached": false,
+      "category": "festivals"
+    },
+    "天公生快樂": {
+      "file": "voice/clips/3cf1d02f75162d4beddaa0fe.wav",
+      "bytes": 43288,
+      "duration": 1.351,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家拜天公平安": {
+      "file": "voice/clips/c737ac8bffb673cf03505a2a.wav",
+      "bytes": 75826,
+      "duration": 2.368,
+      "cached": false,
+      "category": "festivals"
+    },
+    "元宵": {
+      "file": "voice/clips/d7c3d905a55516101899a57b.wav",
+      "bytes": 30450,
+      "duration": 0.95,
+      "cached": false,
+      "category": "festivals"
+    },
+    "元宵快樂": {
+      "file": "voice/clips/bc59f6ce3d72dd5ad3b8977b.wav",
+      "bytes": 36858,
+      "duration": 1.15,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家賞燈圓滿": {
+      "file": "voice/clips/3c0de7b6f28cdddbc6258fcb.wav",
+      "bytes": 80810,
+      "duration": 2.524,
+      "cached": false,
+      "category": "festivals"
+    },
+    "鬧熱一晡": {
+      "file": "voice/clips/0cd6cb79b659d057a7a9e620.wav",
+      "bytes": 43236,
+      "duration": 1.35,
+      "cached": false,
+      "category": "festivals"
+    },
+    "端午": {
+      "file": "voice/clips/a2cca3e1011cd7c0858e74bd.wav",
+      "bytes": 24288,
+      "duration": 0.758,
+      "cached": false,
+      "category": "festivals"
+    },
+    "端午安康": {
+      "file": "voice/clips/01de48c18b050882ba1b8159.wav",
+      "bytes": 50780,
+      "duration": 1.585,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家食粽仔平安": {
+      "file": "voice/clips/87a0a43b68f090153df82a8c.wav",
+      "bytes": 79976,
+      "duration": 2.498,
+      "cached": false,
+      "category": "festivals"
+    },
+    "熱天無病痛": {
+      "file": "voice/clips/1d6def1d6d2be91471faeaef.wav",
+      "bytes": 51780,
+      "duration": 1.617,
+      "cached": false,
+      "category": "festivals"
+    },
+    "巧聖先師聖誕": {
+      "file": "voice/clips/fde333be26a375f73be1d237.wav",
+      "bytes": 59800,
+      "duration": 1.867,
+      "cached": false,
+      "category": "festivals"
+    },
+    "巧聖先師聖誕快樂": {
+      "file": "voice/clips/c956a1ac92ab99531c576469.wav",
+      "bytes": 76456,
+      "duration": 2.388,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家做工平安": {
+      "file": "voice/clips/10330ef5ba99ead4401d9a3a.wav",
+      "bytes": 71956,
+      "duration": 2.247,
+      "cached": false,
+      "category": "festivals"
+    },
+    "手路順，生意興隆": {
+      "file": "voice/clips/4f28cc919c5c8d182c13336d.wav",
+      "bytes": 76952,
+      "duration": 2.403,
+      "cached": false,
+      "category": "festivals"
+    },
+    "七夕": {
+      "file": "voice/clips/5f1e0f30f8b246e325cbd73a.wav",
+      "bytes": 23134,
+      "duration": 0.722,
+      "cached": false,
+      "category": "festivals"
+    },
+    "七夕快樂": {
+      "file": "voice/clips/56f85ec6f9dbf5e5c5d07026.wav",
+      "bytes": 33834,
+      "duration": 1.056,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家乞巧得巧": {
+      "file": "voice/clips/8f07465be2b1adeb54fd9f8c.wav",
+      "bytes": 59212,
+      "duration": 1.849,
+      "cached": false,
+      "category": "festivals"
+    },
+    "感情甜甜": {
+      "file": "voice/clips/5d1572867e9e338315960e62.wav",
+      "bytes": 42556,
+      "duration": 1.329,
+      "cached": false,
+      "category": "festivals"
+    },
+    "中元": {
+      "file": "voice/clips/183f04784194b1087231e721.wav",
+      "bytes": 21946,
+      "duration": 0.684,
+      "cached": false,
+      "category": "festivals"
+    },
+    "中元平安": {
+      "file": "voice/clips/8344304ea9c8697a7576db75.wav",
+      "bytes": 42864,
+      "duration": 1.338,
+      "cached": false,
+      "category": "festivals"
+    },
+    "庄頭無災無難": {
+      "file": "voice/clips/2dc88aac619cb65d05b08227.wav",
+      "bytes": 43432,
+      "duration": 1.356,
+      "cached": false,
+      "category": "festivals"
+    },
+    "中秋": {
+      "file": "voice/clips/63d812c78f5bc58193dd2183.wav",
+      "bytes": 22700,
+      "duration": 0.708,
+      "cached": false,
+      "category": "festivals"
+    },
+    "中秋快樂": {
+      "file": "voice/clips/587b390d517138e78ebfad1b.wav",
+      "bytes": 35124,
+      "duration": 1.096,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家月圓人團圓": {
+      "file": "voice/clips/fa963c3bf1e75287d4dba010.wav",
+      "bytes": 72174,
+      "duration": 2.254,
+      "cached": false,
+      "category": "festivals"
+    },
+    "食月餅，食柚子": {
+      "file": "voice/clips/920b4e51e4a19ef1ec1a130f.wav",
+      "bytes": 63108,
+      "duration": 1.971,
+      "cached": false,
+      "category": "festivals"
+    },
+    "重陽": {
+      "file": "voice/clips/fbceaee08a464fbcd0f81446.wav",
+      "bytes": 24392,
+      "duration": 0.761,
+      "cached": false,
+      "category": "festivals"
+    },
+    "重陽快樂": {
+      "file": "voice/clips/dedb28e69bdf93cf5c8ba9c5.wav",
+      "bytes": 34474,
+      "duration": 1.076,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家登高平安": {
+      "file": "voice/clips/1df413a347f8bbf9b077176b.wav",
+      "bytes": 65692,
+      "duration": 2.051,
+      "cached": false,
+      "category": "festivals"
+    },
+    "健康長壽": {
+      "file": "voice/clips/d1a3e6d9848e43ad8a99f72f.wav",
+      "bytes": 38034,
+      "duration": 1.187,
+      "cached": false,
+      "category": "festivals"
+    },
+    "冬至快樂": {
+      "file": "voice/clips/57bddf27f89584e0dfe83c15.wav",
+      "bytes": 34000,
+      "duration": 1.061,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家食湯圓": {
+      "file": "voice/clips/9d6986872086d84ec2117873.wav",
+      "bytes": 66012,
+      "duration": 2.062,
+      "cached": false,
+      "category": "festivals"
+    },
+    "一家人大團圓": {
+      "file": "voice/clips/c53b94df4623439c703c235c.wav",
+      "bytes": 53546,
+      "duration": 1.672,
+      "cached": false,
+      "category": "festivals"
+    },
+    "除夕": {
+      "file": "voice/clips/142e623ee0068e7c1f4ef2d8.wav",
+      "bytes": 18716,
+      "duration": 0.584,
+      "cached": false,
+      "category": "festivals"
+    },
+    "除夕快樂": {
+      "file": "voice/clips/a8d473f3678293bb45de985a.wav",
+      "bytes": 36342,
+      "duration": 1.134,
+      "cached": false,
+      "category": "festivals"
+    },
+    "祝大家圍爐平安": {
+      "file": "voice/clips/745a97a58dec6158e4645d1e.wav",
+      "bytes": 68294,
+      "duration": 2.133,
+      "cached": false,
+      "category": "festivals"
+    },
+    "守歲迎新": {
+      "file": "voice/clips/1fca79a779976e7acd156b31.wav",
+      "bytes": 43390,
+      "duration": 1.355,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接鼠年": {
+      "file": "voice/clips/3fffe1d51593478958d8fb52.wav",
+      "bytes": 43298,
+      "duration": 1.352,
+      "cached": false,
+      "category": "festivals"
+    },
+    "好運連連": {
+      "file": "voice/clips/2c90815bce83d08ca2a7447d.wav",
+      "bytes": 41070,
+      "duration": 1.282,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接牛年": {
+      "file": "voice/clips/6ce106669d4f0a56ac380383.wav",
+      "bytes": 39314,
+      "duration": 1.227,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接虎年": {
+      "file": "voice/clips/baaeb5d2abd0fa5f680890cd.wav",
+      "bytes": 41596,
+      "duration": 1.298,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接兔年": {
+      "file": "voice/clips/7f4feccedf53c87b97873dbb.wav",
+      "bytes": 42492,
+      "duration": 1.327,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接龍年": {
+      "file": "voice/clips/5dd7dc0dcb1d1f627a749d79.wav",
+      "bytes": 47322,
+      "duration": 1.477,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接蛇年": {
+      "file": "voice/clips/b36c32da579f206d52627b73.wav",
+      "bytes": 41802,
+      "duration": 1.305,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接馬年": {
+      "file": "voice/clips/d4dbdb61448975138dadca98.wav",
+      "bytes": 40006,
+      "duration": 1.249,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接羊年": {
+      "file": "voice/clips/b5803607c33f2d5d90ff50d5.wav",
+      "bytes": 42350,
+      "duration": 1.322,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接猴年": {
+      "file": "voice/clips/dc8df27eb998a2b9fe44349c.wav",
+      "bytes": 42876,
+      "duration": 1.339,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接雞年": {
+      "file": "voice/clips/0f9fd053cc3f783e6b0bdfad.wav",
+      "bytes": 40006,
+      "duration": 1.249,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接狗年": {
+      "file": "voice/clips/dc81042d4563afabbafcf937.wav",
+      "bytes": 41606,
+      "duration": 1.299,
+      "cached": false,
+      "category": "festivals"
+    },
+    "迎接豬年": {
+      "file": "voice/clips/e0fdbcc4ceac46e882c133f0.wav",
+      "bytes": 39532,
+      "duration": 1.234,
+      "cached": false,
+      "category": "festivals"
+    },
+    "鼠": {
+      "file": "voice/clips/10c45ccedb6413e1c0fe08dd.wav",
+      "bytes": 20470,
+      "duration": 0.638,
+      "cached": false,
+      "category": "festivals"
+    },
+    "牛": {
+      "file": "voice/clips/88419b05da4d29edf58d30de.wav",
+      "bytes": 21328,
+      "duration": 0.665,
+      "cached": false,
+      "category": "festivals"
+    },
+    "虎": {
+      "file": "voice/clips/d93f5527fabefaa795da9bd0.wav",
+      "bytes": 16332,
+      "duration": 0.509,
+      "cached": false,
+      "category": "festivals"
+    },
+    "兔": {
+      "file": "voice/clips/bd50ed6a6748125cdc3e6769.wav",
+      "bytes": 13348,
+      "duration": 0.416,
+      "cached": false,
+      "category": "festivals"
+    },
+    "龍": {
+      "file": "voice/clips/cacaf7c545cdf12b360e7e85.wav",
+      "bytes": 16064,
+      "duration": 0.501,
+      "cached": false,
+      "category": "festivals"
+    },
+    "蛇": {
+      "file": "voice/clips/ef3e54816faa001f37ce4e20.wav",
+      "bytes": 19640,
+      "duration": 0.612,
+      "cached": false,
+      "category": "festivals"
+    },
+    "馬": {
+      "file": "voice/clips/a267844dd68e9d62ce08dc1e.wav",
+      "bytes": 15320,
+      "duration": 0.477,
+      "cached": false,
+      "category": "festivals"
+    },
+    "羊": {
+      "file": "voice/clips/eacfa5f5d84a2e6e935b4f0c.wav",
+      "bytes": 20750,
+      "duration": 0.647,
+      "cached": false,
+      "category": "festivals"
+    },
+    "猴": {
+      "file": "voice/clips/ec685d76251157e92b3a7a52.wav",
+      "bytes": 15806,
+      "duration": 0.493,
+      "cached": false,
+      "category": "festivals"
+    },
+    "雞": {
+      "file": "voice/clips/0ac9ef8d5329b22771d96930.wav",
+      "bytes": 12452,
+      "duration": 0.388,
+      "cached": false,
+      "category": "festivals"
+    },
+    "狗": {
+      "file": "voice/clips/9c3561b09dec5500e0b2afca.wav",
+      "bytes": 9336,
+      "duration": 0.29,
+      "cached": false,
+      "category": "festivals"
+    },
+    "豬": {
+      "file": "voice/clips/4acba1e9e5fc644261a5724e.wav",
+      "bytes": 12896,
+      "duration": 0.402,
+      "cached": false,
+      "category": "festivals"
+    },
+    "正": {
+      "file": "voice/clips/09c056a3dbec85ee9b3d24a9.wav",
+      "bytes": 21870,
+      "duration": 0.682,
+      "cached": false,
+      "category": "core"
+    },
+    "初": {
+      "file": "voice/clips/a8d615c3917ebabbaf5ec05c.wav",
+      "bytes": 13782,
+      "duration": 0.429,
+      "cached": false,
+      "category": "core"
+    },
+    "廿": {
+      "file": "voice/clips/4a7a512a7faa430f432d2d1d.wav",
+      "bytes": 13566,
+      "duration": 0.423,
+      "cached": false,
+      "category": "core"
+    },
+    "閏": {
+      "file": "voice/clips/1144a1ff544f2a55aa74ad39.wav",
+      "bytes": 14702,
+      "duration": 0.458,
+      "cached": false,
+      "category": "core"
+    },
+    "目前無氣象資料": {
+      "file": "voice/clips/348b71d50261e56cb0581bd5.wav",
+      "bytes": 60966,
+      "duration": 1.904,
+      "cached": false,
+      "category": "core"
+    },
+    "寒害": {
+      "file": "voice/clips/b76728237544f111225a57b9.wav",
+      "bytes": 18458,
+      "duration": 0.575,
+      "cached": false,
+      "category": "core"
+    },
+    "排水": {
+      "file": "voice/clips/dd6d6bb0f4989986ebbe5b58.wav",
+      "bytes": 21100,
+      "duration": 0.658,
+      "cached": false,
+      "category": "core"
+    },
+    "午後": {
+      "file": "voice/clips/7e57eadf3a9f1e772d8d13f4.wav",
+      "bytes": 24784,
+      "duration": 0.773,
+      "cached": false,
+      "category": "core"
+    },
+    "十": {
+      "file": "voice/clips/150f82ee35ec34de7555c235.wav",
+      "bytes": 14376,
+      "duration": 0.448,
+      "cached": false,
+      "category": "numbers"
+    },
+    "百": {
+      "file": "voice/clips/5ec7e5dd0a00e6f47c4f2925.wav",
+      "bytes": 7210,
+      "duration": 0.224,
+      "cached": false,
+      "category": "numbers"
+    },
+    "千": {
+      "file": "voice/clips/85a953484c8d7ade8fc28e36.wav",
+      "bytes": 16446,
+      "duration": 0.513,
+      "cached": false,
+      "category": "numbers"
+    },
+    "萬": {
+      "file": "voice/clips/77fa28339085d49943d29a99.wav",
+      "bytes": 10852,
+      "duration": 0.338,
+      "cached": false,
+      "category": "numbers"
+    },
+    "冬": {
+      "file": "voice/clips/93ac4b4bd71056b40346facb.wav",
+      "bytes": 17550,
+      "duration": 0.547,
+      "cached": false,
+      "category": "core"
+    },
+    "臘": {
+      "file": "voice/clips/514c4891a501727541ed6d74.wav",
+      "bytes": 9644,
+      "duration": 0.3,
+      "cached": true,
+      "category": "core"
+    }
+  },
+  "categories": {
+    "core": 136,
+    "weather": 28,
+    "names": 46,
+    "numbers": 42,
+    "festivals": 78
+  },
+  "generated_at": "2026-12-02T23:02:49+08:00",
+  "engine": "voxhakka_space",
+  "license": "CC BY-NC 4.0",
+  "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，東勢大埔腔）",
+  "count": 330,
+  "total_bytes": 10093946,
+  "skipped": [
+    "卅",
+    "闔家順遂",
+    "祝大家普渡順遂"
+  ],
+  "trimmed": true,
+  "sample_rate_hz": 16000
+}

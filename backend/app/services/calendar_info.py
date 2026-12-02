@@ -104,7 +104,7 @@ def get_calendar_info(day: dt.date) -> dict[str, Any]:
         return empty
     try:
         lunar = _lunar_for(day)
-        month = lunar.getMonthInChinese().replace("闰", "閏")
+        month = lunar.getMonthInChinese().replace("闰", "閏").replace("腊", "臘")
         lunar_text = f"農曆{month}月{lunar.getDayInChinese()}"
         jieqi = _traditional(lunar.getJieQi() or "")
         jieqi_text = f"今晡日係{jieqi}，這日係節氣。" if jieqi else ""

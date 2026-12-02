@@ -2,6 +2,8 @@
 
 本專案的廣播語音使用 VoxHakka 的 Hugging Face Space 合成，不再使用瀏覽器內建的華語 `speechSynthesis`。
 
+`feat/voice-pack` 實驗分支另外提供「預錄語音素材包」模式：固定詞句與數字片段事先合成，播放時由瀏覽器拼接。此模式預設關閉，需加上 `?voicepack=1`；詳細做法與回退方式見 [`docs/voicepack.md`](voicepack.md)。
+
 ## 引擎與授權
 
 - Space：`united-link/taiwanese-hakka-tts`

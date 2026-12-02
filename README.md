@@ -48,12 +48,17 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 - `backend/app/`：FastAPI 後端、氣象／行情／氣候提供者、廣播稿與 TTS 服務
 - `frontend/`：單頁前端（`src/main.js`、`src/style.css`、`public/crops/`）
-- `data/`：作物、市場、節慶祝語、客語詞彙等設定；快取與產生檔不進版本控制
+- `data/`：作物、市場、節慶祝語、客語詞彙等設定；TTS 快取不進版本控制
 - `scripts/`：抓取與產生資料的小工具
 - `docs/tts.md`：語音合成說明
+- `docs/voicepack.md`：預錄語音素材包（`feat/voice-pack` 實驗分支）
 
 ## 語音
 
 語音由 [VoxHakka](https://huggingface.co/spaces/united-link/taiwanese-hakka-tts) 提供，設定為大埔腔、 speaker `宋涵葳`。首次合成較慢，之後會快取於 `data/tts_samples/`。
 
 等待合成時會播放大埔腔童謠〈月光光、吊四方〉，音檔來自 [臺中市政府客家事務委員會](https://www.hakka.taichung.gov.tw/71507/Lpsimplelist)，依該會「政府網站資料開放宣告」使用並註明出處。播放時會先漸強，合成完成後 5 秒漸弱，語音播完後音樂從中斷處漸強續播。
+
+### 預錄語音素材包（實驗分支）
+
+`feat/voice-pack` 分支正在嘗試「固定詞句預錄＋瀏覽器拼接數字」的播放方式，讓行情廣播不必即時呼叫模型，也不必保持後端開啟。此功能預設關閉，使用 `?voicepack=1` 才會載入；沒有開啟時完全不影響現有流程。產生方式、覆蓋規則與回退步驟見 `docs/voicepack.md`。
