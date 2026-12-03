@@ -41,6 +41,10 @@ app.mount(
 VOICE_DIR = FRONTEND_DIR / "public" / "voice"
 if VOICE_DIR.exists():
     app.mount("/voice", StaticFiles(directory=str(VOICE_DIR)), name="voice-pack")
+DATA_PUBLIC_DIR = FRONTEND_DIR / "public" / "data"
+if DATA_PUBLIC_DIR.exists():
+    # 讓本機後端也能用 ?mode=static 測試離線快照，不必另外起靜態伺服器。
+    app.mount("/data", StaticFiles(directory=str(DATA_PUBLIC_DIR)), name="static-data")
 
 _cache: dict[str, tuple[float, dict[str, Any] | None]] = {
     "prices": (0.0, None),

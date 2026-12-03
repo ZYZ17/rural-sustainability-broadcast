@@ -24,6 +24,9 @@ Set-Content -Path $indexPath -Value $html -Encoding UTF8 -NoNewline
 if ($apiBase) {
   $configPath = Join-Path $site 'data/api_config.json'
   @{ api_base = $apiBase } | ConvertTo-Json -Compress | Set-Content -Path $configPath -Encoding UTF8 -NoNewline
+} else {
+  # 避免舊的 api_config.json 被一起複製到 Pages，害靜態版一直去連不存在的後端。
+  Remove-Item -Path (Join-Path $site 'data/api_config.json') -ErrorAction SilentlyContinue
 }
 
 Push-Location $site

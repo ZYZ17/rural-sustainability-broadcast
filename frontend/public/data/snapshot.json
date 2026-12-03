@@ -1,0 +1,4084 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-03T13:56:40+08:00",
+  "built_for_date": "2026-12-03",
+  "trade_date": "2026-12-02",
+  "trade_date_text": "十二月二號，拜三",
+  "templates": {
+    "_meta": {
+      "status": "draft",
+      "note": "客語用字與腔調待母語者校稿；目前以華語字形搭配客語常用詞輸入 TTS。"
+    },
+    "intro": "各位鄉親大家好，今晡日係{date}。",
+    "trade_date": "行情日期：{date}。",
+    "weather_alert": "{text}。",
+    "weather_summary": "{text}",
+    "price": "{crop}，{market}{details}{trend}。",
+    "no_price": "{crop}，今晡日無行情。",
+    "outro": "以上係今晡日个行情，祝大家順心。"
+  },
+  "crops": {
+    "pear_baodao": {
+      "name_zh": "寶島甘露梨",
+      "name_hakka": "甘露梨"
+    },
+    "pear_xinxing": {
+      "name_zh": "新興梨",
+      "name_hakka": "新興梨"
+    },
+    "pear_4029": {
+      "name_zh": "4029梨",
+      "name_hakka": "4029梨"
+    },
+    "sweet_persimmon": {
+      "name_zh": "甜柿",
+      "name_hakka": "甜柿"
+    },
+    "red_persimmon": {
+      "name_zh": "紅柿",
+      "name_hakka": "紅柿"
+    },
+    "ponkan": {
+      "name_zh": "椪柑",
+      "name_hakka": "椪柑"
+    },
+    "tankan": {
+      "name_zh": "桶柑",
+      "name_hakka": "桶柑"
+    },
+    "murcott": {
+      "name_zh": "茂谷柑",
+      "name_hakka": "茂谷柑"
+    },
+    "peach": {
+      "name_zh": "水蜜桃",
+      "name_hakka": "水蜜桃"
+    },
+    "plum": {
+      "name_zh": "桃接李",
+      "name_hakka": "李仔"
+    },
+    "mei": {
+      "name_zh": "梅",
+      "name_hakka": "梅仔"
+    },
+    "longan": {
+      "name_zh": "龍眼",
+      "name_hakka": "龍眼"
+    },
+    "lychee": {
+      "name_zh": "荔枝",
+      "name_hakka": "荔枝"
+    },
+    "avocado": {
+      "name_zh": "酪梨",
+      "name_hakka": "酪梨"
+    },
+    "bamboo_gui": {
+      "name_zh": "桂竹筍",
+      "name_hakka": "桂竹筍"
+    },
+    "bamboo_green": {
+      "name_zh": "綠竹筍",
+      "name_hakka": "綠竹筍"
+    },
+    "coffee": {
+      "name_zh": "咖啡",
+      "name_hakka": "咖啡"
+    },
+    "mushroom": {
+      "name_zh": "香菇",
+      "name_hakka": "香菇"
+    }
+  },
+  "weather": {
+    "generated_at": "2026-12-03T13:52:38+08:00",
+    "summary": "今天臺中市晴時多雲，氣溫25到30度，降雨機率0%。明天東勢區多雲、晴時多雲，18到29度，降雨機率0%。",
+    "alerts": [],
+    "errors": []
+  },
+  "calendar": {
+    "2026-08-05": {
+      "lunar_text": "農曆六月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-06": {
+      "lunar_text": "農曆六月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-07": {
+      "lunar_text": "農曆六月廿五",
+      "jieqi_text": "今晡日係立秋，這日係節氣。",
+      "jieqi": "立秋",
+      "festival": null
+    },
+    "2026-08-08": {
+      "lunar_text": "農曆六月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-09": {
+      "lunar_text": "農曆六月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-10": {
+      "lunar_text": "農曆六月廿八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-11": {
+      "lunar_text": "農曆六月廿九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-12": {
+      "lunar_text": "農曆六月三十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-13": {
+      "lunar_text": "農曆七月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-14": {
+      "lunar_text": "農曆七月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-15": {
+      "lunar_text": "農曆七月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-16": {
+      "lunar_text": "農曆七月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-17": {
+      "lunar_text": "農曆七月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-18": {
+      "lunar_text": "農曆七月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-19": {
+      "lunar_text": "農曆七月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "qixi_festival",
+        "name_zh": "七夕",
+        "greetings": [
+          "七夕快樂！",
+          "祝大家乞巧得巧，感情甜甜。"
+        ],
+        "zodiac": "馬"
+      }
+    },
+    "2026-08-20": {
+      "lunar_text": "農曆七月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-21": {
+      "lunar_text": "農曆七月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-22": {
+      "lunar_text": "農曆七月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-23": {
+      "lunar_text": "農曆七月十一",
+      "jieqi_text": "今晡日係處暑，這日係節氣。",
+      "jieqi": "處暑",
+      "festival": null
+    },
+    "2026-08-24": {
+      "lunar_text": "農曆七月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-25": {
+      "lunar_text": "農曆七月十三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-26": {
+      "lunar_text": "農曆七月十四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-27": {
+      "lunar_text": "農曆七月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "ghost_festival",
+        "name_zh": "中元",
+        "greetings": [
+          "中元平安！",
+          "祝大家普渡順遂，庄頭無災無難。"
+        ],
+        "zodiac": "馬"
+      }
+    },
+    "2026-08-28": {
+      "lunar_text": "農曆七月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-29": {
+      "lunar_text": "農曆七月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-30": {
+      "lunar_text": "農曆七月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-08-31": {
+      "lunar_text": "農曆七月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-01": {
+      "lunar_text": "農曆七月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-02": {
+      "lunar_text": "農曆七月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-03": {
+      "lunar_text": "農曆七月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-04": {
+      "lunar_text": "農曆七月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-05": {
+      "lunar_text": "農曆七月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-06": {
+      "lunar_text": "農曆七月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-07": {
+      "lunar_text": "農曆七月廿六",
+      "jieqi_text": "今晡日係白露，這日係節氣。",
+      "jieqi": "白露",
+      "festival": null
+    },
+    "2026-09-08": {
+      "lunar_text": "農曆七月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-09": {
+      "lunar_text": "農曆七月廿八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-10": {
+      "lunar_text": "農曆七月廿九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-11": {
+      "lunar_text": "農曆八月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-12": {
+      "lunar_text": "農曆八月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-13": {
+      "lunar_text": "農曆八月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-14": {
+      "lunar_text": "農曆八月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-15": {
+      "lunar_text": "農曆八月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-16": {
+      "lunar_text": "農曆八月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-17": {
+      "lunar_text": "農曆八月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-18": {
+      "lunar_text": "農曆八月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-19": {
+      "lunar_text": "農曆八月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-20": {
+      "lunar_text": "農曆八月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-21": {
+      "lunar_text": "農曆八月十一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-22": {
+      "lunar_text": "農曆八月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-23": {
+      "lunar_text": "農曆八月十三",
+      "jieqi_text": "今晡日係秋分，這日係節氣。",
+      "jieqi": "秋分",
+      "festival": null
+    },
+    "2026-09-24": {
+      "lunar_text": "農曆八月十四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-25": {
+      "lunar_text": "農曆八月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "mid_autumn_festival",
+        "name_zh": "中秋",
+        "greetings": [
+          "中秋快樂！",
+          "祝大家月圓人團圓，食月餅、食柚子。"
+        ],
+        "zodiac": "馬"
+      }
+    },
+    "2026-09-26": {
+      "lunar_text": "農曆八月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-27": {
+      "lunar_text": "農曆八月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-28": {
+      "lunar_text": "農曆八月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-29": {
+      "lunar_text": "農曆八月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-09-30": {
+      "lunar_text": "農曆八月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-01": {
+      "lunar_text": "農曆八月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-02": {
+      "lunar_text": "農曆八月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-03": {
+      "lunar_text": "農曆八月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-04": {
+      "lunar_text": "農曆八月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-05": {
+      "lunar_text": "農曆八月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-06": {
+      "lunar_text": "農曆八月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-07": {
+      "lunar_text": "農曆八月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-08": {
+      "lunar_text": "農曆八月廿八",
+      "jieqi_text": "今晡日係寒露，這日係節氣。",
+      "jieqi": "寒露",
+      "festival": null
+    },
+    "2026-10-09": {
+      "lunar_text": "農曆八月廿九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-10": {
+      "lunar_text": "農曆九月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-11": {
+      "lunar_text": "農曆九月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-12": {
+      "lunar_text": "農曆九月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-13": {
+      "lunar_text": "農曆九月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-14": {
+      "lunar_text": "農曆九月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-15": {
+      "lunar_text": "農曆九月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-16": {
+      "lunar_text": "農曆九月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-17": {
+      "lunar_text": "農曆九月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-18": {
+      "lunar_text": "農曆九月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "double_ninth_festival",
+        "name_zh": "重陽",
+        "greetings": [
+          "重陽快樂！",
+          "祝大家登高平安，健康長壽。"
+        ],
+        "zodiac": "馬"
+      }
+    },
+    "2026-10-19": {
+      "lunar_text": "農曆九月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-20": {
+      "lunar_text": "農曆九月十一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-21": {
+      "lunar_text": "農曆九月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-22": {
+      "lunar_text": "農曆九月十三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-23": {
+      "lunar_text": "農曆九月十四",
+      "jieqi_text": "今晡日係霜降，這日係節氣。",
+      "jieqi": "霜降",
+      "festival": null
+    },
+    "2026-10-24": {
+      "lunar_text": "農曆九月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-25": {
+      "lunar_text": "農曆九月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-26": {
+      "lunar_text": "農曆九月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-27": {
+      "lunar_text": "農曆九月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-28": {
+      "lunar_text": "農曆九月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-29": {
+      "lunar_text": "農曆九月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-30": {
+      "lunar_text": "農曆九月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-10-31": {
+      "lunar_text": "農曆九月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-01": {
+      "lunar_text": "農曆九月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-02": {
+      "lunar_text": "農曆九月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-03": {
+      "lunar_text": "農曆九月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-04": {
+      "lunar_text": "農曆九月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-05": {
+      "lunar_text": "農曆九月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-06": {
+      "lunar_text": "農曆九月廿八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-07": {
+      "lunar_text": "農曆九月廿九",
+      "jieqi_text": "今晡日係立冬，這日係節氣。",
+      "jieqi": "立冬",
+      "festival": null
+    },
+    "2026-11-08": {
+      "lunar_text": "農曆九月三十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-09": {
+      "lunar_text": "農曆十月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-10": {
+      "lunar_text": "農曆十月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-11": {
+      "lunar_text": "農曆十月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-12": {
+      "lunar_text": "農曆十月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-13": {
+      "lunar_text": "農曆十月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-14": {
+      "lunar_text": "農曆十月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-15": {
+      "lunar_text": "農曆十月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-16": {
+      "lunar_text": "農曆十月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-17": {
+      "lunar_text": "農曆十月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-18": {
+      "lunar_text": "農曆十月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-19": {
+      "lunar_text": "農曆十月十一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-20": {
+      "lunar_text": "農曆十月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-21": {
+      "lunar_text": "農曆十月十三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-22": {
+      "lunar_text": "農曆十月十四",
+      "jieqi_text": "今晡日係小雪，這日係節氣。",
+      "jieqi": "小雪",
+      "festival": null
+    },
+    "2026-11-23": {
+      "lunar_text": "農曆十月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-24": {
+      "lunar_text": "農曆十月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-25": {
+      "lunar_text": "農曆十月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-26": {
+      "lunar_text": "農曆十月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-27": {
+      "lunar_text": "農曆十月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-28": {
+      "lunar_text": "農曆十月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-29": {
+      "lunar_text": "農曆十月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-11-30": {
+      "lunar_text": "農曆十月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-01": {
+      "lunar_text": "農曆十月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-02": {
+      "lunar_text": "農曆十月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-03": {
+      "lunar_text": "農曆十月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-04": {
+      "lunar_text": "農曆十月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-05": {
+      "lunar_text": "農曆十月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-06": {
+      "lunar_text": "農曆十月廿八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-07": {
+      "lunar_text": "農曆十月廿九",
+      "jieqi_text": "今晡日係大雪，這日係節氣。",
+      "jieqi": "大雪",
+      "festival": null
+    },
+    "2026-12-08": {
+      "lunar_text": "農曆十月三十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-09": {
+      "lunar_text": "農曆冬月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-10": {
+      "lunar_text": "農曆冬月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-11": {
+      "lunar_text": "農曆冬月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-12": {
+      "lunar_text": "農曆冬月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-13": {
+      "lunar_text": "農曆冬月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-14": {
+      "lunar_text": "農曆冬月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-15": {
+      "lunar_text": "農曆冬月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-16": {
+      "lunar_text": "農曆冬月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-17": {
+      "lunar_text": "農曆冬月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-18": {
+      "lunar_text": "農曆冬月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-19": {
+      "lunar_text": "農曆冬月十一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-20": {
+      "lunar_text": "農曆冬月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-21": {
+      "lunar_text": "農曆冬月十三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-22": {
+      "lunar_text": "農曆冬月十四",
+      "jieqi_text": "今晡日係冬至，這日係節氣。",
+      "jieqi": "冬至",
+      "festival": {
+        "key": "winter_solstice",
+        "name_zh": "冬至",
+        "greetings": [
+          "冬至快樂！",
+          "祝大家食湯圓，一家人大團圓。"
+        ],
+        "zodiac": "馬"
+      }
+    },
+    "2026-12-23": {
+      "lunar_text": "農曆冬月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-24": {
+      "lunar_text": "農曆冬月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-25": {
+      "lunar_text": "農曆冬月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-26": {
+      "lunar_text": "農曆冬月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-27": {
+      "lunar_text": "農曆冬月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-28": {
+      "lunar_text": "農曆冬月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-29": {
+      "lunar_text": "農曆冬月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-30": {
+      "lunar_text": "農曆冬月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2026-12-31": {
+      "lunar_text": "農曆冬月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-01": {
+      "lunar_text": "農曆冬月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-02": {
+      "lunar_text": "農曆冬月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-03": {
+      "lunar_text": "農曆冬月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-04": {
+      "lunar_text": "農曆冬月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-05": {
+      "lunar_text": "農曆冬月廿八",
+      "jieqi_text": "今晡日係小寒，這日係節氣。",
+      "jieqi": "小寒",
+      "festival": null
+    },
+    "2027-01-06": {
+      "lunar_text": "農曆冬月廿九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-07": {
+      "lunar_text": "農曆冬月三十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-08": {
+      "lunar_text": "農曆臘月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-09": {
+      "lunar_text": "農曆臘月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-10": {
+      "lunar_text": "農曆臘月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-11": {
+      "lunar_text": "農曆臘月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-12": {
+      "lunar_text": "農曆臘月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-13": {
+      "lunar_text": "農曆臘月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-14": {
+      "lunar_text": "農曆臘月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-15": {
+      "lunar_text": "農曆臘月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-16": {
+      "lunar_text": "農曆臘月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-17": {
+      "lunar_text": "農曆臘月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-18": {
+      "lunar_text": "農曆臘月十一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-19": {
+      "lunar_text": "農曆臘月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-20": {
+      "lunar_text": "農曆臘月十三",
+      "jieqi_text": "今晡日係大寒，這日係節氣。",
+      "jieqi": "大寒",
+      "festival": null
+    },
+    "2027-01-21": {
+      "lunar_text": "農曆臘月十四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-22": {
+      "lunar_text": "農曆臘月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-23": {
+      "lunar_text": "農曆臘月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-24": {
+      "lunar_text": "農曆臘月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-25": {
+      "lunar_text": "農曆臘月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-26": {
+      "lunar_text": "農曆臘月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-27": {
+      "lunar_text": "農曆臘月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-28": {
+      "lunar_text": "農曆臘月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-29": {
+      "lunar_text": "農曆臘月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-30": {
+      "lunar_text": "農曆臘月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-01-31": {
+      "lunar_text": "農曆臘月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-01": {
+      "lunar_text": "農曆臘月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-02": {
+      "lunar_text": "農曆臘月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-03": {
+      "lunar_text": "農曆臘月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-04": {
+      "lunar_text": "農曆臘月廿八",
+      "jieqi_text": "今晡日係立春，這日係節氣。",
+      "jieqi": "立春",
+      "festival": null
+    },
+    "2027-02-05": {
+      "lunar_text": "農曆臘月廿九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "lunar_new_year_eve",
+        "name_zh": "除夕",
+        "greetings": [
+          "除夕快樂！",
+          "祝大家圍爐平安，守歲迎新。",
+          "迎接羊年，好運連連！"
+        ],
+        "zodiac": "羊"
+      }
+    },
+    "2027-02-06": {
+      "lunar_text": "農曆正月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "spring_festival",
+        "name_zh": "春節",
+        "greetings": [
+          "新年快樂！",
+          "羊年行大運！",
+          "祝大家新年平安，食好穿好。"
+        ],
+        "zodiac": "羊"
+      }
+    },
+    "2027-02-07": {
+      "lunar_text": "農曆正月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-08": {
+      "lunar_text": "農曆正月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-09": {
+      "lunar_text": "農曆正月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-10": {
+      "lunar_text": "農曆正月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-11": {
+      "lunar_text": "農曆正月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-12": {
+      "lunar_text": "農曆正月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-13": {
+      "lunar_text": "農曆正月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-14": {
+      "lunar_text": "農曆正月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "god_of_heaven_birthday",
+        "name_zh": "天公生",
+        "greetings": [
+          "天公生快樂！",
+          "祝大家拜天公平安，闔家順遂。"
+        ],
+        "zodiac": "羊"
+      }
+    },
+    "2027-02-15": {
+      "lunar_text": "農曆正月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-16": {
+      "lunar_text": "農曆正月十一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-17": {
+      "lunar_text": "農曆正月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-18": {
+      "lunar_text": "農曆正月十三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-19": {
+      "lunar_text": "農曆正月十四",
+      "jieqi_text": "今晡日係雨水，這日係節氣。",
+      "jieqi": "雨水",
+      "festival": null
+    },
+    "2027-02-20": {
+      "lunar_text": "農曆正月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": {
+        "key": "lantern_festival",
+        "name_zh": "元宵",
+        "greetings": [
+          "元宵快樂！",
+          "祝大家賞燈圓滿，鬧熱一晡。"
+        ],
+        "zodiac": "羊"
+      }
+    },
+    "2027-02-21": {
+      "lunar_text": "農曆正月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-22": {
+      "lunar_text": "農曆正月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-23": {
+      "lunar_text": "農曆正月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-24": {
+      "lunar_text": "農曆正月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-25": {
+      "lunar_text": "農曆正月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-26": {
+      "lunar_text": "農曆正月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-27": {
+      "lunar_text": "農曆正月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-02-28": {
+      "lunar_text": "農曆正月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-01": {
+      "lunar_text": "農曆正月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-02": {
+      "lunar_text": "農曆正月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-03": {
+      "lunar_text": "農曆正月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-04": {
+      "lunar_text": "農曆正月廿七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-05": {
+      "lunar_text": "農曆正月廿八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-06": {
+      "lunar_text": "農曆正月廿九",
+      "jieqi_text": "今晡日係驚蟄，這日係節氣。",
+      "jieqi": "驚蟄",
+      "festival": null
+    },
+    "2027-03-07": {
+      "lunar_text": "農曆正月三十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-08": {
+      "lunar_text": "農曆二月初一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-09": {
+      "lunar_text": "農曆二月初二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-10": {
+      "lunar_text": "農曆二月初三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-11": {
+      "lunar_text": "農曆二月初四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-12": {
+      "lunar_text": "農曆二月初五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-13": {
+      "lunar_text": "農曆二月初六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-14": {
+      "lunar_text": "農曆二月初七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-15": {
+      "lunar_text": "農曆二月初八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-16": {
+      "lunar_text": "農曆二月初九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-17": {
+      "lunar_text": "農曆二月初十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-18": {
+      "lunar_text": "農曆二月十一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-19": {
+      "lunar_text": "農曆二月十二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-20": {
+      "lunar_text": "農曆二月十三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-21": {
+      "lunar_text": "農曆二月十四",
+      "jieqi_text": "今晡日係春分，這日係節氣。",
+      "jieqi": "春分",
+      "festival": null
+    },
+    "2027-03-22": {
+      "lunar_text": "農曆二月十五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-23": {
+      "lunar_text": "農曆二月十六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-24": {
+      "lunar_text": "農曆二月十七",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-25": {
+      "lunar_text": "農曆二月十八",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-26": {
+      "lunar_text": "農曆二月十九",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-27": {
+      "lunar_text": "農曆二月二十",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-28": {
+      "lunar_text": "農曆二月廿一",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-29": {
+      "lunar_text": "農曆二月廿二",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-30": {
+      "lunar_text": "農曆二月廿三",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-03-31": {
+      "lunar_text": "農曆二月廿四",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-04-01": {
+      "lunar_text": "農曆二月廿五",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    },
+    "2027-04-02": {
+      "lunar_text": "農曆二月廿六",
+      "jieqi_text": "",
+      "jieqi": "",
+      "festival": null
+    }
+  },
+  "rows": [
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "104",
+      "market_name": "臺北二",
+      "market_display": "臺北二",
+      "upper": 90.0,
+      "middle": 76.8,
+      "lower": 34.5,
+      "avg": 71.0,
+      "volume": 1030.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 70.9,
+      "change": 0.1,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "104",
+          "market_name": "臺北二",
+          "market_display": "臺北二",
+          "upper": 90.0,
+          "middle": 76.8,
+          "lower": 34.5,
+          "avg": 71.0,
+          "volume": 1030.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "九十",
+        "middle": "七十六點八",
+        "lower": "三十四點五",
+        "avg": "七十一",
+        "volume": "一千零三十"
+      },
+      "trend": "起零點一元"
+    },
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 79.1,
+      "middle": 68.5,
+      "lower": 53.9,
+      "avg": 67.7,
+      "volume": 1300.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 62.8,
+      "change": 4.9,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 79.1,
+          "middle": 68.5,
+          "lower": 53.9,
+          "avg": 67.7,
+          "volume": 1300.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "七十九點一",
+        "middle": "六十八點五",
+        "lower": "五十三點九",
+        "avg": "六十七點七",
+        "volume": "一千三百"
+      },
+      "trend": "起四點九元"
+    },
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "220",
+      "market_name": "板橋區",
+      "market_display": "板橋區",
+      "upper": 45.0,
+      "middle": 45.0,
+      "lower": 45.0,
+      "avg": 45.0,
+      "volume": 300.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 46.7,
+      "change": -1.7,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "220",
+          "market_name": "板橋區",
+          "market_display": "板橋區",
+          "upper": 45.0,
+          "middle": 45.0,
+          "lower": 45.0,
+          "avg": 45.0,
+          "volume": 300.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "四十五",
+        "middle": "四十五",
+        "lower": "四十五",
+        "avg": "四十五",
+        "volume": "三百"
+      },
+      "trend": "落一點七元"
+    },
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "241",
+      "market_name": "三重區",
+      "market_display": "三重區",
+      "upper": 50.3,
+      "middle": 38.0,
+      "lower": 34.0,
+      "avg": 39.7,
+      "volume": 1337.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 50.3,
+      "change": -10.6,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "241",
+          "market_name": "三重區",
+          "market_display": "三重區",
+          "upper": 50.3,
+          "middle": 38.0,
+          "lower": 34.0,
+          "avg": 39.7,
+          "volume": 1337.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "五十點三",
+        "middle": "三十八",
+        "lower": "三十四",
+        "avg": "三十九點七",
+        "volume": "一千三百三十七"
+      },
+      "trend": "落十點六元"
+    },
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "400",
+      "market_name": "臺中市",
+      "market_display": "臺中市",
+      "upper": 70.0,
+      "middle": 55.0,
+      "lower": 40.0,
+      "avg": 58.0,
+      "volume": 900.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 67.6,
+      "change": -9.6,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "400",
+          "market_name": "臺中市",
+          "market_display": "臺中市",
+          "upper": 70.0,
+          "middle": 55.0,
+          "lower": 40.0,
+          "avg": 58.0,
+          "volume": 900.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "七十",
+        "middle": "五十五",
+        "lower": "四十",
+        "avg": "五十八",
+        "volume": "九百"
+      },
+      "trend": "落九點六元"
+    },
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "420",
+      "market_name": "豐原區",
+      "market_display": "豐原區",
+      "upper": 65.8,
+      "middle": 65.0,
+      "lower": 57.7,
+      "avg": 63.7,
+      "volume": 1271.5,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 52.5,
+      "change": 11.2,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "420",
+          "market_name": "豐原區",
+          "market_display": "豐原區",
+          "upper": 65.8,
+          "middle": 65.0,
+          "lower": 57.7,
+          "avg": 63.7,
+          "volume": 1271.5,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十五點八",
+        "middle": "六十五",
+        "lower": "五十七點七",
+        "avg": "六十三點七",
+        "volume": "一千二百七十一點五"
+      },
+      "trend": "起十一點二元"
+    },
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "600",
+      "market_name": "嘉義市",
+      "market_display": "嘉義市",
+      "upper": 103.0,
+      "middle": 66.0,
+      "lower": 42.0,
+      "avg": 66.0,
+      "volume": 700.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 67.0,
+      "change": -1.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "600",
+          "market_name": "嘉義市",
+          "market_display": "嘉義市",
+          "upper": 103.0,
+          "middle": 66.0,
+          "lower": 42.0,
+          "avg": 66.0,
+          "volume": 700.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百零三",
+        "middle": "六十六",
+        "lower": "四十二",
+        "avg": "六十六",
+        "volume": "七百"
+      },
+      "trend": "落一元"
+    },
+    {
+      "crop_id": "pear_baodao",
+      "crop_name": "梨-寶島甘露梨",
+      "market_code": "930",
+      "market_name": "臺東市",
+      "market_display": "臺東市",
+      "upper": 100.0,
+      "middle": 72.0,
+      "lower": 53.0,
+      "avg": 71.5,
+      "volume": 558.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 70.8,
+      "change": 0.7,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-寶島甘露梨",
+          "crop_code": "O10",
+          "market_code": "930",
+          "market_name": "臺東市",
+          "market_display": "臺東市",
+          "upper": 100.0,
+          "middle": 72.0,
+          "lower": 53.0,
+          "avg": 71.5,
+          "volume": 558.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百",
+        "middle": "七十二",
+        "lower": "五十三",
+        "avg": "七十一點五",
+        "volume": "五百五十八"
+      },
+      "trend": "起零點七元"
+    },
+    {
+      "crop_id": "pear_xinxing",
+      "crop_name": "梨-新興梨",
+      "market_code": "104",
+      "market_name": "臺北二",
+      "market_display": "臺北二",
+      "upper": 20.4,
+      "middle": 8.0,
+      "lower": 8.0,
+      "avg": 10.5,
+      "volume": 338.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 51.0,
+      "change": -40.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-新興梨",
+          "crop_code": "O4",
+          "market_code": "104",
+          "market_name": "臺北二",
+          "market_display": "臺北二",
+          "upper": 20.4,
+          "middle": 8.0,
+          "lower": 8.0,
+          "avg": 10.5,
+          "volume": 338.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "二十點四",
+        "middle": "八",
+        "lower": "八",
+        "avg": "十點五",
+        "volume": "三百三十八"
+      },
+      "trend": "落四十點五元"
+    },
+    {
+      "crop_id": "pear_xinxing",
+      "crop_name": "梨-新興梨",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 75.0,
+      "middle": 67.2,
+      "lower": 60.0,
+      "avg": 67.3,
+      "volume": 205.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 64.4,
+      "change": 2.9,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-新興梨",
+          "crop_code": "O4",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 75.0,
+          "middle": 67.2,
+          "lower": 60.0,
+          "avg": 67.3,
+          "volume": 205.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "七十五",
+        "middle": "六十七點二",
+        "lower": "六十",
+        "avg": "六十七點三",
+        "volume": "二百零五"
+      },
+      "trend": "起二點九元"
+    },
+    {
+      "crop_id": "pear_4029",
+      "crop_name": "梨-4029梨",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 55.0,
+      "middle": 50.0,
+      "lower": 45.0,
+      "avg": 50.0,
+      "volume": 387.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": null,
+      "change": null,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "梨-4029梨",
+          "crop_code": "O8",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 55.0,
+          "middle": 50.0,
+          "lower": 45.0,
+          "avg": 50.0,
+          "volume": 387.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "五十五",
+        "middle": "五十",
+        "lower": "四十五",
+        "avg": "五十",
+        "volume": "三百八十七"
+      },
+      "trend": null
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "104",
+      "market_name": "臺北二",
+      "market_display": "臺北二",
+      "upper": 152.1,
+      "middle": 106.5,
+      "lower": 62.6,
+      "avg": 106.8,
+      "volume": 10190.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 110.8,
+      "change": -4.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "104",
+          "market_name": "臺北二",
+          "market_display": "臺北二",
+          "upper": 152.1,
+          "middle": 106.5,
+          "lower": 62.6,
+          "avg": 106.8,
+          "volume": 10190.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百五十二點一",
+        "middle": "一百零六點五",
+        "lower": "六十二點六",
+        "avg": "一百零六點八",
+        "volume": "一萬零一百九十"
+      },
+      "trend": "落四元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 144.2,
+      "middle": 95.2,
+      "lower": 60.1,
+      "avg": 98.0,
+      "volume": 17725.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 92.8,
+      "change": 5.2,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 144.2,
+          "middle": 95.2,
+          "lower": 60.1,
+          "avg": 98.0,
+          "volume": 17725.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百四十四點二",
+        "middle": "九十五點二",
+        "lower": "六十點一",
+        "avg": "九十八",
+        "volume": "一萬七千七百二十五"
+      },
+      "trend": "起五點二元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "220",
+      "market_name": "板橋區",
+      "market_display": "板橋區",
+      "upper": 86.0,
+      "middle": 65.8,
+      "lower": 60.0,
+      "avg": 68.7,
+      "volume": 4214.5,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 69.6,
+      "change": -0.9,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "220",
+          "market_name": "板橋區",
+          "market_display": "板橋區",
+          "upper": 86.0,
+          "middle": 65.8,
+          "lower": 60.0,
+          "avg": 68.7,
+          "volume": 4214.5,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十六",
+        "middle": "六十五點八",
+        "lower": "六十",
+        "avg": "六十八點七",
+        "volume": "四千二百一十四點五"
+      },
+      "trend": "落零點九元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "241",
+      "market_name": "三重區",
+      "market_display": "三重區",
+      "upper": 83.6,
+      "middle": 66.0,
+      "lower": 65.2,
+      "avg": 69.4,
+      "volume": 23131.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 77.8,
+      "change": -8.4,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "241",
+          "market_name": "三重區",
+          "market_display": "三重區",
+          "upper": 83.6,
+          "middle": 66.0,
+          "lower": 65.2,
+          "avg": 69.4,
+          "volume": 23131.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十三點六",
+        "middle": "六十六",
+        "lower": "六十五點二",
+        "avg": "六十九點四",
+        "volume": "二萬三千一百三十一"
+      },
+      "trend": "落八點四元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "260",
+      "market_name": "宜蘭市",
+      "market_display": "宜蘭市",
+      "upper": 80.0,
+      "middle": 60.0,
+      "lower": 50.0,
+      "avg": 60.0,
+      "volume": 3850.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 60.0,
+      "change": 0.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "260",
+          "market_name": "宜蘭市",
+          "market_display": "宜蘭市",
+          "upper": 80.0,
+          "middle": 60.0,
+          "lower": 50.0,
+          "avg": 60.0,
+          "volume": 3850.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十",
+        "middle": "六十",
+        "lower": "五十",
+        "avg": "六十",
+        "volume": "三千八百五十"
+      },
+      "trend": "持平"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "400",
+      "market_name": "臺中市",
+      "market_display": "臺中市",
+      "upper": 172.1,
+      "middle": 109.2,
+      "lower": 66.3,
+      "avg": 102.0,
+      "volume": 21005.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 109.0,
+      "change": -7.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "400",
+          "market_name": "臺中市",
+          "market_display": "臺中市",
+          "upper": 172.1,
+          "middle": 109.2,
+          "lower": 66.3,
+          "avg": 102.0,
+          "volume": 21005.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百七十二點一",
+        "middle": "一百零九點二",
+        "lower": "六十六點三",
+        "avg": "一百零二",
+        "volume": "二萬一千零五"
+      },
+      "trend": "落七元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "420",
+      "market_name": "豐原區",
+      "market_display": "豐原區",
+      "upper": 114.7,
+      "middle": 98.0,
+      "lower": 66.3,
+      "avg": 95.0,
+      "volume": 1576.1,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 84.5,
+      "change": 10.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "420",
+          "market_name": "豐原區",
+          "market_display": "豐原區",
+          "upper": 114.7,
+          "middle": 98.0,
+          "lower": 66.3,
+          "avg": 95.0,
+          "volume": 1576.1,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百一十四點七",
+        "middle": "九十八",
+        "lower": "六十六點三",
+        "avg": "九十五",
+        "volume": "一千五百七十六點一"
+      },
+      "trend": "起十點五元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "600",
+      "market_name": "嘉義市",
+      "market_display": "嘉義市",
+      "upper": 120.0,
+      "middle": 70.0,
+      "lower": 45.0,
+      "avg": 70.0,
+      "volume": 4500.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 66.0,
+      "change": 4.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "600",
+          "market_name": "嘉義市",
+          "market_display": "嘉義市",
+          "upper": 120.0,
+          "middle": 70.0,
+          "lower": 45.0,
+          "avg": 70.0,
+          "volume": 4500.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百二十",
+        "middle": "七十",
+        "lower": "四十五",
+        "avg": "七十",
+        "volume": "四千五百"
+      },
+      "trend": "起四元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "800",
+      "market_name": "高雄市",
+      "market_display": "高雄市",
+      "upper": 135.5,
+      "middle": 97.9,
+      "lower": 79.0,
+      "avg": 101.67,
+      "volume": 2586.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 99.24,
+      "change": 2.43,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "800",
+          "market_name": "高雄市",
+          "market_display": "高雄市",
+          "upper": 135.5,
+          "middle": 97.9,
+          "lower": 79.0,
+          "avg": 101.67,
+          "volume": 2586.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百三十五點五",
+        "middle": "九十七點九",
+        "lower": "七十九",
+        "avg": "一百零一點六七",
+        "volume": "二千五百八十六"
+      },
+      "trend": "起二點四三元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "830",
+      "market_name": "鳳山區",
+      "market_display": "鳳山區",
+      "upper": 123.4,
+      "middle": 95.3,
+      "lower": 57.8,
+      "avg": 95.3,
+      "volume": 1260.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 89.2,
+      "change": 6.1,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "830",
+          "market_name": "鳳山區",
+          "market_display": "鳳山區",
+          "upper": 123.4,
+          "middle": 95.3,
+          "lower": 57.8,
+          "avg": 95.3,
+          "volume": 1260.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百二十三點四",
+        "middle": "九十五點三",
+        "lower": "五十七點八",
+        "avg": "九十五點三",
+        "volume": "一千二百六十"
+      },
+      "trend": "起六點一元"
+    },
+    {
+      "crop_id": "sweet_persimmon",
+      "crop_name": "柿子-甜柿",
+      "market_code": "930",
+      "market_name": "臺東市",
+      "market_display": "臺東市",
+      "upper": 133.0,
+      "middle": 96.1,
+      "lower": 77.0,
+      "avg": 99.5,
+      "volume": 1056.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 100.9,
+      "change": -1.4,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-甜柿",
+          "crop_code": "Z4",
+          "market_code": "930",
+          "market_name": "臺東市",
+          "market_display": "臺東市",
+          "upper": 133.0,
+          "middle": 96.1,
+          "lower": 77.0,
+          "avg": 99.5,
+          "volume": 1056.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百三十三",
+        "middle": "九十六點一",
+        "lower": "七十七",
+        "avg": "九十九點五",
+        "volume": "一千零五十六"
+      },
+      "trend": "落一點四元"
+    },
+    {
+      "crop_id": "red_persimmon",
+      "crop_name": "柿子-紅柿",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 25.0,
+      "middle": 25.0,
+      "lower": 25.0,
+      "avg": 25.0,
+      "volume": 80.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 20.0,
+      "change": 5.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-紅柿",
+          "crop_code": "Z1",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 25.0,
+          "middle": 25.0,
+          "lower": 25.0,
+          "avg": 25.0,
+          "volume": 80.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "二十五",
+        "middle": "二十五",
+        "lower": "二十五",
+        "avg": "二十五",
+        "volume": "八十"
+      },
+      "trend": "起五元"
+    },
+    {
+      "crop_id": "red_persimmon",
+      "crop_name": "柿子-紅柿",
+      "market_code": "241",
+      "market_name": "三重區",
+      "market_display": "三重區",
+      "upper": 54.0,
+      "middle": 31.0,
+      "lower": 27.0,
+      "avg": 34.8,
+      "volume": 436.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 50.7,
+      "change": -15.9,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "柿子-紅柿",
+          "crop_code": "Z1",
+          "market_code": "241",
+          "market_name": "三重區",
+          "market_display": "三重區",
+          "upper": 54.0,
+          "middle": 31.0,
+          "lower": 27.0,
+          "avg": 34.8,
+          "volume": 436.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "五十四",
+        "middle": "三十一",
+        "lower": "二十七",
+        "avg": "三十四點八",
+        "volume": "四百三十六"
+      },
+      "trend": "落十五點九元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "104",
+      "market_name": "臺北二",
+      "market_display": "臺北二",
+      "upper": 63.9,
+      "middle": 44.2,
+      "lower": 24.6,
+      "avg": 44.2,
+      "volume": 35825.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 42.8,
+      "change": 1.4,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "104",
+          "market_name": "臺北二",
+          "market_display": "臺北二",
+          "upper": 63.9,
+          "middle": 44.2,
+          "lower": 24.6,
+          "avg": 44.2,
+          "volume": 35825.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十三點九",
+        "middle": "四十四點二",
+        "lower": "二十四點六",
+        "avg": "四十四點二",
+        "volume": "三萬五千八百二十五"
+      },
+      "trend": "起一點四元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 65.8,
+      "middle": 42.3,
+      "lower": 22.9,
+      "avg": 43.1,
+      "volume": 62717.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 43.3,
+      "change": -0.2,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 65.8,
+          "middle": 42.3,
+          "lower": 22.9,
+          "avg": 43.1,
+          "volume": 62717.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十五點八",
+        "middle": "四十二點三",
+        "lower": "二十二點九",
+        "avg": "四十三點一",
+        "volume": "六萬二千七百一十七"
+      },
+      "trend": "落零點二元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "220",
+      "market_name": "板橋區",
+      "market_display": "板橋區",
+      "upper": 42.4,
+      "middle": 30.1,
+      "lower": 26.3,
+      "avg": 31.8,
+      "volume": 16042.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 34.3,
+      "change": -2.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "220",
+          "market_name": "板橋區",
+          "market_display": "板橋區",
+          "upper": 42.4,
+          "middle": 30.1,
+          "lower": 26.3,
+          "avg": 31.8,
+          "volume": 16042.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "四十二點四",
+        "middle": "三十點一",
+        "lower": "二十六點三",
+        "avg": "三十一點八",
+        "volume": "一萬六千零四十二"
+      },
+      "trend": "落二點五元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "241",
+      "market_name": "三重區",
+      "market_display": "三重區",
+      "upper": 41.6,
+      "middle": 26.1,
+      "lower": 24.6,
+      "avg": 28.9,
+      "volume": 104667.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 30.4,
+      "change": -1.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "241",
+          "market_name": "三重區",
+          "market_display": "三重區",
+          "upper": 41.6,
+          "middle": 26.1,
+          "lower": 24.6,
+          "avg": 28.9,
+          "volume": 104667.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "四十一點六",
+        "middle": "二十六點一",
+        "lower": "二十四點六",
+        "avg": "二十八點九",
+        "volume": "十萬零四千六百六十七"
+      },
+      "trend": "落一點五元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "260",
+      "market_name": "宜蘭市",
+      "market_display": "宜蘭市",
+      "upper": 40.0,
+      "middle": 30.0,
+      "lower": 25.0,
+      "avg": 30.0,
+      "volume": 4850.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 30.0,
+      "change": 0.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "260",
+          "market_name": "宜蘭市",
+          "market_display": "宜蘭市",
+          "upper": 40.0,
+          "middle": 30.0,
+          "lower": 25.0,
+          "avg": 30.0,
+          "volume": 4850.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "四十",
+        "middle": "三十",
+        "lower": "二十五",
+        "avg": "三十",
+        "volume": "四千八百五十"
+      },
+      "trend": "持平"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "338",
+      "market_name": "桃農",
+      "market_display": "桃農",
+      "upper": 40.6,
+      "middle": 30.8,
+      "lower": 20.8,
+      "avg": 30.8,
+      "volume": 572.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 29.5,
+      "change": 1.3,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "338",
+          "market_name": "桃農",
+          "market_display": "桃農",
+          "upper": 40.6,
+          "middle": 30.8,
+          "lower": 20.8,
+          "avg": 30.8,
+          "volume": 572.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "四十點六",
+        "middle": "三十點八",
+        "lower": "二十點八",
+        "avg": "三十點八",
+        "volume": "五百七十二"
+      },
+      "trend": "起一點三元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "400",
+      "market_name": "臺中市",
+      "market_display": "臺中市",
+      "upper": 63.5,
+      "middle": 43.4,
+      "lower": 24.6,
+      "avg": 46.3,
+      "volume": 79947.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 49.8,
+      "change": -3.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "400",
+          "market_name": "臺中市",
+          "market_display": "臺中市",
+          "upper": 63.5,
+          "middle": 43.4,
+          "lower": 24.6,
+          "avg": 46.3,
+          "volume": 79947.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十三點五",
+        "middle": "四十三點四",
+        "lower": "二十四點六",
+        "avg": "四十六點三",
+        "volume": "七萬九千九百四十七"
+      },
+      "trend": "落三點五元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "420",
+      "market_name": "豐原區",
+      "market_display": "豐原區",
+      "upper": 48.5,
+      "middle": 45.0,
+      "lower": 38.3,
+      "avg": 44.4,
+      "volume": 6479.4,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 42.9,
+      "change": 1.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "420",
+          "market_name": "豐原區",
+          "market_display": "豐原區",
+          "upper": 48.5,
+          "middle": 45.0,
+          "lower": 38.3,
+          "avg": 44.4,
+          "volume": 6479.4,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "四十八點五",
+        "middle": "四十五",
+        "lower": "三十八點三",
+        "avg": "四十四點四",
+        "volume": "六千四百七十九點四"
+      },
+      "trend": "起一點五元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "600",
+      "market_name": "嘉義市",
+      "market_display": "嘉義市",
+      "upper": 63.0,
+      "middle": 40.0,
+      "lower": 25.0,
+      "avg": 40.0,
+      "volume": 6500.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 35.0,
+      "change": 5.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "600",
+          "market_name": "嘉義市",
+          "market_display": "嘉義市",
+          "upper": 63.0,
+          "middle": 40.0,
+          "lower": 25.0,
+          "avg": 40.0,
+          "volume": 6500.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十三",
+        "middle": "四十",
+        "lower": "二十五",
+        "avg": "四十",
+        "volume": "六千五百"
+      },
+      "trend": "起五元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "800",
+      "market_name": "高雄市",
+      "market_display": "高雄市",
+      "upper": 53.8,
+      "middle": 39.8,
+      "lower": 30.0,
+      "avg": 40.65,
+      "volume": 14864.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 42.15,
+      "change": -1.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "800",
+          "market_name": "高雄市",
+          "market_display": "高雄市",
+          "upper": 53.8,
+          "middle": 39.8,
+          "lower": 30.0,
+          "avg": 40.65,
+          "volume": 14864.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "五十三點八",
+        "middle": "三十九點八",
+        "lower": "三十",
+        "avg": "四十點六五",
+        "volume": "一萬四千八百六十四"
+      },
+      "trend": "落一點五元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "830",
+      "market_name": "鳳山區",
+      "market_display": "鳳山區",
+      "upper": 53.3,
+      "middle": 33.0,
+      "lower": 25.0,
+      "avg": 33.0,
+      "volume": 25660.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 35.3,
+      "change": -2.3,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "830",
+          "market_name": "鳳山區",
+          "market_display": "鳳山區",
+          "upper": 53.3,
+          "middle": 33.0,
+          "lower": 25.0,
+          "avg": 33.0,
+          "volume": 25660.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "五十三點三",
+        "middle": "三十三",
+        "lower": "二十五",
+        "avg": "三十三",
+        "volume": "二萬五千六百六十"
+      },
+      "trend": "落二點三元"
+    },
+    {
+      "crop_id": "ponkan",
+      "crop_name": "椪柑",
+      "market_code": "930",
+      "market_name": "臺東市",
+      "market_display": "臺東市",
+      "upper": 63.0,
+      "middle": 43.4,
+      "lower": 26.0,
+      "avg": 42.9,
+      "volume": 2142.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 42.3,
+      "change": 0.6,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "椪柑",
+          "crop_code": "C1",
+          "market_code": "930",
+          "market_name": "臺東市",
+          "market_display": "臺東市",
+          "upper": 63.0,
+          "middle": 43.4,
+          "lower": 26.0,
+          "avg": 42.9,
+          "volume": 2142.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十三",
+        "middle": "四十三點四",
+        "lower": "二十六",
+        "avg": "四十二點九",
+        "volume": "二千一百四十二"
+      },
+      "trend": "起零點六元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "104",
+      "market_name": "臺北二",
+      "market_display": "臺北二",
+      "upper": 129.9,
+      "middle": 61.8,
+      "lower": 48.7,
+      "avg": 72.8,
+      "volume": 3614.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 66.2,
+      "change": 6.6,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "104",
+          "market_name": "臺北二",
+          "market_display": "臺北二",
+          "upper": 129.9,
+          "middle": 61.8,
+          "lower": 48.7,
+          "avg": 72.8,
+          "volume": 3614.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百二十九點九",
+        "middle": "六十一點八",
+        "lower": "四十八點七",
+        "avg": "七十二點八",
+        "volume": "三千六百一十四"
+      },
+      "trend": "起六點六元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 97.8,
+      "middle": 55.6,
+      "lower": 39.8,
+      "avg": 60.9,
+      "volume": 5083.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 61.9,
+      "change": -1.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 97.8,
+          "middle": 55.6,
+          "lower": 39.8,
+          "avg": 60.9,
+          "volume": 5083.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "九十七點八",
+        "middle": "五十五點六",
+        "lower": "三十九點八",
+        "avg": "六十點九",
+        "volume": "五千零八十三"
+      },
+      "trend": "落一元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "220",
+      "market_name": "板橋區",
+      "market_display": "板橋區",
+      "upper": 65.2,
+      "middle": 53.2,
+      "lower": 41.8,
+      "avg": 53.3,
+      "volume": 684.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 56.6,
+      "change": -3.3,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "220",
+          "market_name": "板橋區",
+          "market_display": "板橋區",
+          "upper": 65.2,
+          "middle": 53.2,
+          "lower": 41.8,
+          "avg": 53.3,
+          "volume": 684.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十五點二",
+        "middle": "五十三點二",
+        "lower": "四十一點八",
+        "avg": "五十三點三",
+        "volume": "六百八十四"
+      },
+      "trend": "落三點三元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "241",
+      "market_name": "三重區",
+      "market_display": "三重區",
+      "upper": 95.6,
+      "middle": 53.6,
+      "lower": 43.7,
+      "avg": 60.0,
+      "volume": 4258.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 58.3,
+      "change": 1.7,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "241",
+          "market_name": "三重區",
+          "market_display": "三重區",
+          "upper": 95.6,
+          "middle": 53.6,
+          "lower": 43.7,
+          "avg": 60.0,
+          "volume": 4258.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "九十五點六",
+        "middle": "五十三點六",
+        "lower": "四十三點七",
+        "avg": "六十",
+        "volume": "四千二百五十八"
+      },
+      "trend": "起一點七元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "338",
+      "market_name": "桃農",
+      "market_display": "桃農",
+      "upper": 64.0,
+      "middle": 63.6,
+      "lower": 60.0,
+      "avg": 63.0,
+      "volume": 69.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 51.9,
+      "change": 11.1,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "338",
+          "market_name": "桃農",
+          "market_display": "桃農",
+          "upper": 64.0,
+          "middle": 63.6,
+          "lower": 60.0,
+          "avg": 63.0,
+          "volume": 69.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十四",
+        "middle": "六十三點六",
+        "lower": "六十",
+        "avg": "六十三",
+        "volume": "六十九"
+      },
+      "trend": "起十一點一元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "400",
+      "market_name": "臺中市",
+      "market_display": "臺中市",
+      "upper": 84.0,
+      "middle": 58.3,
+      "lower": 46.4,
+      "avg": 67.5,
+      "volume": 4589.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 73.4,
+      "change": -5.9,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "400",
+          "market_name": "臺中市",
+          "market_display": "臺中市",
+          "upper": 84.0,
+          "middle": 58.3,
+          "lower": 46.4,
+          "avg": 67.5,
+          "volume": 4589.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十四",
+        "middle": "五十八點三",
+        "lower": "四十六點四",
+        "avg": "六十七點五",
+        "volume": "四千五百八十九"
+      },
+      "trend": "落五點九元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "420",
+      "market_name": "豐原區",
+      "market_display": "豐原區",
+      "upper": 80.0,
+      "middle": 50.5,
+      "lower": 35.0,
+      "avg": 53.3,
+      "volume": 467.1,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 50.5,
+      "change": 2.8,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "420",
+          "market_name": "豐原區",
+          "market_display": "豐原區",
+          "upper": 80.0,
+          "middle": 50.5,
+          "lower": 35.0,
+          "avg": 53.3,
+          "volume": 467.1,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十",
+        "middle": "五十點五",
+        "lower": "三十五",
+        "avg": "五十三點三",
+        "volume": "四百六十七點一"
+      },
+      "trend": "起二點八元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "600",
+      "market_name": "嘉義市",
+      "market_display": "嘉義市",
+      "upper": 80.0,
+      "middle": 58.0,
+      "lower": 40.0,
+      "avg": 58.0,
+      "volume": 2500.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 53.0,
+      "change": 5.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "600",
+          "market_name": "嘉義市",
+          "market_display": "嘉義市",
+          "upper": 80.0,
+          "middle": 58.0,
+          "lower": 40.0,
+          "avg": 58.0,
+          "volume": 2500.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十",
+        "middle": "五十八",
+        "lower": "四十",
+        "avg": "五十八",
+        "volume": "二千五百"
+      },
+      "trend": "起五元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "800",
+      "market_name": "高雄市",
+      "market_display": "高雄市",
+      "upper": 59.8,
+      "middle": 51.6,
+      "lower": 45.1,
+      "avg": 51.92,
+      "volume": 1092.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 59.56,
+      "change": -7.64,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "800",
+          "market_name": "高雄市",
+          "market_display": "高雄市",
+          "upper": 59.8,
+          "middle": 51.6,
+          "lower": 45.1,
+          "avg": 51.92,
+          "volume": 1092.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "五十九點八",
+        "middle": "五十一點六",
+        "lower": "四十五點一",
+        "avg": "五十一點九二",
+        "volume": "一千零九十二"
+      },
+      "trend": "落七點六四元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "830",
+      "market_name": "鳳山區",
+      "market_display": "鳳山區",
+      "upper": 80.0,
+      "middle": 52.9,
+      "lower": 38.0,
+      "avg": 52.9,
+      "volume": 2810.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 53.4,
+      "change": -0.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "830",
+          "market_name": "鳳山區",
+          "market_display": "鳳山區",
+          "upper": 80.0,
+          "middle": 52.9,
+          "lower": 38.0,
+          "avg": 52.9,
+          "volume": 2810.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十",
+        "middle": "五十二點九",
+        "lower": "三十八",
+        "avg": "五十二點九",
+        "volume": "二千八百一十"
+      },
+      "trend": "落零點五元"
+    },
+    {
+      "crop_id": "avocado",
+      "crop_name": "酪梨",
+      "market_code": "930",
+      "market_name": "臺東市",
+      "market_display": "臺東市",
+      "upper": 84.0,
+      "middle": 57.8,
+      "lower": 43.0,
+      "avg": 58.0,
+      "volume": 555.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 56.5,
+      "change": 1.5,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "酪梨",
+          "crop_code": "G3",
+          "market_code": "930",
+          "market_name": "臺東市",
+          "market_display": "臺東市",
+          "upper": 84.0,
+          "middle": 57.8,
+          "lower": 43.0,
+          "avg": 58.0,
+          "volume": 555.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十四",
+        "middle": "五十七點八",
+        "lower": "四十三",
+        "avg": "五十八",
+        "volume": "五百五十五"
+      },
+      "trend": "起一點五元"
+    },
+    {
+      "crop_id": "bamboo_gui",
+      "crop_name": "熟筍-桂竹筍",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 80.0,
+      "middle": 80.0,
+      "lower": 80.0,
+      "avg": 80.0,
+      "volume": 60.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 80.0,
+      "change": 0.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "熟筍-桂竹筍",
+          "crop_code": "OG1",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 80.0,
+          "middle": 80.0,
+          "lower": 80.0,
+          "avg": 80.0,
+          "volume": 60.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十",
+        "middle": "八十",
+        "lower": "八十",
+        "avg": "八十",
+        "volume": "六十"
+      },
+      "trend": "持平"
+    },
+    {
+      "crop_id": "bamboo_gui",
+      "crop_name": "桶筍-桂竹筍",
+      "market_code": "800",
+      "market_name": "高雄市",
+      "market_display": "高雄市",
+      "upper": 80.0,
+      "middle": 76.1,
+      "lower": 75.0,
+      "avg": 76.66,
+      "volume": 447.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 80.0,
+      "change": -3.34,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "桶筍-桂竹筍",
+          "crop_code": "OH3",
+          "market_code": "800",
+          "market_name": "高雄市",
+          "market_display": "高雄市",
+          "upper": 80.0,
+          "middle": 76.1,
+          "lower": 75.0,
+          "avg": 76.66,
+          "volume": 447.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "八十",
+        "middle": "七十六點一",
+        "lower": "七十五",
+        "avg": "七十六點六六",
+        "volume": "四百四十七"
+      },
+      "trend": "落三點三四元"
+    },
+    {
+      "crop_id": "bamboo_green",
+      "crop_name": "竹筍-綠竹筍",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 246.2,
+      "middle": 128.2,
+      "lower": 50.0,
+      "avg": 136.2,
+      "volume": 39.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 249.5,
+      "change": -113.3,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "竹筍-綠竹筍",
+          "crop_code": "SH2",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 246.2,
+          "middle": 128.2,
+          "lower": 50.0,
+          "avg": 136.2,
+          "volume": 39.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "二百四十六點二",
+        "middle": "一百二十八點二",
+        "lower": "五十",
+        "avg": "一百三十六點二",
+        "volume": "三十九"
+      },
+      "trend": "落一百一十三點三元"
+    },
+    {
+      "crop_id": "bamboo_green",
+      "crop_name": "桶筍-綠竹筍",
+      "market_code": "800",
+      "market_name": "高雄市",
+      "market_display": "高雄市",
+      "upper": 90.0,
+      "middle": 90.0,
+      "lower": 90.0,
+      "avg": 90.0,
+      "volume": 194.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 90.0,
+      "change": 0.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "桶筍-綠竹筍",
+          "crop_code": "OH2",
+          "market_code": "800",
+          "market_name": "高雄市",
+          "market_display": "高雄市",
+          "upper": 90.0,
+          "middle": 90.0,
+          "lower": 90.0,
+          "avg": 90.0,
+          "volume": 194.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "九十",
+        "middle": "九十",
+        "lower": "九十",
+        "avg": "九十",
+        "volume": "一百九十四"
+      },
+      "trend": "持平"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "104",
+      "market_name": "臺北二",
+      "market_display": "臺北二",
+      "upper": 155.3,
+      "middle": 142.9,
+      "lower": 121.8,
+      "avg": 141.2,
+      "volume": 1212.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 141.8,
+      "change": -0.6,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "104",
+          "market_name": "臺北二",
+          "market_display": "臺北二",
+          "upper": 155.3,
+          "middle": 142.9,
+          "lower": 121.8,
+          "avg": 141.2,
+          "volume": 1212.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百五十五點三",
+        "middle": "一百四十二點九",
+        "lower": "一百二十一點八",
+        "avg": "一百四十一點二",
+        "volume": "一千二百一十二"
+      },
+      "trend": "落零點六元"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "109",
+      "market_name": "臺北一",
+      "market_display": "臺北一",
+      "upper": 157.8,
+      "middle": 144.2,
+      "lower": 96.3,
+      "avg": 137.4,
+      "volume": 1836.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 146.1,
+      "change": -8.7,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "109",
+          "market_name": "臺北一",
+          "market_display": "臺北一",
+          "upper": 157.8,
+          "middle": 144.2,
+          "lower": 96.3,
+          "avg": 137.4,
+          "volume": 1836.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百五十七點八",
+        "middle": "一百四十四點二",
+        "lower": "九十六點三",
+        "avg": "一百三十七點四",
+        "volume": "一千八百三十六"
+      },
+      "trend": "落八點七元"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "220",
+      "market_name": "板橋區",
+      "market_display": "板橋區",
+      "upper": 53.0,
+      "middle": 45.5,
+      "lower": 42.8,
+      "avg": 46.5,
+      "volume": 957.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 44.3,
+      "change": 2.2,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "220",
+          "market_name": "板橋區",
+          "market_display": "板橋區",
+          "upper": 53.0,
+          "middle": 45.5,
+          "lower": 42.8,
+          "avg": 46.5,
+          "volume": 957.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "五十三",
+        "middle": "四十五點五",
+        "lower": "四十二點八",
+        "avg": "四十六點五",
+        "volume": "九百五十七"
+      },
+      "trend": "起二點二元"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "241",
+      "market_name": "三重區",
+      "market_display": "三重區",
+      "upper": 150.0,
+      "middle": 137.6,
+      "lower": 120.0,
+      "avg": 136.5,
+      "volume": 108.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 147.8,
+      "change": -11.3,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "241",
+          "market_name": "三重區",
+          "market_display": "三重區",
+          "upper": 150.0,
+          "middle": 137.6,
+          "lower": 120.0,
+          "avg": 136.5,
+          "volume": 108.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百五十",
+        "middle": "一百三十七點六",
+        "lower": "一百二十",
+        "avg": "一百三十六點五",
+        "volume": "一百零八"
+      },
+      "trend": "落十一點三元"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "338",
+      "market_name": "桃農",
+      "market_display": "桃農",
+      "upper": 150.0,
+      "middle": 136.2,
+      "lower": 119.3,
+      "avg": 135.6,
+      "volume": 432.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 139.0,
+      "change": -3.4,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "338",
+          "market_name": "桃農",
+          "market_display": "桃農",
+          "upper": 150.0,
+          "middle": 136.2,
+          "lower": 119.3,
+          "avg": 135.6,
+          "volume": 432.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百五十",
+        "middle": "一百三十六點二",
+        "lower": "一百一十九點三",
+        "avg": "一百三十五點六",
+        "volume": "四百三十二"
+      },
+      "trend": "落三點四元"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "400",
+      "market_name": "臺中市",
+      "market_display": "臺中市",
+      "upper": 120.0,
+      "middle": 105.0,
+      "lower": 49.0,
+      "avg": 78.5,
+      "volume": 120.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 77.4,
+      "change": 1.1,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "400",
+          "market_name": "臺中市",
+          "market_display": "臺中市",
+          "upper": 120.0,
+          "middle": 105.0,
+          "lower": 49.0,
+          "avg": 78.5,
+          "volume": 120.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百二十",
+        "middle": "一百零五",
+        "lower": "四十九",
+        "avg": "七十八點五",
+        "volume": "一百二十"
+      },
+      "trend": "起一點一元"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "420",
+      "market_name": "豐原區",
+      "market_display": "豐原區",
+      "upper": 116.2,
+      "middle": 69.3,
+      "lower": 46.0,
+      "avg": 74.0,
+      "volume": 132.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 87.6,
+      "change": -13.6,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "420",
+          "market_name": "豐原區",
+          "market_display": "豐原區",
+          "upper": 116.2,
+          "middle": 69.3,
+          "lower": 46.0,
+          "avg": 74.0,
+          "volume": 132.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百一十六點二",
+        "middle": "六十九點三",
+        "lower": "四十六",
+        "avg": "七十四",
+        "volume": "一百三十二"
+      },
+      "trend": "落十三點六元"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "800",
+      "market_name": "高雄市",
+      "market_display": "高雄市",
+      "upper": 150.0,
+      "middle": 120.1,
+      "lower": 70.0,
+      "avg": 116.09,
+      "volume": 230.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 116.09,
+      "change": 0.0,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "800",
+          "market_name": "高雄市",
+          "market_display": "高雄市",
+          "upper": 150.0,
+          "middle": 120.1,
+          "lower": 70.0,
+          "avg": 116.09,
+          "volume": 230.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "一百五十",
+        "middle": "一百二十點一",
+        "lower": "七十",
+        "avg": "一百一十六點零九",
+        "volume": "二百三十"
+      },
+      "trend": "持平"
+    },
+    {
+      "crop_id": "mushroom",
+      "crop_name": "濕香菇",
+      "market_code": "900",
+      "market_name": "屏東市",
+      "market_display": "屏東市",
+      "upper": 66.7,
+      "middle": 66.7,
+      "lower": 61.1,
+      "avg": 65.6,
+      "volume": 90.0,
+      "date": "2026-12-02",
+      "imported": false,
+      "prev_avg": 81.7,
+      "change": -16.1,
+      "raw_row_count": 1,
+      "raw_rows": [
+        {
+          "crop_name": "濕香菇",
+          "crop_code": "MD1",
+          "market_code": "900",
+          "market_name": "屏東市",
+          "market_display": "屏東市",
+          "upper": 66.7,
+          "middle": 66.7,
+          "lower": 61.1,
+          "avg": 65.6,
+          "volume": 90.0,
+          "date": "2026-12-02",
+          "imported": false
+        }
+      ],
+      "fields": {
+        "upper": "六十六點七",
+        "middle": "六十六點七",
+        "lower": "六十一點一",
+        "avg": "六十五點六",
+        "volume": "九十"
+      },
+      "trend": "落十六點一元"
+    }
+  ]
+}

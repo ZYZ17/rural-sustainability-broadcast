@@ -42,13 +42,16 @@ def build_broadcast(
     market_codes: list[str],
     include_weather: bool = True,
     options: list[str] | None = None,
+    today: dt.date | None = None,
 ) -> dict[str, Any]:
     crops = {crop["id"]: crop for crop in _load("crops.json")}
     templates = _load("broadcast_templates.json")
     price_snapshot = _get_prices_snapshot()
     weather_snapshot = _get_weather_snapshot()
     enabled_options = normalize_options(options)
-    today = dt.datetime.now(TAIPEI).date()
+    # `today` is injectable so scripts can compare the offline composer with the
+    # backend on the same date without waiting for the clock to match.
+    today = today or dt.datetime.now(TAIPEI).date()
     calendar_info = get_calendar_info(today)
 
     segments: list[dict[str, Any]] = []

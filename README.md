@@ -6,9 +6,12 @@
 
 <https://zyz17.github.io/rural-sustainability-broadcast/>
 
-網站目前已透過 **Tailscale Funnel** 連到本機後端，可即時抓取資料並合成大埔腔語音。固定 API 網址為 `https://zyz.taild8c73f.ts.net`。
+網站有兩種運行方式：
 
-需保持本機後端與 Tailscale Funnel 開啟；關閉後網站會退回靜態展示版。若要重新啟動 Funnel：
+- **即時模式**：透過 **Tailscale Funnel** 連到本機後端，可即時抓取資料並合成大埔腔語音。固定 API 網址為 `https://zyz.taild8c73f.ts.net`。
+- **離線模式**：GitHub Pages 使用每日更新的 `data/snapshot.json`，依使用者勾選的作物／市場在瀏覽器組稿，再用預錄語音素材包播放，不需要後端。
+
+需保持本機後端與 Tailscale Funnel 開啟；後端失效時，網站會自動退回離線快照，不會停在空白畫面。強制切換可用 `?mode=live` 或 `?mode=static`。若要重新啟動 Funnel：
 
 ```powershell
 tailscale funnel --bg 8000
@@ -51,7 +54,18 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 - `data/`：作物、市場、節慶祝語、客語詞彙等設定；TTS 快取不進版本控制
 - `scripts/`：抓取與產生資料的小工具
 - `docs/tts.md`：語音合成說明
-- `docs/voicepack.md`：預錄語音素材包（`feat/voice-pack` 實驗分支）
+- `docs/voicepack.md`：離線快照、預錄語音素材包與每日更新
+
+## 離線快照更新
+
+```powershell
+python -X utf8 scripts/fetch_prices.py
+python -X utf8 scripts/fetch_weather.py   # 需要 CWA_API_KEY
+python -X utf8 scripts/build_static_data.py
+node scripts/check_static_compose.mjs
+```
+
+GitHub Actions 會每天自動執行上述流程並發佈到 `gh-pages`；設定方式見 `docs/voicepack.md`。
 
 ## 語音
 
@@ -59,6 +73,6 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 等待合成時會播放大埔腔童謠〈月光光、吊四方〉，音檔來自 [臺中市政府客家事務委員會](https://www.hakka.taichung.gov.tw/71507/Lpsimplelist)，依該會「政府網站資料開放宣告」使用並註明出處。播放時會先漸強，合成完成後 5 秒漸弱，語音播完後音樂從中斷處漸強續播。
 
-### 預錄語音素材包（實驗分支）
+### 預錄語音素材包與離線模式
 
-`feat/voice-pack` 分支正在嘗試「固定詞句預錄＋瀏覽器拼接數字」的播放方式，讓行情廣播不必即時呼叫模型，也不必保持後端開啟。此功能預設關閉，使用 `?voicepack=1` 才會載入；沒有開啟時完全不影響現有流程。產生方式、覆蓋規則與回退步驟見 `docs/voicepack.md`。
+`feat/voice-pack` 分支把「固定詞句預錄＋瀏覽器拼接數字」變成離線模式的預設播放方式，讓行情廣播不必即時呼叫模型，也不必保持後端開啟。離線模式用 `?mode=static`，即時模式用 `?mode=live`；`?voicepack=1/0` 仍可單獨控制素材包。產生方式、每日排程、覆蓋規則與回退步驟見 `docs/voicepack.md`。

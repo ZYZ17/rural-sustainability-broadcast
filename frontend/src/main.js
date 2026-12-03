@@ -2,16 +2,20 @@ import {
   loadVoicePack,
   planSegments,
   createVoicePackPlayer,
-} from './voicepack.js?v=1';
+} from './voicepack.js?v=2';
+import { composeBroadcast } from './compose.js?v=1';
 
-const VOICE_PACK_ENABLED = (() => {
+const QUERY = new URLSearchParams(window.location.search);
+const MODE_PARAM = QUERY.get('mode');
+// ?voicepack=1 / 0 wins, then localStorage, then "auto" (on in offline mode).
+const VOICE_PACK_PREF = (() => {
+  const voicepack = QUERY.get('voicepack');
+  if (voicepack === '1') return 'on';
+  if (voicepack === '0') return 'off';
   try {
-    const query = new URLSearchParams(window.location.search).get('voicepack');
-    if (query === '1') return true;
-    if (query === '0') return false;
-    return localStorage.getItem('voicepack') === '1';
+    return localStorage.getItem('voicepack') === '1' ? 'on' : 'auto';
   } catch (_) {
-    return false;
+    return 'auto';
   }
 })();
 
@@ -23,10 +27,11 @@ const CLIMATE_BASELINE_OPTIONS = [
 ];
 const CLIMATE_BASELINE_KEY = 'climate_baseline';
 const PREVIEW_SPEECH_KEY = 'broadcast_preview_speech';
-const STATIC_SITE = window.location.hostname.endsWith('github.io') || new URLSearchParams(window.location.search).has('static');
+const STATIC_SITE = window.location.hostname.endsWith('github.io') || QUERY.has('static');
 let API_BASE = (document.querySelector('meta[name="api-base"]')?.content || '').replace(/\/$/, '');
 let USE_REMOTE = Boolean(API_BASE);
-let DEMO_SITE = STATIC_SITE && !USE_REMOTE;
+let SNAPSHOT_MODE = resolveSnapshotMode();
+let VOICE_PACK_ENABLED = resolveVoicePackEnabled();
 const APP_BASE = new URL('.', window.location.href).pathname;
 const WAITING_MUSIC_PATH = '/music/dagpu-moonlight.mp3';
 const WAITING_MUSIC_VOLUME = 0.55;
@@ -34,10 +39,26 @@ const MUSIC_FADE_IN_MS = 2500;
 const MUSIC_FADE_OUT_MS = 5000;
 const VOICE_FADE_IN_MS = 1200;
 
+function resolveSnapshotMode() {
+  if (MODE_PARAM === 'static') return true;
+  if (MODE_PARAM === 'live') return false;
+  if (USE_REMOTE) return false;
+  return STATIC_SITE;
+}
+
+function resolveVoicePackEnabled() {
+  if (VOICE_PACK_PREF === 'on') return true;
+  if (VOICE_PACK_PREF === 'off') return false;
+  return SNAPSHOT_MODE;
+}
+
 function applyApiBase(value) {
   API_BASE = String(value || '').replace(/\/$/, '');
   USE_REMOTE = Boolean(API_BASE);
-  DEMO_SITE = STATIC_SITE && !USE_REMOTE;
+  if (API_BASE) state.apiBaseConfigured = true;
+  SNAPSHOT_MODE = resolveSnapshotMode();
+  VOICE_PACK_ENABLED = resolveVoicePackEnabled();
+  syncVoicePackPlayer();
 }
 
 async function loadRuntimeConfig() {
@@ -62,9 +83,50 @@ function apiUrl(path) {
 function mediaUrl(url) {
   if (!url) return url;
   if (/^https?:\/\//.test(url)) return url;
+  // In snapshot mode every asset (audio, music, crops) lives next to the page,
+  // even if an API base was configured before the fallback.
+  if (SNAPSHOT_MODE || STATIC_SITE) return staticAsset(String(url).replace(/^\//, ''));
   if (USE_REMOTE) return `${API_BASE}${url.startsWith('/') ? '' : '/'}${url}`;
-  if (STATIC_SITE) return staticAsset(String(url).replace(/^\//, ''));
   return url;
+}
+
+function syncVoicePackPlayer() {
+  if (!VOICE_PACK_ENABLED) {
+    state.voicePackPlayer?.stop();
+    state.voicePackPlayer = null;
+    state.voicePackLoading = false;
+    return;
+  }
+  if (!state.voicePackPlayer) state.voicePackPlayer = createVoicePackPlayer();
+  state.voicePackLoading = !state.voicePack;
+}
+
+function modeLabel() {
+  return SNAPSHOT_MODE ? '離線快照' : '即時資料';
+}
+
+function canToggleMode() {
+  return state.apiBaseConfigured || !STATIC_SITE;
+}
+
+function toggleMode() {
+  const url = new URL(window.location.href);
+  url.searchParams.set('mode', SNAPSHOT_MODE ? 'live' : 'static');
+  window.location.assign(url.toString());
+}
+
+function updateModeBar() {
+  const bar = document.querySelector('#mode-bar');
+  if (!bar) return;
+  const detail = SNAPSHOT_MODE
+    ? (state.snapshot?.trade_date ? `行情 ${formatDate(state.snapshot.trade_date)}` : '預錄資料')
+    : (USE_REMOTE ? '遠端後端' : '本機後端');
+  bar.innerHTML = `
+    <span class="mode-chip mode-${SNAPSHOT_MODE ? 'snapshot' : 'live'}">${modeLabel()}</span>
+    <span class="mode-detail">${escapeHtml(detail)}</span>
+    ${canToggleMode() ? `<button type="button" class="mode-toggle" id="mode-toggle">切換到${SNAPSHOT_MODE ? '即時資料' : '離線快照'}</button>` : ''}
+  `;
+  bar.querySelector('#mode-toggle')?.addEventListener('click', toggleMode);
 }
 
 function readClimateBaseline() {
@@ -131,6 +193,10 @@ const state = {
   previewSeq: 0,
   previewPollTimer: null,
   activeTab: 'home',
+  snapshot: null,
+  snapshotError: '',
+  fallbackReason: '',
+  apiBaseConfigured: USE_REMOTE,
   voicePack: null,
   voicePackPlayer: VOICE_PACK_ENABLED ? createVoicePackPlayer() : null,
   voicePackActive: false,
@@ -241,6 +307,14 @@ function formatDate(iso) {
   return `${Number(month)}月${Number(day)}日`;
 }
 
+function formatTimestamp(iso) {
+  if (!iso) return '';
+  const text = String(iso);
+  const date = text.slice(0, 10);
+  const time = text.slice(11, 16);
+  return time ? `${formatDate(date)} ${time}` : formatDate(date);
+}
+
 function formatNumber(value) {
   if (value === null || value === undefined || value === '') return '';
   const number = Number(value);
@@ -275,6 +349,7 @@ function renderShell() {
         <p class="eyebrow">臺中東勢・客語大埔腔</p>
         <h1>大埔好聲</h1>
         <p class="hero-sub">天氣與行情報你知，按一下喇叭就用客語播放。</p>
+        <div class="mode-bar" id="mode-bar"></div>
       </div>
     </header>
     <nav class="tab-nav" role="tablist" aria-label="頁面分頁">
@@ -396,6 +471,7 @@ function renderShell() {
     </div>
   `;
   bindEvents();
+  updateModeBar();
 }
 
 function bindEvents() {
@@ -529,7 +605,7 @@ async function saveSettings() {
     renderSettingsError();
     return;
   }
-  if (DEMO_SITE) {
+  if (SNAPSHOT_MODE) {
     state.prefs = { configured: true, crop_ids: [...draft.crops], market_codes: [...draft.markets], broadcast_options: [...draft.options], source: 'local' };
     state.firstVisit = false;
     state.selectedCrops = new Set(draft.crops);
@@ -540,9 +616,10 @@ async function saveSettings() {
     resetTts();
     closeSettings(true);
     renderStatus();
-    renderScript();
+    const composed = refreshSnapshotBroadcast();
+    if (!composed) renderScript();
     renderActionBar();
-    setNotice('設定已儲存（展示版）。', 'info');
+    setNotice(composed ? '設定已儲存，廣播稿已依新選擇更新。' : '設定已儲存（離線快照）。', 'info');
     return;
   }
   const save = document.querySelector('#settings-save');
@@ -676,6 +753,10 @@ function renderStatus() {
   const weather = state.weather || {};
   const alerts = weather.alerts || [];
   const alertText = alerts.length ? `氣象提醒 ${alerts.length} 則` : '目前無重大氣象警報';
+  const dataStamp = SNAPSHOT_MODE ? (state.snapshot?.generated_at || state.weather?.generated_at) : null;
+  const sourceText = SNAPSHOT_MODE
+    ? (state.snapshot ? '離線快照' : '離線（預錄稿）')
+    : '即時 API';
   status.innerHTML = `
     <div class="status-item">
       <span class="status-label">行情日期</span>
@@ -688,6 +769,10 @@ function renderStatus() {
     <div class="status-item">
       <span class="status-label">已選</span>
       <strong>${state.selectedCrops.size} 作物・${state.selectedMarkets.size} 市場</strong>
+    </div>
+    <div class="status-item">
+      <span class="status-label">資料來源</span>
+      <strong>${escapeHtml(sourceText)}${dataStamp ? `・${escapeHtml(formatTimestamp(dataStamp))}` : ''}</strong>
     </div>
   `;
 }
@@ -909,7 +994,7 @@ function renderClimate() {
 
 async function loadClimateBaselines() {
   try {
-    const response = await fetch(DEMO_SITE ? staticAsset('data/climate_baselines.json') : apiUrl('/api/climate/baselines'));
+    const response = await fetch(SNAPSHOT_MODE ? staticAsset('data/climate_baselines.json') : apiUrl('/api/climate/baselines'));
     if (!response.ok) throw new Error('無法取得氣候比較基準');
     state.climateBaselineData = await response.json();
     renderClimate();
@@ -1072,7 +1157,7 @@ async function loadPreferences() {
   const localReady = hasLocalSetup();
   let prefs = null;
   try {
-    if (DEMO_SITE) throw new Error('static');
+    if (SNAPSHOT_MODE) throw new Error('static');
     const response = await fetch(apiUrl(`/api/preferences?client_id=${encodeURIComponent(state.clientId || '')}`));
     if (!response.ok) throw new Error('無法讀取偏好設定');
     prefs = await response.json();
@@ -1100,22 +1185,100 @@ async function loadPreferences() {
   }
 }
 
-async function loadBootstrap() {
-  resetTts();
+async function fetchBootstrapPayload() {
+  const url = SNAPSHOT_MODE
+    ? `${staticAsset('data/bootstrap.json')}?t=${Date.now()}`
+    : apiUrl('/api/bootstrap');
   let response;
   try {
-    response = await fetch(DEMO_SITE ? staticAsset('data/bootstrap.json') : apiUrl('/api/bootstrap'));
+    response = await fetch(url, { cache: 'no-store' });
   } catch (_) {
     throw new Error(USE_REMOTE ? '無法連線到遠端 API' : '無法連線到後端');
   }
   if (!response.ok) throw new Error(`無法取得初始資料（HTTP ${response.status}）`);
-  const data = await response.json();
+  return response.json();
+}
+
+async function loadSnapshot({ force = false } = {}) {
+  if (!force && state.snapshot) return state.snapshot;
+  try {
+    const response = await fetch(`${staticAsset('data/snapshot.json')}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    state.snapshot = await response.json();
+    state.snapshotError = '';
+    return state.snapshot;
+  } catch (error) {
+    state.snapshot = null;
+    state.snapshotError = error.message;
+    console.warn('離線快照無法載入，將退回預錄展示稿。', error);
+    return null;
+  }
+}
+
+async function switchToSnapshot(reason) {
+  if (SNAPSHOT_MODE) return true;
+  SNAPSHOT_MODE = true;
+  API_BASE = '';
+  USE_REMOTE = false;
+  state.fallbackReason = reason || '';
+  if (VOICE_PACK_PREF !== 'off') VOICE_PACK_ENABLED = true;
+  syncVoicePackPlayer();
+  await loadVoicePackManifest();
+  updateModeBar();
+  renderStatus();
+  renderActionBar();
+  if (reason) setNotice(reason, 'warn');
+  return true;
+}
+
+function composeSnapshotBroadcast() {
+  if (!state.snapshot) return null;
+  if (!state.selectedCrops.size || !state.selectedMarkets.size) return null;
+  return composeBroadcast(state.snapshot, {
+    cropIds: [...state.selectedCrops],
+    marketCodes: [...state.selectedMarkets],
+    includeWeather: true,
+    options: [...state.broadcastOptions],
+  });
+}
+
+function refreshSnapshotBroadcast() {
+  const broadcast = composeSnapshotBroadcast();
+  if (!broadcast) return false;
+  state.broadcast = broadcast;
+  state.voicePackPlan = null;
+  renderScript();
+  renderActionBar();
+  return true;
+}
+
+async function loadBootstrap() {
+  resetTts();
+  let data;
+  try {
+    data = await fetchBootstrapPayload();
+  } catch (error) {
+    if (SNAPSHOT_MODE) throw error;
+    const fallback = await (async () => {
+      try {
+        const response = await fetch(`${staticAsset('data/bootstrap.json')}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) return null;
+        return response.json();
+      } catch (_) {
+        return null;
+      }
+    })();
+    if (!fallback) throw error;
+    await switchToSnapshot('無法連線到即時 API，已改用離線快照。');
+    data = fallback;
+  }
   state.crops = data.crops || [];
   state.markets = data.markets || [];
   state.presetCodes = data.preset_market_codes || [];
   state.weather = data.weather || null;
   state.climate = data.climate || null;
   state.priceDate = data.price_date;
+  if (SNAPSHOT_MODE) await loadSnapshot();
   await loadPreferences();
   renderCrops();
   renderMarkets();
@@ -1124,6 +1287,8 @@ async function loadBootstrap() {
   renderClimate();
   renderScript();
   renderActionBar();
+  updateModeBar();
+  if (SNAPSHOT_MODE) refreshSnapshotBroadcast();
   if (state.firstVisit) openSettings('first');
 }
 
@@ -1309,7 +1474,13 @@ function renderTtsStatus() {
     const elapsed = job?.elapsed_seconds ? `（${job.elapsed_seconds} 秒）` : '';
     body = `<div class="tts-ready"><span>大埔腔語音已就緒${elapsed}${state.transitioning ? '（音樂漸弱後播放）' : ''}</span>${job?.cached ? '<span class="badge">快取</span>' : ''}</div>`;
   } else if (VOICE_PACK_ENABLED && state.voicePackError) {
-    body = `<p class="hint">語音素材包不可用（${escapeHtml(state.voicePackError)}），按播放後會使用即時合成。</p>`;
+    body = SNAPSHOT_MODE
+      ? `<p class="hint">語音素材包不可用（${escapeHtml(state.voicePackError)}），離線模式無法播放。</p>`
+      : `<p class="hint">語音素材包不可用（${escapeHtml(state.voicePackError)}），按播放後會使用即時合成。</p>`;
+  } else if (SNAPSHOT_MODE) {
+    body = VOICE_PACK_ENABLED
+      ? '<p class="hint">按「播放廣播」後會用預錄語音素材包拼接播出。</p>'
+      : '<p class="hint">離線模式需要語音素材包，請在網址加上 ?voicepack=1。</p>';
   } else {
     body = '<p class="hint">按「播放廣播」後會開始合成大埔腔語音。</p>';
   }
@@ -1329,9 +1500,9 @@ function renderTtsStatus() {
   const retry = container.querySelector('#tts-retry');
   if (retry) {
     retry.addEventListener('click', () => {
-      if (DEMO_SITE) {
+      if (SNAPSHOT_MODE) {
         if (state.broadcast?.audio_url) playAudio(state.broadcast.audio_url);
-        else setNotice('展示版無法重新合成語音。', 'info');
+        else setNotice('離線模式無法重新合成語音。', 'info');
         return;
       }
       if (state.broadcast?.tts_text) startTtsJob(state.broadcast.tts_text);
@@ -1425,9 +1596,13 @@ async function pollTtsJob(jobId) {
 }
 
 async function loadVoicePackManifest() {
-  if (!VOICE_PACK_ENABLED || !state.voicePackPlayer) return;
+  if (!VOICE_PACK_ENABLED || !state.voicePackPlayer) {
+    state.voicePackLoading = false;
+    return;
+  }
+  state.voicePackLoading = true;
   try {
-    state.voicePack = await loadVoicePack(staticAsset('voice/manifest.json'));
+    state.voicePack = await loadVoicePack(`${staticAsset('voice/manifest.json')}?v=2`);
     state.voicePackError = '';
   } catch (error) {
     state.voicePack = null;
@@ -1498,8 +1673,9 @@ async function startVoicePackPlan(plan) {
 }
 
 function fallbackFromVoicePack() {
-  if (DEMO_SITE) {
+  if (SNAPSHOT_MODE) {
     if (state.broadcast?.audio_url) playAudio(state.broadcast.audio_url);
+    else setNotice('離線模式沒有可用的備援語音。', 'error');
     return;
   }
   if (state.broadcast?.tts_text || state.broadcast?.full_text) {
@@ -1523,46 +1699,69 @@ async function tryStartVoicePackPlayback() {
   return startVoicePackPlan(plan);
 }
 
-async function playBroadcast() {
-  if (DEMO_SITE) {
-    if (!state.selectedCrops.size || !state.selectedMarkets.size) {
-      setNotice('請先選擇作物與市場。', 'warn');
-      return;
+async function playPrebuiltBroadcast() {
+  // Legacy fallback for deployments that predate snapshot.json.
+  state.loading = true;
+  renderActionBar();
+  renderScript();
+  try {
+    const response = await fetch(`${staticAsset('data/broadcast.json')}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error('無法載入展示廣播稿');
+    state.broadcast = await response.json();
+    state.voicePackPlan = null;
+    if (state.broadcast.audio_url && !/^https?:\/\//.test(state.broadcast.audio_url)) {
+      state.broadcast.audio_url = staticAsset(state.broadcast.audio_url);
     }
-    if (state.broadcast?.audio_url && (!VOICE_PACK_ENABLED || !state.voicePackPlan?.ok)) {
-      playAudio(state.broadcast.audio_url);
-      return;
-    }
-    state.loading = true;
-    renderActionBar();
+    state.loading = false;
     renderScript();
-    try {
-      const response = await fetch(staticAsset('data/broadcast.json'));
-      if (!response.ok) throw new Error('無法載入展示廣播稿');
-      state.broadcast = await response.json();
-      state.voicePackPlan = null;
-      if (state.broadcast.audio_url && !/^https?:\/\//.test(state.broadcast.audio_url)) {
-        state.broadcast.audio_url = staticAsset(state.broadcast.audio_url);
-      }
-      state.loading = false;
-      renderScript();
-      renderActionBar();
-      setNotice('展示版：廣播稿與語音為預先產生的範例檔。', 'info');
-      const packStarted = await tryStartVoicePackPlayback();
-      if (!packStarted && state.broadcast.audio_url) playAudio(state.broadcast.audio_url);
-    } catch (error) {
-      state.loading = false;
-      renderActionBar();
-      setNotice(error.message, 'error');
-    }
+    renderActionBar();
+    setNotice('離線快照不可用，改用預先產生的展示廣播稿。', 'warn');
+    const packStarted = await tryStartVoicePackPlayback();
+    if (!packStarted && state.broadcast.audio_url) playAudio(state.broadcast.audio_url);
+  } catch (error) {
+    state.loading = false;
+    renderActionBar();
+    setNotice(error.message, 'error');
+  }
+}
+
+async function playSnapshotBroadcast() {
+  const snapshot = await loadSnapshot();
+  if (!snapshot) {
+    await playPrebuiltBroadcast();
     return;
   }
+  const broadcast = composeSnapshotBroadcast();
+  if (!broadcast) {
+    setNotice('請先選擇作物與市場。', 'warn');
+    return;
+  }
+  state.broadcast = broadcast;
+  state.voicePackPlan = null;
+  state.loading = false;
+  renderScript();
+  renderActionBar();
+  if (!VOICE_PACK_ENABLED) {
+    setNotice('離線模式需要預錄語音素材包，請在網址加上 ?voicepack=1。', 'info');
+    return;
+  }
+  const packStarted = await tryStartVoicePackPlayback();
+  if (!packStarted) {
+    setNotice('語音素材包覆蓋不足，離線模式無法播放。', 'error');
+  }
+}
+
+async function playBroadcast() {
   if (!state.selectedCrops.size) {
     setNotice('請先至少選一種作物。', 'warn');
     return;
   }
   if (!state.selectedMarkets.size) {
     setNotice('請先至少選一個市場。', 'warn');
+    return;
+  }
+  if (SNAPSHOT_MODE) {
+    await playSnapshotBroadcast();
     return;
   }
   if (state.broadcast?.audio_url && (!VOICE_PACK_ENABLED || !state.voicePackPlan?.ok)) {
@@ -1600,7 +1799,25 @@ async function playBroadcast() {
     state.loading = false;
     stopWaitingMusic();
     renderActionBar();
-    setNotice(error.message, 'error');
+    // Live API is down: fall back to the last snapshot instead of a blank page.
+    const snapshot = state.snapshot || await loadSnapshot();
+    const composed = snapshot ? composeSnapshotBroadcast() : null;
+    if (!composed) {
+      setNotice(error.message, 'error');
+      return;
+    }
+    await switchToSnapshot('即時 API 無法使用，已改用離線快照。');
+    state.broadcast = composed;
+    state.voicePackPlan = null;
+    renderScript();
+    renderActionBar();
+    setNotice('即時 API 無法使用，已改用離線快照。', 'warn');
+    if (!VOICE_PACK_ENABLED) {
+      setNotice('已切換離線快照，但語音素材包未啟用（請加 ?voicepack=1）。', 'warn');
+      return;
+    }
+    const packStarted = await tryStartVoicePackPlayback();
+    if (!packStarted) setNotice('離線快照已就緒，但語音素材包無法播放。', 'error');
   }
 }
 
@@ -1799,7 +2016,7 @@ function renderPreviewProgress() {
 
 async function pollPreviewStatus() {
   try {
-    const response = await fetch(DEMO_SITE ? staticAsset('data/preview_items.json') : apiUrl('/api/tts/preview'));
+    const response = await fetch(SNAPSHOT_MODE ? staticAsset('data/preview_items.json') : apiUrl('/api/tts/preview'));
     if (!response.ok) throw new Error('無法取得語音狀態');
     const data = await response.json();
     state.previewSounds = data.items || {};
@@ -1815,7 +2032,7 @@ async function pollPreviewStatus() {
   } catch (_) {
     // 保持上次狀態，不打斷瀏覽。
   }
-  if (DEMO_SITE) {
+  if (SNAPSHOT_MODE) {
     state.previewPollTimer = null;
     return;
   }
@@ -1836,7 +2053,7 @@ async function prewarmPreviewSounds() {
   ].filter(Boolean);
   if (!texts.length) return;
   state.previewExpected = texts.length;
-  if (DEMO_SITE) {
+  if (SNAPSHOT_MODE) {
     await pollPreviewStatus();
     return;
   }
@@ -1865,8 +2082,24 @@ async function prewarmPreviewSounds() {
 }
 
 async function refreshData() {
-  if (DEMO_SITE) {
-    setNotice('展示版不支援重新抓取資料。', 'info');
+  if (SNAPSHOT_MODE) {
+    state.loading = true;
+    renderActionBar();
+    try {
+      await loadSnapshot({ force: true });
+      await loadBootstrap();
+      setNotice(
+        state.snapshot
+          ? '已重新載入離線快照。'
+          : '找不到離線快照，將繼續使用預錄展示稿。',
+        state.snapshot ? 'info' : 'warn',
+      );
+    } catch (error) {
+      setNotice(error.message, 'error');
+    } finally {
+      state.loading = false;
+      renderActionBar();
+    }
     return;
   }
   state.loading = true;
@@ -1895,11 +2128,27 @@ async function boot() {
     await loadRuntimeConfig();
     await loadVoicePackManifest();
     await loadBootstrap();
+    if (!SNAPSHOT_MODE) {
+      // Keep a copy of the offline snapshot ready so a later API failure can
+      // still compose a broadcast without a round trip.
+      void loadSnapshot();
+    }
     loadClimateBaselines();
     prewarmPreviewSounds();
-    if (DEMO_SITE) setNotice('這是靜態展示版：資料為快照，廣播稿與語音為範例檔。', 'info');
+    if (SNAPSHOT_MODE) {
+      if (state.fallbackReason) {
+        setNotice(state.fallbackReason, 'warn');
+      } else {
+        setNotice(
+          state.snapshot
+            ? '離線模式：使用最近一次快照，廣播會依你的選擇用預錄語音拼接。'
+            : '離線模式：找不到快照，將使用預先產生的展示廣播稿。',
+          'info',
+        );
+      }
+    }
   } catch (error) {
-    const hint = DEMO_SITE
+    const hint = SNAPSHOT_MODE
       ? ''
       : USE_REMOTE
         ? '。請稍後再試，或確認本機公開伺服器仍在執行。'
