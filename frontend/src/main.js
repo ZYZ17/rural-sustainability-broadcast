@@ -1248,7 +1248,7 @@ function renderTtsStatus() {
     container.innerHTML = '';
     return;
   }
-  const attribution = '<p class="attribution">語音引擎：VoxHakka 大埔腔（宋涵葳，東勢）・CC BY-NC 4.0・僅供非商業使用<br>等待音樂：〈月光光、吊四方〉・臺中市政府客家事務委員會製作・政府網站資料開放宣告（須註明出處）</p>';
+  const attribution = '<p class="attribution">語音引擎：VoxHakka 大埔腔（宋涵葳，東勢）・CC BY-NC 4.0・僅供非商業使用<br>等待音樂：〈月光光、吊四方〉・臺中市政府客家事務委員會製作・政府網站資料開放宣告</p>';
   const job = state.ttsJob;
   let body = '';
   if (job && (job.status === 'queued' || job.status === 'running')) {
