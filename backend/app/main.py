@@ -72,43 +72,60 @@ def _load_json(name: str) -> Any:
     return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
 
-def get_prices_snapshot(force: bool = False) -> dict[str, Any]:
+def _get_snapshot(kind: str, ttl_seconds: int, loader, builder, saver, force: bool = False) -> dict[str, Any]:
     now = time.time()
-    timestamp, snapshot = _cache["prices"]
-    if snapshot is not None and not force and now - timestamp < PRICE_TTL_SECONDS:
+    timestamp, snapshot = _cache[kind]
+    if snapshot is not None and not force and now - timestamp < ttl_seconds:
         return snapshot
-    snapshot = prices_moa.load_latest_snapshot()
-    if snapshot is None or force or now - timestamp >= PRICE_TTL_SECONDS:
-        snapshot = prices_moa.build_snapshot()
-        prices_moa.save_snapshot(snapshot)
-    _cache["prices"] = (now, snapshot)
-    return snapshot
+
+    latest = snapshot or loader()
+    needs_refresh = latest is None or force or now - timestamp >= ttl_seconds
+    if needs_refresh:
+        try:
+            fresh = builder()
+            saver(fresh)
+            latest = fresh
+        except Exception:
+            if latest is None:
+                latest = loader()
+            if latest is None:
+                raise
+
+    _cache[kind] = (now, latest)
+    return latest
+
+
+def get_prices_snapshot(force: bool = False) -> dict[str, Any]:
+    return _get_snapshot(
+        "prices",
+        PRICE_TTL_SECONDS,
+        prices_moa.load_latest_snapshot,
+        prices_moa.build_snapshot,
+        prices_moa.save_snapshot,
+        force=force,
+    )
 
 
 def get_weather_snapshot(force: bool = False) -> dict[str, Any]:
-    now = time.time()
-    timestamp, snapshot = _cache["weather"]
-    if snapshot is not None and not force and now - timestamp < WEATHER_TTL_SECONDS:
-        return snapshot
-    snapshot = weather_cwa.load_latest_snapshot()
-    if snapshot is None or force or now - timestamp >= WEATHER_TTL_SECONDS:
-        snapshot = weather_cwa.build_weather_snapshot()
-        weather_cwa.save_snapshot(snapshot)
-    _cache["weather"] = (now, snapshot)
-    return snapshot
+    return _get_snapshot(
+        "weather",
+        WEATHER_TTL_SECONDS,
+        weather_cwa.load_latest_snapshot,
+        weather_cwa.build_weather_snapshot,
+        weather_cwa.save_snapshot,
+        force=force,
+    )
 
 
 def get_climate_snapshot(force: bool = False) -> dict[str, Any]:
-    now = time.time()
-    timestamp, snapshot = _cache["climate"]
-    if snapshot is not None and not force and now - timestamp < CLIMATE_TTL_SECONDS:
-        return snapshot
-    snapshot = climate_cwa.load_latest_snapshot()
-    if snapshot is None or force or now - timestamp >= CLIMATE_TTL_SECONDS:
-        snapshot = climate_cwa.build_climate_snapshot()
-        climate_cwa.save_snapshot(snapshot)
-    _cache["climate"] = (now, snapshot)
-    return snapshot
+    return _get_snapshot(
+        "climate",
+        CLIMATE_TTL_SECONDS,
+        climate_cwa.load_latest_snapshot,
+        climate_cwa.build_climate_snapshot,
+        climate_cwa.save_snapshot,
+        force=force,
+    )
 
 
 @app.get("/api/health")
