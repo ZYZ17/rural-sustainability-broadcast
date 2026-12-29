@@ -375,7 +375,7 @@ function renderShell() {
             <div class="panel-head">
               <h3>客語腔調</h3>
             </div>
-            <p class="hint">由 VoxHakka 模型列出，儲存後會記住，之後播放廣播都使用這個腔調與語者。</p>
+            <p class="hint">由 VoxHakka 模型列出；選定腔調後，語者會限縮為官方示範與同地區的男／女語者。儲存後會記住，之後播放廣播都沿用。</p>
             <div id="voice-settings" class="voice-controls"></div>
           </section>
         </div>
@@ -442,9 +442,16 @@ function bindEvents() {
   document.querySelector('#select-price-fields').addEventListener('click', selectPriceFields);
   document.querySelector('#voice-settings').addEventListener('change', (event) => {
     const draft = currentSelection();
-    if (event.target.id === 'dialect-select') draft.dialect = event.target.value;
-    else if (event.target.id === 'speaker-select') draft.speaker = event.target.value;
-    else return;
+    if (event.target.id === 'dialect-select') {
+      draft.dialect = event.target.value;
+      const allowed = allowedSpeakersFor(draft.dialect);
+      if (allowed.length && !allowed.some((item) => item.id === draft.speaker)) {
+        draft.speaker = defaultSpeakerFor(draft.dialect);
+      }
+      renderVoiceControls();
+    } else if (event.target.id === 'speaker-select') {
+      draft.speaker = event.target.value;
+    } else return;
     clearSettingsError();
   });
   document.querySelector('#preview-speech-toggle').addEventListener('change', (event) => {
@@ -1279,10 +1286,35 @@ function resetTts() {
 function currentVoiceInfo() {
   const dialect = (state.voices.dialects || []).find((item) => item.id === state.dialect);
   const label = dialect?.label || state.dialect;
+  const model = state.voices.model || 'yourtts-htia-240704';
   const attribution = state.ttsJob?.attribution
-    || dialect?.attribution
-    || `VoxHakka／FormoSpeech ${state.voices.model || 'yourtts-htia-240704'}（${state.speaker}，${label}）`;
+    || `VoxHakka／FormoSpeech ${model}（${state.speaker}，${label}）`;
   return { label, attribution };
+}
+
+function allowedSpeakersFor(dialectId) {
+  const dialect = (state.voices.dialects || []).find((item) => item.id === dialectId);
+  if (Array.isArray(dialect?.speakers) && dialect.speakers.length) return dialect.speakers;
+  return (state.voices.speakers || []).map((item) => ({
+    ...item,
+    gender: item.gender || '',
+    region: item.region || '',
+    recommended: false,
+  }));
+}
+
+function defaultSpeakerFor(dialectId) {
+  const dialect = (state.voices.dialects || []).find((item) => item.id === dialectId);
+  return dialect?.default_speaker
+    || allowedSpeakersFor(dialectId)[0]?.id
+    || state.voices.default_speaker
+    || '宋涵葳';
+}
+
+function speakerOptionLabel(item) {
+  const extra = [item.gender, item.region].filter(Boolean).join('・');
+  const name = extra ? `${item.label}・${extra}` : (item.detail || item.label);
+  return `${name}${item.recommended ? '（推薦）' : ''}`;
 }
 
 function renderVoiceControls() {
@@ -1290,13 +1322,19 @@ function renderVoiceControls() {
   if (!container) return;
   const draft = currentSelection();
   const dialects = state.voices.dialects || [];
-  const speakers = state.voices.speakers || [];
+  const allowed = allowedSpeakersFor(draft.dialect);
+  if (allowed.length && !allowed.some((item) => item.id === draft.speaker)) {
+    draft.speaker = defaultSpeakerFor(draft.dialect);
+  }
   const dialectOptions = dialects.length
     ? dialects.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === draft.dialect ? ' selected' : ''}>${escapeHtml(item.label)}</option>`).join('')
     : `<option value="${escapeHtml(draft.dialect)}">大埔</option>`;
-  const speakerOptions = speakers.length
-    ? speakers.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === draft.speaker ? ' selected' : ''}>${escapeHtml(item.detail ? `${item.label}・${item.detail}` : item.label)}</option>`).join('')
+  const speakerOptions = allowed.length
+    ? allowed.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === draft.speaker ? ' selected' : ''}>${escapeHtml(speakerOptionLabel(item))}</option>`).join('')
     : `<option value="${escapeHtml(draft.speaker)}">${escapeHtml(draft.speaker)}</option>`;
+  const singleHint = allowed.length === 1
+    ? `<p class="hint">此腔調在模型中目前只有 1 位語者${allowed[0].gender ? `（${escapeHtml(allowed[0].gender)}聲）` : ''}。</p>`
+    : '';
   container.innerHTML = `
     <label class="voice-field">客語腔調
       <select id="dialect-select" aria-label="客語腔調">${dialectOptions}</select>
@@ -1304,16 +1342,18 @@ function renderVoiceControls() {
     <label class="voice-field">語者
       <select id="speaker-select" aria-label="客語語者">${speakerOptions}</select>
     </label>
+    ${singleHint}
   `;
 }
 
 function applyVoicePreferences(dialect, speaker) {
   const dialects = state.voices.dialects || [];
-  const speakers = state.voices.speakers || [];
   const knownDialect = dialects.some((item) => item.id === dialect);
-  const knownSpeaker = !speakers.length || speakers.some((item) => item.id === speaker);
   state.dialect = knownDialect ? dialect : (state.voices.default_dialect || dialects[0]?.id || 'dapu');
-  state.speaker = knownSpeaker ? speaker : (state.voices.default_speaker || speakers[0]?.id || '宋涵葳');
+  const allowed = allowedSpeakersFor(state.dialect);
+  state.speaker = allowed.some((item) => item.id === speaker)
+    ? speaker
+    : defaultSpeakerFor(state.dialect);
 }
 
 async function loadVoices() {

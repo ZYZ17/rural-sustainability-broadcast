@@ -1,7 +1,7 @@
 {
   "space": "united-link/taiwanese-hakka-tts",
   "model": "yourtts-htia-240704",
-  "synced_at": "2026-12-30T02:17:46+08:00",
+  "synced_at": "2026-12-30T03:10:48+08:00",
   "default_dialect": "dapu",
   "default_speaker": "宋涵葳",
   "license": "CC BY-NC 4.0",
@@ -9,16 +9,158 @@
     {
       "id": "sixian",
       "label": "四縣",
-      "speaker": "宋涵葳",
-      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，四縣）",
+      "speaker": "戴君儒",
+      "default_speaker": "戴君儒",
+      "speakers": [
+        {
+          "id": "戴君儒",
+          "label": "戴君儒",
+          "detail": "Dai / 女 / 新竹",
+          "gender": "女",
+          "region": "新竹",
+          "recommended": true
+        },
+        {
+          "id": "江芮敏",
+          "label": "江芮敏",
+          "detail": "Jiang / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": true
+        },
+        {
+          "id": "朱品諭",
+          "label": "朱品諭",
+          "detail": "Zhu / 男 / 苗栗",
+          "gender": "男",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "王于郡",
+          "label": "王于郡",
+          "detail": "Wang / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "胡祺梓",
+          "label": "胡祺梓",
+          "detail": "Hu / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "陳筠蓁",
+          "label": "陳筠蓁",
+          "detail": "Chen / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "徐敏莉",
+          "label": "徐敏莉",
+          "detail": "Xu / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "XM",
+          "label": "XM",
+          "detail": "Lee / 男 / 苗栗",
+          "gender": "男",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "XF",
+          "label": "XF",
+          "detail": "Lee / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "周碩興",
+          "label": "周碩興",
+          "detail": "Zhou / 男 / 桃園",
+          "gender": "男",
+          "region": "桃園",
+          "recommended": false
+        }
+      ],
+      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（戴君儒，四縣）",
       "license": "CC BY-NC 4.0",
       "commercial_use": false
     },
     {
       "id": "hailu",
       "label": "海陸",
-      "speaker": "宋涵葳",
-      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，海陸）",
+      "speaker": "戴君儒",
+      "default_speaker": "戴君儒",
+      "speakers": [
+        {
+          "id": "戴君儒",
+          "label": "戴君儒",
+          "detail": "Dai / 女 / 新竹",
+          "gender": "女",
+          "region": "新竹",
+          "recommended": true
+        },
+        {
+          "id": "羅盛滿",
+          "label": "羅盛滿",
+          "detail": "Luo / 男 / 新竹",
+          "gender": "男",
+          "region": "新竹",
+          "recommended": false
+        },
+        {
+          "id": "蘇佑昇",
+          "label": "蘇佑昇",
+          "detail": "Su / 男 / 新竹",
+          "gender": "男",
+          "region": "新竹",
+          "recommended": false
+        },
+        {
+          "id": "黃于娟",
+          "label": "黃于娟",
+          "detail": "Huang / 女 / 新竹",
+          "gender": "女",
+          "region": "新竹",
+          "recommended": false
+        },
+        {
+          "id": "黃盛源",
+          "label": "黃盛源",
+          "detail": "Huang / 男 / 新竹",
+          "gender": "男",
+          "region": "新竹",
+          "recommended": false
+        },
+        {
+          "id": "HM",
+          "label": "HM",
+          "detail": "Lin / 男 / 新竹",
+          "gender": "男",
+          "region": "新竹",
+          "recommended": false
+        },
+        {
+          "id": "HF",
+          "label": "HF",
+          "detail": "Lin / 女 / 新竹",
+          "gender": "女",
+          "region": "新竹",
+          "recommended": false
+        }
+      ],
+      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（戴君儒，海陸）",
       "license": "CC BY-NC 4.0",
       "commercial_use": false
     },
@@ -26,6 +168,17 @@
       "id": "dapu",
       "label": "大埔",
       "speaker": "宋涵葳",
+      "default_speaker": "宋涵葳",
+      "speakers": [
+        {
+          "id": "宋涵葳",
+          "label": "宋涵葳",
+          "detail": "Song / 女 / 東勢",
+          "gender": "女",
+          "region": "東勢",
+          "recommended": true
+        }
+      ],
       "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，大埔）",
       "license": "CC BY-NC 4.0",
       "commercial_use": false
@@ -33,24 +186,169 @@
     {
       "id": "raoping",
       "label": "饒平",
-      "speaker": "宋涵葳",
-      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，饒平）",
+      "speaker": "江芮敏",
+      "default_speaker": "江芮敏",
+      "speakers": [
+        {
+          "id": "江芮敏",
+          "label": "江芮敏",
+          "detail": "Jiang / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": true
+        },
+        {
+          "id": "朱品諭",
+          "label": "朱品諭",
+          "detail": "Zhu / 男 / 苗栗",
+          "gender": "男",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "王于郡",
+          "label": "王于郡",
+          "detail": "Wang / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "胡祺梓",
+          "label": "胡祺梓",
+          "detail": "Hu / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "陳筠蓁",
+          "label": "陳筠蓁",
+          "detail": "Chen / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "徐敏莉",
+          "label": "徐敏莉",
+          "detail": "Xu / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "XM",
+          "label": "XM",
+          "detail": "Lee / 男 / 苗栗",
+          "gender": "男",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "XF",
+          "label": "XF",
+          "detail": "Lee / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        }
+      ],
+      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（江芮敏，饒平）",
       "license": "CC BY-NC 4.0",
       "commercial_use": false
     },
     {
       "id": "zhaoan",
       "label": "詔安",
-      "speaker": "宋涵葳",
-      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，詔安）",
+      "speaker": "洪藝晅",
+      "default_speaker": "洪藝晅",
+      "speakers": [
+        {
+          "id": "洪藝晅",
+          "label": "洪藝晅",
+          "detail": "Hong / 女 / 雲林",
+          "gender": "女",
+          "region": "雲林",
+          "recommended": true
+        }
+      ],
+      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（洪藝晅，詔安）",
       "license": "CC BY-NC 4.0",
       "commercial_use": false
     },
     {
       "id": "nansixian",
       "label": "南四縣",
-      "speaker": "宋涵葳",
-      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，南四縣）",
+      "speaker": "江芮敏",
+      "default_speaker": "江芮敏",
+      "speakers": [
+        {
+          "id": "江芮敏",
+          "label": "江芮敏",
+          "detail": "Jiang / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": true
+        },
+        {
+          "id": "朱品諭",
+          "label": "朱品諭",
+          "detail": "Zhu / 男 / 苗栗",
+          "gender": "男",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "王于郡",
+          "label": "王于郡",
+          "detail": "Wang / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "胡祺梓",
+          "label": "胡祺梓",
+          "detail": "Hu / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "陳筠蓁",
+          "label": "陳筠蓁",
+          "detail": "Chen / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "徐敏莉",
+          "label": "徐敏莉",
+          "detail": "Xu / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "XM",
+          "label": "XM",
+          "detail": "Lee / 男 / 苗栗",
+          "gender": "男",
+          "region": "苗栗",
+          "recommended": false
+        },
+        {
+          "id": "XF",
+          "label": "XF",
+          "detail": "Lee / 女 / 苗栗",
+          "gender": "女",
+          "region": "苗栗",
+          "recommended": false
+        }
+      ],
+      "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（江芮敏，南四縣）",
       "license": "CC BY-NC 4.0",
       "commercial_use": false
     }
@@ -59,92 +357,146 @@
     {
       "id": "朱品諭",
       "label": "朱品諭",
-      "detail": "Zhu / 男 / 苗栗"
+      "detail": "Zhu / 男 / 苗栗",
+      "gender": "男",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "江芮敏",
       "label": "江芮敏",
-      "detail": "Jiang / 女 / 苗栗"
+      "detail": "Jiang / 女 / 苗栗",
+      "gender": "女",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "王于郡",
       "label": "王于郡",
-      "detail": "Wang / 女 / 苗栗"
+      "detail": "Wang / 女 / 苗栗",
+      "gender": "女",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "胡祺梓",
       "label": "胡祺梓",
-      "detail": "Hu / 女 / 苗栗"
+      "detail": "Hu / 女 / 苗栗",
+      "gender": "女",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "陳筠蓁",
       "label": "陳筠蓁",
-      "detail": "Chen / 女 / 苗栗"
+      "detail": "Chen / 女 / 苗栗",
+      "gender": "女",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "徐敏莉",
       "label": "徐敏莉",
-      "detail": "Xu / 女 / 苗栗"
+      "detail": "Xu / 女 / 苗栗",
+      "gender": "女",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "XM",
       "label": "XM",
-      "detail": "Lee / 男 / 苗栗"
+      "detail": "Lee / 男 / 苗栗",
+      "gender": "男",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "XF",
       "label": "XF",
-      "detail": "Lee / 女 / 苗栗"
+      "detail": "Lee / 女 / 苗栗",
+      "gender": "女",
+      "region": "苗栗",
+      "recommended": false
     },
     {
       "id": "戴君儒",
       "label": "戴君儒",
-      "detail": "Dai / 女 / 新竹"
+      "detail": "Dai / 女 / 新竹",
+      "gender": "女",
+      "region": "新竹",
+      "recommended": false
     },
     {
       "id": "羅盛滿",
       "label": "羅盛滿",
-      "detail": "Luo / 男 / 新竹"
+      "detail": "Luo / 男 / 新竹",
+      "gender": "男",
+      "region": "新竹",
+      "recommended": false
     },
     {
       "id": "蘇佑昇",
       "label": "蘇佑昇",
-      "detail": "Su / 男 / 新竹"
+      "detail": "Su / 男 / 新竹",
+      "gender": "男",
+      "region": "新竹",
+      "recommended": false
     },
     {
       "id": "黃于娟",
       "label": "黃于娟",
-      "detail": "Huang / 女 / 新竹"
+      "detail": "Huang / 女 / 新竹",
+      "gender": "女",
+      "region": "新竹",
+      "recommended": false
     },
     {
       "id": "黃盛源",
       "label": "黃盛源",
-      "detail": "Huang / 男 / 新竹"
+      "detail": "Huang / 男 / 新竹",
+      "gender": "男",
+      "region": "新竹",
+      "recommended": false
     },
     {
       "id": "HM",
       "label": "HM",
-      "detail": "Lin / 男 / 新竹"
+      "detail": "Lin / 男 / 新竹",
+      "gender": "男",
+      "region": "新竹",
+      "recommended": false
     },
     {
       "id": "HF",
       "label": "HF",
-      "detail": "Lin / 女 / 新竹"
+      "detail": "Lin / 女 / 新竹",
+      "gender": "女",
+      "region": "新竹",
+      "recommended": false
     },
     {
       "id": "宋涵葳",
       "label": "宋涵葳",
-      "detail": "Song / 女 / 東勢"
+      "detail": "Song / 女 / 東勢",
+      "gender": "女",
+      "region": "東勢",
+      "recommended": false
     },
     {
       "id": "周碩興",
       "label": "周碩興",
-      "detail": "Zhou / 男 / 桃園"
+      "detail": "Zhou / 男 / 桃園",
+      "gender": "男",
+      "region": "桃園",
+      "recommended": false
     },
     {
       "id": "洪藝晅",
       "label": "洪藝晅",
-      "detail": "Hong / 女 / 雲林"
+      "detail": "Hong / 女 / 雲林",
+      "gender": "女",
+      "region": "雲林",
+      "recommended": false
     }
   ]
 }

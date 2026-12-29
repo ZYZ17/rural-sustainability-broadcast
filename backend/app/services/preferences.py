@@ -88,21 +88,15 @@ def _normalize_selection(crop_ids: Any, market_codes: Any) -> tuple[list[str], l
 def _normalize_voice(dialect: Any, speaker: Any) -> tuple[str, str]:
     voices = tts_voices.load_voices()
     dialects = voices.get("dialects", [])
-    speakers = {str(item.get("id")) for item in voices.get("speakers", [])}
-    wanted = str(dialect).strip() if dialect else str(voices.get("default_dialect", ""))
+    if not dialects:
+        raise ValueError("尚無可用的客語腔調清單")
+    wanted = str(dialect).strip() if dialect else ""
     default_dialect = str(voices.get("default_dialect", ""))
     chosen = next((item for item in dialects if item.get("id") == wanted), None)
     if chosen is None:
-        chosen = next((item for item in dialects if item.get("id") == default_dialect), None) or (dialects[0] if dialects else None)
-    if chosen is None:
-        raise ValueError("尚無可用的客語腔調清單")
-    resolved_dialect = str(chosen["id"])
-    wanted_speaker = str(speaker).strip() if speaker else str(chosen.get("speaker") or voices.get("default_speaker", ""))
-    if speakers and wanted_speaker not in speakers:
-        wanted_speaker = str(chosen.get("speaker") or voices.get("default_speaker", ""))
-        if speakers and wanted_speaker not in speakers:
-            wanted_speaker = next(iter(speakers))
-    return resolved_dialect, wanted_speaker
+        chosen = next((item for item in dialects if item.get("id") == default_dialect), dialects[0])
+    resolved = tts_voices.resolve_voice(chosen["id"], speaker)
+    return resolved["dialect"], resolved["speaker"]
 
 
 def _find_profile(store: dict[str, Any], client_id: str | None, ip_hash: str) -> dict[str, Any] | None:
