@@ -1099,6 +1099,7 @@ async function loadPreferences() {
   state.selectedMarkets = new Set((state.prefs.market_codes || []).filter((code) => state.markets.some((market) => market.code === code)));
   state.broadcastOptions = normalizeBroadcastOptions(state.prefs.broadcast_options);
   applyVoicePreferences(state.prefs.dialect || state.dialect, state.prefs.speaker || state.speaker);
+  state.settingsDraft = null;
   state.firstVisit = !isSetupComplete();
   if (!state.firstVisit) {
     writeLocalPreferences([...state.selectedCrops], [...state.selectedMarkets], [...state.broadcastOptions], state.dialect, state.speaker);
