@@ -67,6 +67,8 @@ class PreferencesRequest(BaseModel):
     crop_ids: list[str] = Field(default_factory=list)
     market_codes: list[str] = Field(default_factory=list)
     broadcast_options: list[str] | None = None
+    dialect: str | None = None
+    speaker: str | None = None
 
 
 def _load_json(name: str) -> Any:
@@ -126,6 +128,8 @@ def save_preferences(request: Request, payload: PreferencesRequest) -> dict[str,
             payload.crop_ids,
             payload.market_codes,
             payload.broadcast_options,
+            payload.dialect,
+            payload.speaker,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

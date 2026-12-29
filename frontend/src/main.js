@@ -6,8 +6,6 @@ const CLIMATE_BASELINE_OPTIONS = [
 ];
 const CLIMATE_BASELINE_KEY = 'climate_baseline';
 const PREVIEW_SPEECH_KEY = 'broadcast_preview_speech';
-const VOICE_DIALECT_KEY = 'broadcast_dialect';
-const VOICE_SPEAKER_KEY = 'broadcast_speaker';
 const STATIC_SITE = window.location.hostname.endsWith('github.io') || new URLSearchParams(window.location.search).has('static');
 let API_BASE = (document.querySelector('meta[name="api-base"]')?.content || '').replace(/\/$/, '');
 let USE_REMOTE = Boolean(API_BASE);
@@ -61,22 +59,6 @@ function readClimateBaseline() {
   }
 }
 
-function readVoicePref(key, fallback) {
-  try {
-    return localStorage.getItem(key) || fallback;
-  } catch (_) {
-    return fallback;
-  }
-}
-
-function writeVoicePref(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch (_) {
-    // 忽略私密模式或儲存空間不足。
-  }
-}
-
 function readPreviewSpeech() {
   try {
     return localStorage.getItem(PREVIEW_SPEECH_KEY) === '1';
@@ -110,8 +92,8 @@ const state = {
   climateBaseline: readClimateBaseline(),
   climateBaselineData: null,
   voices: { dialects: [], speakers: [], default_dialect: 'dapu', default_speaker: '宋涵葳' },
-  dialect: readVoicePref(VOICE_DIALECT_KEY, 'dapu'),
-  speaker: readVoicePref(VOICE_SPEAKER_KEY, '宋涵葳'),
+  dialect: 'dapu',
+  speaker: '宋涵葳',
   priceDate: null,
   marketSearch: '',
   broadcast: null,
@@ -182,12 +164,14 @@ function readLocalPreferences() {
   }
 }
 
-function writeLocalPreferences(cropIds, marketCodes, options) {
+function writeLocalPreferences(cropIds, marketCodes, options, dialect = state.dialect, speaker = state.speaker) {
   try {
     localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify({
       crop_ids: cropIds,
       market_codes: marketCodes,
       broadcast_options: options,
+      dialect,
+      speaker,
     }));
     localStorage.setItem(LOCAL_SETUP_KEY, '1');
   } catch (_) {}
@@ -212,6 +196,8 @@ function currentSelection() {
       crops: new Set(state.selectedCrops),
       markets: new Set(state.selectedMarkets),
       options: new Set(state.broadcastOptions),
+      dialect: state.dialect,
+      speaker: state.speaker,
     };
   }
   return state.settingsDraft;
@@ -289,7 +275,6 @@ function renderShell() {
             <h2>廣播稿</h2>
             <button type="button" class="text-button" id="refresh-button">重新抓資料</button>
           </div>
-          <div id="voice-controls" class="voice-controls"></div>
           <div id="script" class="script"></div>
           <div id="raw-details" class="raw-details"></div>
           <div id="tts-status" class="tts-status"></div>
@@ -386,6 +371,13 @@ function renderShell() {
             </div>
             <div id="broadcast-options" class="option-grid"></div>
           </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>客語腔調</h3>
+            </div>
+            <p class="hint">由 VoxHakka 模型列出，儲存後會記住，之後播放廣播都使用這個腔調與語者。</p>
+            <div id="voice-settings" class="voice-controls"></div>
+          </section>
         </div>
         <footer class="settings-foot">
           <p class="settings-error" id="settings-error" hidden></p>
@@ -448,6 +440,13 @@ function bindEvents() {
     if (box) toggleBroadcastOption(box.dataset.optionKey, box.checked);
   });
   document.querySelector('#select-price-fields').addEventListener('click', selectPriceFields);
+  document.querySelector('#voice-settings').addEventListener('change', (event) => {
+    const draft = currentSelection();
+    if (event.target.id === 'dialect-select') draft.dialect = event.target.value;
+    else if (event.target.id === 'speaker-select') draft.speaker = event.target.value;
+    else return;
+    clearSettingsError();
+  });
   document.querySelector('#preview-speech-toggle').addEventListener('change', (event) => {
     state.previewSpeech = event.target.checked;
     writePreviewSpeech(state.previewSpeech);
@@ -480,19 +479,21 @@ function renderSettingsError() {
 
 function openSettings(mode) {
   state.settingsMode = mode;
+  state.settingsError = '';
   state.settingsDraft = {
     crops: new Set(state.selectedCrops),
     markets: new Set(state.selectedMarkets),
     options: new Set(state.broadcastOptions),
+    dialect: state.dialect,
+    speaker: state.speaker,
   };
-  state.settingsError = '';
   state.focusBeforeModal = document.activeElement;
   const overlay = document.querySelector('#settings-overlay');
   const title = document.querySelector('#settings-title');
   const intro = document.querySelector('#settings-intro');
   const cancel = document.querySelector('#settings-cancel');
   const save = document.querySelector('#settings-save');
-  title.textContent = mode === 'first' ? '歡迎使用，先完成廣播設定' : '設定作物、市場與播報內容';
+  title.textContent = mode === 'first' ? '歡迎使用，先完成廣播設定' : '設定作物、市場與客語腔調';
   intro.textContent = mode === 'first'
     ? '第一次使用請至少選擇一種作物與一個市場，按「開始使用」後即可進入首頁。'
     : '在這裡調整廣播內容；按「儲存設定」後才會生效，取消則保留原有設定。';
@@ -503,6 +504,7 @@ function openSettings(mode) {
   renderCrops();
   renderMarkets();
   renderBroadcastOptions();
+  renderVoiceControls();
   renderSettingsError();
   title.focus();
 }
@@ -529,12 +531,14 @@ async function saveSettings() {
     return;
   }
   if (DEMO_SITE) {
-    state.prefs = { configured: true, crop_ids: [...draft.crops], market_codes: [...draft.markets], broadcast_options: [...draft.options], source: 'local' };
+    state.prefs = { configured: true, crop_ids: [...draft.crops], market_codes: [...draft.markets], broadcast_options: [...draft.options], dialect: draft.dialect, speaker: draft.speaker, source: 'local' };
     state.firstVisit = false;
     state.selectedCrops = new Set(draft.crops);
     state.selectedMarkets = new Set(draft.markets);
     state.broadcastOptions = normalizeBroadcastOptions([...draft.options]);
-    writeLocalPreferences([...state.selectedCrops], [...state.selectedMarkets], [...state.broadcastOptions]);
+    state.dialect = draft.dialect;
+    state.speaker = draft.speaker;
+    writeLocalPreferences([...state.selectedCrops], [...state.selectedMarkets], [...state.broadcastOptions], state.dialect, state.speaker);
     state.broadcast = null;
     resetTts();
     closeSettings(true);
@@ -557,6 +561,8 @@ async function saveSettings() {
         crop_ids: [...draft.crops],
         market_codes: [...draft.markets],
         broadcast_options: [...draft.options],
+        dialect: draft.dialect,
+        speaker: draft.speaker,
       }),
     });
     if (!response.ok) throw new Error('無法儲存設定，請再試一次。');
@@ -566,7 +572,9 @@ async function saveSettings() {
     state.selectedCrops = new Set(prefs.crop_ids || []);
     state.selectedMarkets = new Set(prefs.market_codes || []);
     state.broadcastOptions = normalizeBroadcastOptions(prefs.broadcast_options);
-    writeLocalPreferences([...state.selectedCrops], [...state.selectedMarkets], [...state.broadcastOptions]);
+    state.dialect = prefs.dialect || draft.dialect;
+    state.speaker = prefs.speaker || draft.speaker;
+    writeLocalPreferences([...state.selectedCrops], [...state.selectedMarkets], [...state.broadcastOptions], state.dialect, state.speaker);
     state.broadcast = null;
     resetTts();
     closeSettings(true);
@@ -1083,17 +1091,20 @@ async function loadPreferences() {
     && prefs?.market_codes?.length,
   );
   const chosen = localReady
-    ? { ...prefs, configured: true, crop_ids: local.crop_ids, market_codes: local.market_codes, broadcast_options: local.broadcast_options, source: 'local' }
+    ? { ...prefs, configured: true, crop_ids: local.crop_ids, market_codes: local.market_codes, broadcast_options: local.broadcast_options, dialect: local.dialect, speaker: local.speaker, source: 'local' }
     : (serverReady ? prefs : null);
 
   state.prefs = chosen || { configured: false, crop_ids: [], market_codes: [], source: null };
   state.selectedCrops = new Set((state.prefs.crop_ids || []).filter((id) => state.crops.some((crop) => crop.id === id)));
   state.selectedMarkets = new Set((state.prefs.market_codes || []).filter((code) => state.markets.some((market) => market.code === code)));
   state.broadcastOptions = normalizeBroadcastOptions(state.prefs.broadcast_options);
+  applyVoicePreferences(state.prefs.dialect || state.dialect, state.prefs.speaker || state.speaker);
   state.firstVisit = !isSetupComplete();
   if (!state.firstVisit) {
-    writeLocalPreferences([...state.selectedCrops], [...state.selectedMarkets], [...state.broadcastOptions]);
+    writeLocalPreferences([...state.selectedCrops], [...state.selectedMarkets], [...state.broadcastOptions], state.dialect, state.speaker);
   }
+  renderVoiceControls();
+  renderTtsStatus();
 }
 
 async function loadBootstrap() {
@@ -1274,16 +1285,17 @@ function currentVoiceInfo() {
 }
 
 function renderVoiceControls() {
-  const container = document.querySelector('#voice-controls');
+  const container = document.querySelector('#voice-settings');
   if (!container) return;
+  const draft = currentSelection();
   const dialects = state.voices.dialects || [];
   const speakers = state.voices.speakers || [];
   const dialectOptions = dialects.length
-    ? dialects.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === state.dialect ? ' selected' : ''}>${escapeHtml(item.label)}</option>`).join('')
-    : `<option value="${escapeHtml(state.dialect)}">大埔</option>`;
+    ? dialects.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === draft.dialect ? ' selected' : ''}>${escapeHtml(item.label)}</option>`).join('')
+    : `<option value="${escapeHtml(draft.dialect)}">大埔</option>`;
   const speakerOptions = speakers.length
-    ? speakers.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === state.speaker ? ' selected' : ''}>${escapeHtml(item.detail ? `${item.label}・${item.detail}` : item.label)}</option>`).join('')
-    : `<option value="${escapeHtml(state.speaker)}">${escapeHtml(state.speaker)}</option>`;
+    ? speakers.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === draft.speaker ? ' selected' : ''}>${escapeHtml(item.detail ? `${item.label}・${item.detail}` : item.label)}</option>`).join('')
+    : `<option value="${escapeHtml(draft.speaker)}">${escapeHtml(draft.speaker)}</option>`;
   container.innerHTML = `
     <label class="voice-field">客語腔調
       <select id="dialect-select" aria-label="客語腔調">${dialectOptions}</select>
@@ -1292,18 +1304,15 @@ function renderVoiceControls() {
       <select id="speaker-select" aria-label="客語語者">${speakerOptions}</select>
     </label>
   `;
-  const dialectSelect = container.querySelector('#dialect-select');
-  const speakerSelect = container.querySelector('#speaker-select');
-  dialectSelect?.addEventListener('change', () => {
-    state.dialect = dialectSelect.value;
-    writeVoicePref(VOICE_DIALECT_KEY, state.dialect);
-    onVoiceChanged();
-  });
-  speakerSelect?.addEventListener('change', () => {
-    state.speaker = speakerSelect.value;
-    writeVoicePref(VOICE_SPEAKER_KEY, state.speaker);
-    onVoiceChanged();
-  });
+}
+
+function applyVoicePreferences(dialect, speaker) {
+  const dialects = state.voices.dialects || [];
+  const speakers = state.voices.speakers || [];
+  const knownDialect = dialects.some((item) => item.id === dialect);
+  const knownSpeaker = !speakers.length || speakers.some((item) => item.id === speaker);
+  state.dialect = knownDialect ? dialect : (state.voices.default_dialect || dialects[0]?.id || 'dapu');
+  state.speaker = knownSpeaker ? speaker : (state.voices.default_speaker || speakers[0]?.id || '宋涵葳');
 }
 
 async function loadVoices() {
@@ -1313,37 +1322,13 @@ async function loadVoices() {
     const data = await response.json();
     if (!Array.isArray(data?.dialects) || !data.dialects.length) return;
     state.voices = data;
-    if (!data.dialects.some((item) => item.id === state.dialect)) {
-      state.dialect = data.default_dialect || data.dialects[0].id;
-    }
-    const speakers = data.speakers || [];
-    if (speakers.length && !speakers.some((item) => item.id === state.speaker)) {
-      state.speaker = data.default_speaker || speakers[0].id;
-    }
+    const local = readLocalPreferences();
+    applyVoicePreferences(local?.dialect || state.dialect, local?.speaker || state.speaker);
   } catch (_) {
     // 模型清單暫時不可用時沿用預設值。
   }
   renderVoiceControls();
-}
-
-function onVoiceChanged() {
-  if (DEMO_SITE) {
-    setNotice('展示版語音為預先產生的範例檔；連上 API 後可即時切換腔調合成。', 'info');
-    return;
-  }
-  if (state.broadcast?.tts_text) {
-    stopTtsPolling();
-    stopTtsClock();
-    if (state.audio) {
-      state.audio.pause();
-      state.audio = null;
-    }
-    state.speaking = false;
-    state.broadcast.audio_url = null;
-    startTtsJob(state.broadcast.tts_text);
-  }
   renderTtsStatus();
-  renderActionBar();
 }
 
 function renderTtsStatus() {

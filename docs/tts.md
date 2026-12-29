@@ -17,7 +17,7 @@
 - 授權：`CC BY-NC 4.0`，僅供非商業使用
 - 出處標註依目前腔調與語者動態產生，例如 `VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，大埔）`
 
-完整的模型清單存放於 `data/voices.json`，由 `scripts/update_static_data.py` 在 09:00 向模型同步，前端可透過 `GET /api/voices` 取得並切換。
+完整的模型清單存放於 `data/voices.json`，由 `scripts/update_static_data.py` 在 09:00 向模型同步，前端可透過 `GET /api/voices` 取得。使用者在「設定」視窗與作物、市場一起選擇腔調與語者，儲存後會記在 `GET/POST /api/preferences` 與瀏覽器 `localStorage`，之後播放廣播都沿用該設定。
 
 ## 設定
 

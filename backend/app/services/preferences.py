@@ -12,6 +12,7 @@ from typing import Any
 from fastapi import Request
 
 from ..config import DATA_DIR, PREF_HASH_SALT, PREF_TRUST_PROXY, PREFERENCES_FILE
+from ..providers import tts_voices
 from .broadcast_options import normalize_options
 
 _LOCK = threading.Lock()
@@ -84,6 +85,26 @@ def _normalize_selection(crop_ids: Any, market_codes: Any) -> tuple[list[str], l
     return crops, markets
 
 
+def _normalize_voice(dialect: Any, speaker: Any) -> tuple[str, str]:
+    voices = tts_voices.load_voices()
+    dialects = voices.get("dialects", [])
+    speakers = {str(item.get("id")) for item in voices.get("speakers", [])}
+    wanted = str(dialect).strip() if dialect else str(voices.get("default_dialect", ""))
+    default_dialect = str(voices.get("default_dialect", ""))
+    chosen = next((item for item in dialects if item.get("id") == wanted), None)
+    if chosen is None:
+        chosen = next((item for item in dialects if item.get("id") == default_dialect), None) or (dialects[0] if dialects else None)
+    if chosen is None:
+        raise ValueError("尚無可用的客語腔調清單")
+    resolved_dialect = str(chosen["id"])
+    wanted_speaker = str(speaker).strip() if speaker else str(chosen.get("speaker") or voices.get("default_speaker", ""))
+    if speakers and wanted_speaker not in speakers:
+        wanted_speaker = str(chosen.get("speaker") or voices.get("default_speaker", ""))
+        if speakers and wanted_speaker not in speakers:
+            wanted_speaker = next(iter(speakers))
+    return resolved_dialect, wanted_speaker
+
+
 def _find_profile(store: dict[str, Any], client_id: str | None, ip_hash: str) -> dict[str, Any] | None:
     if client_id:
         for profile in store["profiles"]:
@@ -109,19 +130,25 @@ def get_preferences(client_id: str | None, ip_hash: str) -> dict[str, Any]:
         store = _load_store()
         profile = _find_profile(store, client_id, ip_hash)
         if profile is None:
+            dialect, speaker = _normalize_voice(None, None)
             return {
                 "configured": False,
                 "crop_ids": [],
                 "market_codes": [],
                 "broadcast_options": normalize_options(None),
+                "dialect": dialect,
+                "speaker": speaker,
                 "source": None,
             }
         crops, markets = _normalize_selection(profile.get("crop_ids"), profile.get("market_codes"))
+        dialect, speaker = _normalize_voice(profile.get("dialect"), profile.get("speaker"))
         return {
             "configured": True,
             "crop_ids": crops,
             "market_codes": markets,
             "broadcast_options": normalize_options(profile.get("broadcast_options")),
+            "dialect": dialect,
+            "speaker": speaker,
             "source": _source(profile, client_id, ip_hash),
         }
 
@@ -132,11 +159,14 @@ def save_preferences(
     crop_ids: Any,
     market_codes: Any,
     broadcast_options: Any = None,
+    dialect: Any = None,
+    speaker: Any = None,
 ) -> dict[str, Any]:
     crops, markets = _normalize_selection(crop_ids, market_codes)
     options = normalize_options(broadcast_options)
     if not crops or not markets:
         raise ValueError("作物與市場都至少要選擇一項")
+    resolved_dialect, resolved_speaker = _normalize_voice(dialect, speaker)
 
     with _LOCK:
         store = _load_store()
@@ -175,6 +205,8 @@ def save_preferences(
         profile["crop_ids"] = crops
         profile["market_codes"] = markets
         profile["broadcast_options"] = options
+        profile["dialect"] = resolved_dialect
+        profile["speaker"] = resolved_speaker
         profile["updated_at"] = datetime.now(timezone.utc).isoformat()
         _write_store(store)
 
@@ -183,5 +215,7 @@ def save_preferences(
         "crop_ids": crops,
         "market_codes": markets,
         "broadcast_options": options,
+        "dialect": resolved_dialect,
+        "speaker": resolved_speaker,
         "source": "client" if client_id else ("ip" if ip_hash else "none"),
     }
