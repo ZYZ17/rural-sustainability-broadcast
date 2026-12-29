@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import time
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -11,16 +10,13 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .config import (
-    CLIMATE_TTL_SECONDS,
     CWA_API_KEY,
     DATA_DIR,
     FRONTEND_DIR,
     PRESET_MARKET_CODES,
-    PRICE_TTL_SECONDS,
     TTS_DIR,
-    WEATHER_TTL_SECONDS,
 )
-from .providers import climate_cwa, prices_moa, weather_cwa
+from .providers import climate_cwa, prices_moa, tts_voices, tts_voxhakka, weather_cwa
 from .services import broadcast, preferences, tts_jobs, tts_preview
 
 app = FastAPI(title="鄉村永續廣播 API", version="0.1.0")
@@ -32,6 +28,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 TTS_DIR.mkdir(parents=True, exist_ok=True)
+tts_voxhakka.ensure_seeded_cache()
 app.mount("/audio", StaticFiles(directory=str(TTS_DIR)), name="audio")
 app.mount(
     "/music",
@@ -39,10 +36,10 @@ app.mount(
     name="waiting-music",
 )
 
-_cache: dict[str, tuple[float, dict[str, Any] | None]] = {
-    "prices": (0.0, None),
-    "weather": (0.0, None),
-    "climate": (0.0, None),
+_cache: dict[str, dict[str, Any] | None] = {
+    "prices": None,
+    "weather": None,
+    "climate": None,
 }
 
 
@@ -51,10 +48,14 @@ class BroadcastRequest(BaseModel):
     market_codes: list[str] = Field(default_factory=list)
     include_weather: bool = True
     options: list[str] | None = None
+    dialect: str | None = None
+    speaker: str | None = None
 
 
 class TtsRequest(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
+    dialect: str | None = None
+    speaker: str | None = None
 
 
 class TtsPreviewRequest(BaseModel):
@@ -72,60 +73,26 @@ def _load_json(name: str) -> Any:
     return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
 
-def _get_snapshot(kind: str, ttl_seconds: int, loader, builder, saver, force: bool = False) -> dict[str, Any]:
-    now = time.time()
-    timestamp, snapshot = _cache[kind]
-    if snapshot is not None and not force and now - timestamp < ttl_seconds:
-        return snapshot
-
-    latest = snapshot or loader()
-    needs_refresh = latest is None or force or now - timestamp >= ttl_seconds
-    if needs_refresh:
-        try:
-            fresh = builder()
-            saver(fresh)
-            latest = fresh
-        except Exception:
-            if latest is None:
-                latest = loader()
-            if latest is None:
-                raise
-
-    _cache[kind] = (now, latest)
-    return latest
+def _get_snapshot(kind: str, loader, force: bool = False) -> dict[str, Any]:
+    """平常只讀排程產生的靜態快照，不在請求時即時打政府 API。"""
+    if force or _cache[kind] is None:
+        snapshot = loader()
+        if snapshot is None:
+            raise HTTPException(status_code=503, detail=f"尚無 {kind} 靜態快照，請先執行更新腳本。")
+        _cache[kind] = snapshot
+    return _cache[kind]
 
 
 def get_prices_snapshot(force: bool = False) -> dict[str, Any]:
-    return _get_snapshot(
-        "prices",
-        PRICE_TTL_SECONDS,
-        prices_moa.load_latest_snapshot,
-        prices_moa.build_snapshot,
-        prices_moa.save_snapshot,
-        force=force,
-    )
+    return _get_snapshot("prices", prices_moa.load_latest_snapshot, force=force)
 
 
 def get_weather_snapshot(force: bool = False) -> dict[str, Any]:
-    return _get_snapshot(
-        "weather",
-        WEATHER_TTL_SECONDS,
-        weather_cwa.load_latest_snapshot,
-        weather_cwa.build_weather_snapshot,
-        weather_cwa.save_snapshot,
-        force=force,
-    )
+    return _get_snapshot("weather", weather_cwa.load_latest_snapshot, force=force)
 
 
 def get_climate_snapshot(force: bool = False) -> dict[str, Any]:
-    return _get_snapshot(
-        "climate",
-        CLIMATE_TTL_SECONDS,
-        climate_cwa.load_latest_snapshot,
-        climate_cwa.build_climate_snapshot,
-        climate_cwa.save_snapshot,
-        force=force,
-    )
+    return _get_snapshot("climate", climate_cwa.load_latest_snapshot, force=force)
 
 
 @app.get("/api/health")
@@ -135,6 +102,11 @@ def health() -> dict[str, Any]:
         "cwa_configured": bool(CWA_API_KEY),
         "server_time": broadcast._now_iso(),
     }
+
+
+@app.get("/api/voices")
+def voices() -> dict[str, Any]:
+    return tts_voices.load_voices()
 
 
 @app.get("/api/preferences")
@@ -210,17 +182,29 @@ def climate_baselines(force: bool = False) -> dict[str, Any]:
 
 @app.post("/api/broadcast")
 def create_broadcast(request: BroadcastRequest) -> dict[str, Any]:
-    return broadcast.build_broadcast(
+    result = broadcast.build_broadcast(
         crop_ids=request.crop_ids,
         market_codes=request.market_codes,
         include_weather=request.include_weather,
         options=request.options,
     )
+    try:
+        voice = tts_voices.resolve_voice(request.dialect, request.speaker)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    result["dialect"] = voice["dialect"]
+    result["dialect_label"] = voice["label"]
+    result["speaker"] = voice["speaker"]
+    result["attribution"] = voice["attribution"]
+    return result
 
 
 @app.post("/api/tts/jobs")
 def create_tts_job(request: TtsRequest) -> dict[str, Any]:
-    return tts_jobs.create_job(request.text)
+    try:
+        return tts_jobs.create_job(request.text, dialect=request.dialect, speaker=request.speaker)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @app.get("/api/tts/jobs/{job_id}")

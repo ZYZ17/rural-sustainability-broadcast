@@ -5,7 +5,11 @@ __pycache__/
 venv/
 node_modules/
 frontend/dist/
-data/snapshots/
+data/snapshots/*
+!data/snapshots/prices_latest.json
+!data/snapshots/weather_latest.json
+!data/snapshots/climate_latest.json
+!data/snapshots/climate_baselines.json
 data/tts_samples/*.wav
 data/tts_samples/*.mp3
 data/tts_samples/*.json

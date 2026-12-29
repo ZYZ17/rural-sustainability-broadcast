@@ -90,6 +90,13 @@ button {
   color: #e3f0e8;
 }
 
+.hero-credit {
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+  color: #d5e8dc;
+  letter-spacing: 0.02em;
+}
+
 .layout {
   max-width: 1080px;
   margin: 0 auto;
@@ -111,6 +118,33 @@ button {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+.voice-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.voice-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.voice-field select {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
 }
 
 .panel h2 {

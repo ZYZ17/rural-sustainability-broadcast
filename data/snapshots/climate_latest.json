@@ -1,0 +1,329 @@
+{
+  "generated_at": "2026-12-20T22:29:53+08:00",
+  "station": {
+    "id": "467490",
+    "name": "臺中"
+  },
+  "periods": {
+    "monthly": {
+      "label": "上月",
+      "current": "2026-11",
+      "previous_year": "2025-11"
+    },
+    "mtd": {
+      "label": "本月至今",
+      "current": "2026-12-01",
+      "as_of": "2026-12-19"
+    },
+    "normals": {
+      "month": 12,
+      "period": "1991-2020"
+    },
+    "yearly": {
+      "current_year": 2026,
+      "previous_year": 2025,
+      "as_of": "2026-12-19"
+    }
+  },
+  "modes": {
+    "monthly": {
+      "current": {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "days": 30,
+        "as_of": "2026-11-30",
+        "mean_t": 23.0,
+        "rainfall": 19.0
+      },
+      "previous_year": {
+        "start": "2025-11-01",
+        "end": "2025-11-30",
+        "days": 30,
+        "as_of": "2025-11-30",
+        "mean_t": 23.1,
+        "rainfall": 2.0
+      },
+      "delta_mean_t": -0.1,
+      "delta_rainfall": 17.0
+    },
+    "mtd": {
+      "current": {
+        "start": "2026-12-01",
+        "end": "2026-12-19",
+        "days": 19,
+        "as_of": "2026-12-19",
+        "mean_t": 23.0,
+        "rainfall": 46.0
+      },
+      "previous_year": {
+        "start": "2025-12-01",
+        "end": "2025-12-19",
+        "days": 19,
+        "as_of": "2025-12-19",
+        "mean_t": 20.4,
+        "rainfall": 0.5
+      },
+      "delta_mean_t": 2.6,
+      "delta_rainfall": 45.5
+    },
+    "normals": {
+      "current": {
+        "start": "2026-12-01",
+        "end": "2026-12-19",
+        "days": 19,
+        "as_of": "2026-12-19",
+        "mean_t": 23.0,
+        "rainfall": 46.0
+      },
+      "normal": {
+        "station_name": "臺中",
+        "period_start": 1991,
+        "period_end": 2020,
+        "month": 12,
+        "mean_t": 18.7,
+        "rainfall": 30.5,
+        "rainfall_full": 30.5,
+        "rainfall_prorated": 18.7
+      },
+      "delta_mean_t": 4.3,
+      "delta_rainfall": 27.3
+    },
+    "yearly": {
+      "series": [
+        {
+          "month": 1,
+          "current": {
+            "start": "2026-01-01",
+            "end": "2026-01-31",
+            "days": 31,
+            "as_of": "2026-01-31",
+            "mean_t": 17.4,
+            "rainfall": 2.0
+          },
+          "previous": {
+            "start": "2025-01-01",
+            "end": "2025-01-31",
+            "days": 31,
+            "as_of": "2025-01-31",
+            "mean_t": 16.3,
+            "rainfall": 27.0
+          }
+        },
+        {
+          "month": 2,
+          "current": {
+            "start": "2026-02-01",
+            "end": "2026-02-28",
+            "days": 28,
+            "as_of": "2026-02-28",
+            "mean_t": 19.5,
+            "rainfall": 6.0
+          },
+          "previous": {
+            "start": "2025-02-01",
+            "end": "2025-02-28",
+            "days": 28,
+            "as_of": "2025-02-28",
+            "mean_t": 17.1,
+            "rainfall": 78.5
+          }
+        },
+        {
+          "month": 3,
+          "current": {
+            "start": "2026-03-01",
+            "end": "2026-03-31",
+            "days": 31,
+            "as_of": "2026-03-31",
+            "mean_t": 21.2,
+            "rainfall": 10.5
+          },
+          "previous": {
+            "start": "2025-03-01",
+            "end": "2025-03-31",
+            "days": 31,
+            "as_of": "2025-03-31",
+            "mean_t": 19.7,
+            "rainfall": 110.0
+          }
+        },
+        {
+          "month": 4,
+          "current": {
+            "start": "2026-04-01",
+            "end": "2026-04-30",
+            "days": 30,
+            "as_of": "2026-04-30",
+            "mean_t": 25.1,
+            "rainfall": 232.5
+          },
+          "previous": {
+            "start": "2025-04-01",
+            "end": "2025-04-30",
+            "days": 30,
+            "as_of": "2025-04-30",
+            "mean_t": 23.8,
+            "rainfall": 80.5
+          }
+        },
+        {
+          "month": 5,
+          "current": {
+            "start": "2026-05-01",
+            "end": "2026-05-31",
+            "days": 31,
+            "as_of": "2026-05-31",
+            "mean_t": 27.3,
+            "rainfall": 68.0
+          },
+          "previous": {
+            "start": "2025-05-01",
+            "end": "2025-05-31",
+            "days": 31,
+            "as_of": "2025-05-31",
+            "mean_t": 26.9,
+            "rainfall": 178.5
+          }
+        },
+        {
+          "month": 6,
+          "current": {
+            "start": "2026-06-01",
+            "end": "2026-06-30",
+            "days": 30,
+            "as_of": "2026-06-30",
+            "mean_t": 27.9,
+            "rainfall": 639.0
+          },
+          "previous": {
+            "start": "2025-06-01",
+            "end": "2025-06-30",
+            "days": 30,
+            "as_of": "2025-06-30",
+            "mean_t": 28.9,
+            "rainfall": 194.5
+          }
+        },
+        {
+          "month": 7,
+          "current": {
+            "start": "2026-07-01",
+            "end": "2026-07-31",
+            "days": 31,
+            "as_of": "2026-07-31",
+            "mean_t": 29.4,
+            "rainfall": 292.5
+          },
+          "previous": {
+            "start": "2025-07-01",
+            "end": "2025-07-31",
+            "days": 31,
+            "as_of": "2025-07-31",
+            "mean_t": 28.3,
+            "rainfall": 1177.5
+          }
+        },
+        {
+          "month": 8,
+          "current": {
+            "start": "2026-08-01",
+            "end": "2026-08-31",
+            "days": 31,
+            "as_of": "2026-08-31",
+            "mean_t": 28.7,
+            "rainfall": 343.5
+          },
+          "previous": {
+            "start": "2025-08-01",
+            "end": "2025-08-31",
+            "days": 31,
+            "as_of": "2025-08-31",
+            "mean_t": 28.7,
+            "rainfall": 266.0
+          }
+        },
+        {
+          "month": 9,
+          "current": {
+            "start": "2026-09-01",
+            "end": "2026-09-30",
+            "days": 30,
+            "as_of": "2026-09-30",
+            "mean_t": 28.3,
+            "rainfall": 39.0
+          },
+          "previous": {
+            "start": "2025-09-01",
+            "end": "2025-09-30",
+            "days": 30,
+            "as_of": "2025-09-30",
+            "mean_t": 28.7,
+            "rainfall": 151.5
+          }
+        },
+        {
+          "month": 10,
+          "current": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "days": 31,
+            "as_of": "2026-10-31",
+            "mean_t": 26.9,
+            "rainfall": 51.0
+          },
+          "previous": {
+            "start": "2025-10-01",
+            "end": "2025-10-31",
+            "days": 31,
+            "as_of": "2025-10-31",
+            "mean_t": 27.7,
+            "rainfall": 7.0
+          }
+        },
+        {
+          "month": 11,
+          "current": {
+            "start": "2026-11-01",
+            "end": "2026-11-30",
+            "days": 30,
+            "as_of": "2026-11-30",
+            "mean_t": 23.0,
+            "rainfall": 19.0
+          },
+          "previous": {
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "days": 30,
+            "as_of": "2025-11-30",
+            "mean_t": 23.1,
+            "rainfall": 2.0
+          }
+        },
+        {
+          "month": 12,
+          "current": {
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "days": 19,
+            "as_of": "2026-12-19",
+            "mean_t": 23.0,
+            "rainfall": 46.0
+          },
+          "previous": {
+            "start": "2025-12-01",
+            "end": "2025-12-31",
+            "days": 31,
+            "as_of": "2025-12-31",
+            "mean_t": 19.9,
+            "rainfall": 4.0
+          }
+        }
+      ]
+    }
+  },
+  "sources": {
+    "observation": "中央氣象署 CODiS 氣候觀測資料查詢服務（日報表）",
+    "normals": "中央氣象署 Open Data C-B0027-001（1991–2020 月平均）"
+  },
+  "errors": []
+}

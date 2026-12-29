@@ -6,6 +6,8 @@ const CLIMATE_BASELINE_OPTIONS = [
 ];
 const CLIMATE_BASELINE_KEY = 'climate_baseline';
 const PREVIEW_SPEECH_KEY = 'broadcast_preview_speech';
+const VOICE_DIALECT_KEY = 'broadcast_dialect';
+const VOICE_SPEAKER_KEY = 'broadcast_speaker';
 const STATIC_SITE = window.location.hostname.endsWith('github.io') || new URLSearchParams(window.location.search).has('static');
 let API_BASE = (document.querySelector('meta[name="api-base"]')?.content || '').replace(/\/$/, '');
 let USE_REMOTE = Boolean(API_BASE);
@@ -59,6 +61,22 @@ function readClimateBaseline() {
   }
 }
 
+function readVoicePref(key, fallback) {
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function writeVoicePref(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (_) {
+    // 忽略私密模式或儲存空間不足。
+  }
+}
+
 function readPreviewSpeech() {
   try {
     return localStorage.getItem(PREVIEW_SPEECH_KEY) === '1';
@@ -91,6 +109,9 @@ const state = {
   climate: null,
   climateBaseline: readClimateBaseline(),
   climateBaselineData: null,
+  voices: { dialects: [], speakers: [], default_dialect: 'dapu', default_speaker: '宋涵葳' },
+  dialect: readVoicePref(VOICE_DIALECT_KEY, 'dapu'),
+  speaker: readVoicePref(VOICE_SPEAKER_KEY, '宋涵葳'),
   priceDate: null,
   marketSearch: '',
   broadcast: null,
@@ -248,9 +269,10 @@ function renderShell() {
   app.innerHTML = `
     <header class="hero">
       <div class="hero-inner">
-        <p class="eyebrow">臺中東勢・客語大埔腔</p>
+        <p class="eyebrow">臺中東勢・客語多腔調</p>
         <h1>大埔好聲</h1>
-        <p class="hero-sub">天氣與行情報你知，按一下喇叭就用客語播放。</p>
+        <p class="hero-sub">天氣與行情報你知，可切換模型提供的客語腔調與語者播放。</p>
+        <p class="hero-credit">作者：逢甲大學 人工智慧技術與應用 詹蕓甄 周沛珊</p>
       </div>
     </header>
     <nav class="tab-nav" role="tablist" aria-label="頁面分頁">
@@ -267,6 +289,7 @@ function renderShell() {
             <h2>廣播稿</h2>
             <button type="button" class="text-button" id="refresh-button">重新抓資料</button>
           </div>
+          <div id="voice-controls" class="voice-controls"></div>
           <div id="script" class="script"></div>
           <div id="raw-details" class="raw-details"></div>
           <div id="tts-status" class="tts-status"></div>
@@ -1241,6 +1264,88 @@ function resetTts() {
   renderTtsStatus();
 }
 
+function currentVoiceInfo() {
+  const dialect = (state.voices.dialects || []).find((item) => item.id === state.dialect);
+  const label = dialect?.label || state.dialect;
+  const attribution = state.ttsJob?.attribution
+    || dialect?.attribution
+    || `VoxHakka／FormoSpeech ${state.voices.model || 'yourtts-htia-240704'}（${state.speaker}，${label}）`;
+  return { label, attribution };
+}
+
+function renderVoiceControls() {
+  const container = document.querySelector('#voice-controls');
+  if (!container) return;
+  const dialects = state.voices.dialects || [];
+  const speakers = state.voices.speakers || [];
+  const dialectOptions = dialects.length
+    ? dialects.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === state.dialect ? ' selected' : ''}>${escapeHtml(item.label)}</option>`).join('')
+    : `<option value="${escapeHtml(state.dialect)}">大埔</option>`;
+  const speakerOptions = speakers.length
+    ? speakers.map((item) => `<option value="${escapeHtml(item.id)}"${item.id === state.speaker ? ' selected' : ''}>${escapeHtml(item.detail ? `${item.label}・${item.detail}` : item.label)}</option>`).join('')
+    : `<option value="${escapeHtml(state.speaker)}">${escapeHtml(state.speaker)}</option>`;
+  container.innerHTML = `
+    <label class="voice-field">客語腔調
+      <select id="dialect-select" aria-label="客語腔調">${dialectOptions}</select>
+    </label>
+    <label class="voice-field">語者
+      <select id="speaker-select" aria-label="客語語者">${speakerOptions}</select>
+    </label>
+  `;
+  const dialectSelect = container.querySelector('#dialect-select');
+  const speakerSelect = container.querySelector('#speaker-select');
+  dialectSelect?.addEventListener('change', () => {
+    state.dialect = dialectSelect.value;
+    writeVoicePref(VOICE_DIALECT_KEY, state.dialect);
+    onVoiceChanged();
+  });
+  speakerSelect?.addEventListener('change', () => {
+    state.speaker = speakerSelect.value;
+    writeVoicePref(VOICE_SPEAKER_KEY, state.speaker);
+    onVoiceChanged();
+  });
+}
+
+async function loadVoices() {
+  try {
+    const response = await fetch(DEMO_SITE ? staticAsset('data/voices.json') : apiUrl('/api/voices'));
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Array.isArray(data?.dialects) || !data.dialects.length) return;
+    state.voices = data;
+    if (!data.dialects.some((item) => item.id === state.dialect)) {
+      state.dialect = data.default_dialect || data.dialects[0].id;
+    }
+    const speakers = data.speakers || [];
+    if (speakers.length && !speakers.some((item) => item.id === state.speaker)) {
+      state.speaker = data.default_speaker || speakers[0].id;
+    }
+  } catch (_) {
+    // 模型清單暫時不可用時沿用預設值。
+  }
+  renderVoiceControls();
+}
+
+function onVoiceChanged() {
+  if (DEMO_SITE) {
+    setNotice('展示版語音為預先產生的範例檔；連上 API 後可即時切換腔調合成。', 'info');
+    return;
+  }
+  if (state.broadcast?.tts_text) {
+    stopTtsPolling();
+    stopTtsClock();
+    if (state.audio) {
+      state.audio.pause();
+      state.audio = null;
+    }
+    state.speaking = false;
+    state.broadcast.audio_url = null;
+    startTtsJob(state.broadcast.tts_text);
+  }
+  renderTtsStatus();
+  renderActionBar();
+}
+
 function renderTtsStatus() {
   const container = document.querySelector('#tts-status');
   if (!container) return;
@@ -1248,7 +1353,8 @@ function renderTtsStatus() {
     container.innerHTML = '';
     return;
   }
-  const attribution = '<p class="attribution">語音引擎：VoxHakka 大埔腔（宋涵葳，東勢）・CC BY-NC 4.0・僅供非商業使用<br>等待音樂：〈月光光、吊四方〉・臺中市政府客家事務委員會製作・政府網站資料開放宣告</p>';
+  const { label, attribution: voiceAttribution } = currentVoiceInfo();
+  const attribution = `<p class="attribution">語音引擎：${escapeHtml(voiceAttribution)}・CC BY-NC 4.0・僅供非商業使用<br>等待音樂：〈月光光、吊四方〉・臺中市政府客家事務委員會製作・政府網站資料開放宣告</p>`;
   const job = state.ttsJob;
   let body = '';
   if (job && (job.status === 'queued' || job.status === 'running')) {
@@ -1256,7 +1362,7 @@ function renderTtsStatus() {
     body = `
       <div class="tts-progress">
         <span class="tts-spinner" aria-hidden="true"></span>
-        <span>${job.status === 'queued' ? '排隊中' : '大埔腔語音合成中'}… ${elapsed}</span>
+        <span>${job.status === 'queued' ? '排隊中' : `${escapeHtml(label)}腔語音合成中`}… ${elapsed}</span>
         <button type="button" class="text-button" id="tts-cancel">停止等待</button>
       </div>
       <p class="hint">等待期間會播放大埔腔童謠〈月光光、吊四方〉；合成完成後音樂會在 5 秒內漸弱，再播出行情。</p>
@@ -1274,9 +1380,9 @@ function renderTtsStatus() {
     `;
   } else if (state.broadcast.audio_url) {
     const elapsed = job?.elapsed_seconds ? `（${job.elapsed_seconds} 秒）` : '';
-    body = `<div class="tts-ready"><span>大埔腔語音已就緒${elapsed}${state.transitioning ? '（音樂漸弱後播放）' : ''}</span>${job?.cached ? '<span class="badge">快取</span>' : ''}</div>`;
+    body = `<div class="tts-ready"><span>${escapeHtml(label)}腔語音已就緒${elapsed}${state.transitioning ? '（音樂漸弱後播放）' : ''}</span>${job?.cached ? '<span class="badge">快取</span>' : ''}</div>`;
   } else {
-    body = '<p class="hint">按「播放廣播」後會開始合成大埔腔語音。</p>';
+    body = `<p class="hint">按「播放廣播」後會開始合成${escapeHtml(label)}腔語音。</p>`;
   }
   container.innerHTML = `${body}${attribution}`;
   const cancel = container.querySelector('#tts-cancel');
@@ -1326,7 +1432,7 @@ async function startTtsJob(text, musicStarted = false) {
     const response = await fetch(apiUrl('/api/tts/jobs'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, dialect: state.dialect, speaker: state.speaker }),
     });
     if (!response.ok) throw new Error('無法建立語音合成工作');
     const job = await response.json();
@@ -1448,6 +1554,8 @@ async function playBroadcast() {
         market_codes: [...state.selectedMarkets],
         include_weather: true,
         options: [...state.broadcastOptions],
+        dialect: state.dialect,
+        speaker: state.speaker,
       }),
     });
     if (!response.ok) throw new Error('廣播稿產生失敗');
@@ -1722,6 +1830,7 @@ async function boot() {
   renderNotice();
   try {
     await loadRuntimeConfig();
+    await loadVoices();
     await loadBootstrap();
     loadClimateBaselines();
     prewarmPreviewSounds();

@@ -1,4 +1,4 @@
-# 大埔腔客語 TTS
+# 客語多腔調 TTS（VoxHakka）
 
 本專案的廣播語音使用 VoxHakka 的 Hugging Face Space 合成，不再使用瀏覽器內建的華語 `speechSynthesis`。
 
@@ -6,10 +6,18 @@
 
 - Space：`united-link/taiwanese-hakka-tts`
 - 模型：`formospeech/yourtts-htia-240704`
-- 腔調：`dapu`（大埔腔，對應 `hak_dp`）
-- 預設語者：宋涵葳（東勢）
+- 腔調：由模型直接列出，共 6 種
+  - `sixian`（四縣）
+  - `hailu`（海陸）
+  - `dapu`（大埔）
+  - `raoping`（饒平）
+  - `zhaoan`（詔安）
+  - `nansixian`（南四縣）
+- 語者：由模型直接列出，共 18 位；預設延用 `宋涵葳`（東勢）
 - 授權：`CC BY-NC 4.0`，僅供非商業使用
-- 出處標註：VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，東勢大埔腔）
+- 出處標註依目前腔調與語者動態產生，例如 `VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，大埔）`
+
+完整的模型清單存放於 `data/voices.json`，由 `scripts/update_static_data.py` 在 09:00 向模型同步，前端可透過 `GET /api/voices` 取得並切換。
 
 ## 設定
 
@@ -34,20 +42,27 @@ TTS_CACHE_ENABLED=1
 POST /api/tts/jobs
 Content-Type: application/json
 
-{"text": "今晡日東勢市場，甜柿平均價一百零四元。"}
+{"text": "今晡日東勢市場，甜柿平均價一百零四元。", "dialect": "sixian", "speaker": "宋涵葳"}
 ```
+
+`dialect` 與 `speaker` 可省略，省略時使用 `data/voices.json` 的預設值。
 
 回應：
 
 ```json
 {
-  "id": "…",
+  "id": "a1b2c3d4e5f6",
   "status": "queued",
+  "dialect": "sixian",
+  "dialect_label": "四縣",
+  "speaker": "宋涵葳",
   "audio_url": null,
-  "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，東勢大埔腔）",
+  "attribution": "VoxHakka／FormoSpeech yourtts-htia-240704（宋涵葳，四縣）",
   "license": "CC BY-NC 4.0"
 }
 ```
+
+另提供 `GET /api/voices`，回傳模型列出的所有腔調、語者與對應授權標註。
 
 ### 查詢工作狀態
 
@@ -71,8 +86,9 @@ GET /api/tts/jobs/{id}
 ## 快取
 
 - 音檔與中繼資料存放於 `data/tts_samples/`
-- 檔名為 `space + model + dialect + speaker + speed + text` 的 SHA-256 前 24 碼
-- 相同文字會直接命中快取，不再呼叫 Space
+- 檔名為 `space + model + dialect + speaker + speed + text` 的 SHA-256 前 24 碼；不同腔調或語者會分開快取
+- 啟動時會把 `frontend/public/audio/` 已发布的預錄音複製到快取目錄，避免部署後重新合成全部預覽音
+- 相同文字與相同腔調／語者會直接命中快取，不再呼叫 Space
 - `TTS_CACHE_ENABLED=0` 可停用快取
 
 ## 播放節奏
@@ -83,7 +99,8 @@ GET /api/tts/jobs/{id}
 ## 限制
 
 - VoxHakka Space 目前跑在 CPU 上，首次合成約 30–60 秒；休眠後可能更久。
-- 未經東勢大埔腔母語者校稿，`data/broadcast_templates.json` 與 `data/hakka_lexicon.json` 仍為草稿。
+- 各腔調的 G2P 支援詞彙不盡相同，若某腔調回報不支援詞彙，可切換語者或另一腔調再試。
+- 未經母語者校稿，`data/broadcast_templates.json` 與 `data/hakka_lexicon.json` 仍為草稿。
 - 氣象摘要目前沿用氣象署的華語用詞（例如「今天」、「明天」），TTS 會以客語讀音朗讀；後續可改寫為更道地的客語說法。
 - 僅供非商業使用，請保留授權與出處標註。
 

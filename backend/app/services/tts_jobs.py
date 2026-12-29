@@ -35,6 +35,9 @@ class TtsJob:
     elapsed_seconds: float | None = None
     error: str | None = None
     unknown_words: list[str] = field(default_factory=list)
+    dialect: str = tts_voxhakka.TTS_DIALECT
+    dialect_label: str = "大埔"
+    speaker: str = tts_voxhakka.TTS_SPEAKER
     attribution: str = tts_voxhakka.ATTRIBUTION
     license: str = tts_voxhakka.LICENSE
 
@@ -42,6 +45,9 @@ class TtsJob:
         return {
             "id": self.id,
             "text": self.text,
+            "dialect": self.dialect,
+            "dialect_label": self.dialect_label,
+            "speaker": self.speaker,
             "status": self.status,
             "created_at": self.created_at,
             "started_at": self.started_at,
@@ -76,7 +82,7 @@ def _run(job_id: str) -> None:
         job.started_at = _now_iso()
 
     try:
-        result = tts_voxhakka.synthesize(job.text)
+        result = tts_voxhakka.synthesize(job.text, dialect=job.dialect, speaker=job.speaker)
     except tts_voxhakka.TtsError as exc:
         with _lock:
             job.status = "error"
@@ -99,11 +105,26 @@ def _run(job_id: str) -> None:
         job.words = result.words
         job.cached = result.cached
         job.elapsed_seconds = result.metadata.get("elapsed_seconds")
+        job.attribution = result.metadata.get("attribution", job.attribution)
+        job.license = result.metadata.get("license", job.license)
+        job.dialect_label = result.metadata.get("dialect_label", job.dialect_label)
         job.finished_at = _now_iso()
 
 
-def create_job(text: str) -> dict[str, Any]:
-    job = TtsJob(id=uuid.uuid4().hex, text=text)
+def create_job(text: str, dialect: str | None = None, speaker: str | None = None) -> dict[str, Any]:
+    try:
+        voice = tts_voxhakka.tts_voices.resolve_voice(dialect, speaker)
+    except ValueError as exc:
+        raise ValueError(str(exc)) from exc
+    job = TtsJob(
+        id=uuid.uuid4().hex,
+        text=text,
+        dialect=voice["dialect"],
+        dialect_label=voice["label"],
+        speaker=voice["speaker"],
+        attribution=voice["attribution"],
+        license=voice["license"],
+    )
     with _lock:
         _jobs[job.id] = job
         _prune()

@@ -1,5 +1,5 @@
 ﻿param(
-  [string]$ApiBase = ''
+  [string]$ApiBase = 'https://rural-sustainability-broadcast.onrender.com'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,6 +14,11 @@ New-Item -ItemType Directory -Path $site | Out-Null
 Copy-Item (Join-Path $root 'frontend/index.html') (Join-Path $site 'index.html')
 Copy-Item (Join-Path $root 'frontend/src') (Join-Path $site 'src') -Recurse
 Get-ChildItem (Join-Path $root 'frontend/public') -Force | Copy-Item -Destination $site -Recurse -Force
+
+$voicesSource = Join-Path $root 'data/voices.json'
+if (Test-Path $voicesSource) {
+  Copy-Item $voicesSource (Join-Path $site 'data/voices.json') -Force
+}
 
 $indexPath = Join-Path $site 'index.html'
 $html = Get-Content $indexPath -Raw -Encoding UTF8
